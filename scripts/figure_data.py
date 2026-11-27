@@ -125,7 +125,7 @@ def semloc_example(run_dir: Path, program: str, failloc_rank: list[int]) -> dict
                         for r in sorted(line_scores_one(run_dir / "scores" / f"{program}.json"), key=lambda r: r["rank"])],
         "cf_results": [{"cid": r["cid"], "patch": r["patch"]} for r in (json.loads(cf.read_text()) if cf.exists() else [])],
         "failloc_top5": failloc_rank,
-        "failloc_prompt": build_prompt(src, failing_tests(src, prog, test), cov, coverage=False),
+        "failloc_prompt": build_prompt(src, failing_tests(src, prog, test, errors=True), cov, coverage=False),
         "n_fail": n_fail, "n_pass": len(cov["tests"]) - n_fail,
     }
 
@@ -159,7 +159,7 @@ def cov_example(program: str) -> dict:
         "fp": {str(i): [ef.get(i, 0), ep.get(i, 0)] for i in range(lo, hi + 1)},
         "n_fail": n_fail, "n_pass": len(cov["tests"]) - n_fail,
         "failloc_top5": top5("direct_tests"), "cov_top5": top5("direct_cov"),
-        "cov_prompt": build_prompt(src, failing_tests(src, prog, test), cov, coverage=True),
+        "cov_prompt": build_prompt(src, failing_tests(src, prog, test, errors=True), cov, coverage=True),
     }
 
 

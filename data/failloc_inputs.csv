@@ -1,0 +1,37 @@
+bench,subset,kind,name,n,repeats,acc1,acc3,acc5,d_acc1,d_acc1_lo,d_acc1_hi,d_acc3,d_acc3_lo,d_acc3_hi
+semfault,original,cell,direct,200,3,0.4,0.43,0.4317,,,,,,
+semfault,original,cell,names,200,3,0.445,0.675,0.7033,,,,,,
+semfault,original,cell,err,200,3,0.4417,0.675,0.7067,,,,,,
+semfault,original,cell,anon,200,3,0.4133,0.635,0.6633,,,,,,
+semfault,original,cell,anonerr,200,3,0.435,0.6583,0.7017,,,,,,
+semfault,original,contrast,error_with_names (err - names),200,3,,,,-0.0033,-0.0179,0.0106,-0.0,-0.0197,0.0205
+semfault,original,contrast,error_without_names (anonerr - anon),200,3,,,,0.0217,0.0044,0.0436,0.0233,0.0051,0.0443
+semfault,original,contrast,names_with_error (err - anonerr),200,3,,,,0.0067,-0.0083,0.0241,0.0167,-0.008,0.0451
+semfault,original,contrast,names_without_error (names - anon),200,3,,,,0.0317,0.0082,0.0585,0.04,0.0179,0.0663
+semfault,repaired,cell,direct,190,3,0.5877,0.6491,0.6509,,,,,,
+semfault,repaired,cell,names,190,3,0.6421,0.9053,0.9246,,,,,,
+semfault,repaired,cell,err,190,3,0.6421,0.9088,0.9386,,,,,,
+semfault,repaired,cell,anon,190,3,0.6053,0.8719,0.8965,,,,,,
+semfault,repaired,cell,anonerr,190,3,0.6368,0.8947,0.9316,,,,,,
+semfault,repaired,contrast,error_with_names (err - names),190,3,,,,0.0,-0.0163,0.0165,0.0035,-0.0144,0.0228
+semfault,repaired,contrast,error_without_names (anonerr - anon),190,3,,,,0.0316,0.0103,0.0582,0.0228,0.0035,0.0443
+semfault,repaired,contrast,names_with_error (err - anonerr),190,3,,,,0.0053,-0.0111,0.0237,0.014,-0.0097,0.0419
+semfault,repaired,contrast,names_without_error (names - anon),190,3,,,,0.0368,0.0085,0.0698,0.0333,0.0125,0.059
+bugsinpy,all,cell,published,31,3,0.5054,0.7097,0.7742,,,,,,
+bugsinpy,all,cell,names,31,3,0.4301,0.6989,0.7634,,,,,,
+bugsinpy,all,cell,err,31,3,0.6989,0.8817,0.9032,,,,,,
+bugsinpy,all,cell,anon,31,3,0.3871,0.5699,0.6129,,,,,,
+bugsinpy,all,cell,anonerr,31,3,0.6774,0.8495,0.871,,,,,,
+bugsinpy,all,contrast,error_with_names (err - names),31,3,,,,0.2688,0.1183,0.4301,0.1828,0.0538,0.3333
+bugsinpy,all,contrast,error_without_names (anonerr - anon),31,3,,,,0.2903,0.1398,0.4516,0.2796,0.1183,0.4516
+bugsinpy,all,contrast,names_with_error (err - anonerr),31,3,,,,0.0215,-0.0323,0.086,0.0323,-0.0215,0.0968
+bugsinpy,all,contrast,names_without_error (names - anon),31,3,,,,0.043,-0.0645,0.1613,0.129,0.0215,0.2581
+bugsinpy,reached,cell,published,26,3,0.5641,0.7179,0.7821,,,,,,
+bugsinpy,reached,cell,names,26,3,0.4872,0.7308,0.7692,,,,,,
+bugsinpy,reached,cell,err,26,3,0.7051,0.859,0.8846,,,,,,
+bugsinpy,reached,cell,anon,26,3,0.4615,0.641,0.6667,,,,,,
+bugsinpy,reached,cell,anonerr,26,3,0.7179,0.8718,0.8974,,,,,,
+bugsinpy,reached,contrast,error_with_names (err - names),26,3,,,,0.2179,0.0641,0.3846,0.1282,-0.0,0.2821
+bugsinpy,reached,contrast,error_without_names (anonerr - anon),26,3,,,,0.2564,0.0897,0.4359,0.2308,0.0769,0.4103
+bugsinpy,reached,contrast,names_with_error (err - anonerr),26,3,,,,-0.0128,-0.0513,0.0256,-0.0128,-0.0385,0.0
+bugsinpy,reached,contrast,names_without_error (names - anon),26,3,,,,0.0256,-0.0897,0.1667,0.0897,-0.0128,0.2179

@@ -26,7 +26,15 @@ def main() -> None:
     ap.add_argument("--cov", type=Path, default=ROOT / "data" / "coverage" / "semfault")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--no-coverage", action="store_true", help="ablation: drop the per-line [f/p] annotations")
+    # FailLoc gives each failing test's first error line (JUnit message) by default; --no-errors reproduces the
+    # names-only prompt of the runs made before 2026-11-26 (archived in data/rankings/names_only/)
+    ap.add_argument("--errors", action="store_true", help="(default; kept for old command lines)")
+    ap.add_argument("--no-errors", action="store_true", help="names only: the pre-2026-11-26 prompt")
+    ap.add_argument("--anon-tests", action="store_true", help="name the failing tests test_1, test_2, ... in the prompt")
     args = ap.parse_args()
+    if args.errors and args.no_errors:
+        ap.error("--errors and --no-errors exclude each other")
+    args.errors = not args.no_errors
     os.environ["FLX_RUN_ID"] = args.run_id
     if args.programs in ("dev", "test"):
         progs = json.loads((ROOT / "data" / "split.json").read_text())[args.programs]
@@ -41,7 +49,7 @@ def main() -> None:
     def one(p):
         try:
             return p, run(p, args.bench, load(args.cov / f"{p}.json"), args.model,
-                      coverage=not args.no_coverage)
+                      coverage=not args.no_coverage, errors=args.errors, anon_tests=args.anon_tests)
         except Exception as e:  # recorded as a failure; the run is then unhealthy
             print(f"{p}: {type(e).__name__}: {e}", file=sys.stderr)
             return p, None
