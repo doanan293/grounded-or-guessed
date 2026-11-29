@@ -20,14 +20,17 @@ __pycache__/
 *.lof
 *.lot
 # LaTeX build outputs
-docs/report/**/main.pdf
-docs/report/**/main-*.pdf
+Paper/**/main.pdf
+Paper/**/main-*.pdf
 # proxy config holds API keys
-infra/proxy/config.yaml
+Code/infra/proxy/config.yaml
 
-# Course material: the PDFs stay out of the repo; their markdown conversions (with images) are committed
+# Course material: the PDFs stay out of the repo; their markdown conversions (with images) are committed.
+# The three assigned papers are kept as PDFs in Reference/papers/.
 docs/requirement/**/*.pdf
-docs/presentation/template-vi.pptx
+# Member list with e-mail addresses: never published
+docs/requirement/*.xlsx
+Presentation/template-vi.pptx
 dist/
 
 # Agent skills: kept locally, not published
@@ -38,4 +41,4 @@ skills-lock.json
 ~$*
 
 # Built decks (slide-*.pptx/.pdf) and report PDFs (bao-cao.pdf, paper.pdf) are committed so teammates can read them
-docs/presentation/*.tmp
+Presentation/*.tmp

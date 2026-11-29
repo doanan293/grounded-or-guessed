@@ -15,40 +15,48 @@ Acc@k (%) on SemFault-250's test split, 3 repeats, Gemini 3.8 Flash at provider-
 
 | Finding | Evidence |
 |---|---|
-| All 13 published configurations reproduce exactly from the released logs. SemLoc's top-1 is *guessed* by construction: an undocumented +1.2 bonus always ranks the LLM's own guess first (SemLoc Acc@1 52.3 = the guess's; spectrum alone 43.2), and the counterfactual step never changes a ranking yet costs 42% of the LLM calls | `data/rq1_audit.csv`, `data/rq1_cf_identity.json`, `data/rq_decomposition.csv` |
-| 112 of 250 original labels move under review (56 on blank lines, 32 one line off); SemLoc's Acc@3 lead over LLM direct (60.3 vs 43.0 on original labels) vanishes on the LLM-suggested reviewed labels (90.0 vs 90.8) but remains on the repaired ones (75.4 vs 62.8) | `data/label_audit.csv`, `data/semfault_reviewed_gt.json` |
-| One prompt with the failing tests beats SemLoc at Acc@1 on all three label sets: +7.7 (original), +10.2 [+5.3, +16.0] (repaired), +12.5 (reviewed); Acc@3 +14.5 [+8.5, +20.8] (repaired); 2.0k vs 14.0k tokens per program | `data/rq2_ours.csv`, `data/llm_cost.csv` |
-| Failing tests carry the signal (Acc@3 +27.2 over LLM direct); per-line coverage does not (Acc@3 +2.1 [−0.2, +4.9], Acc@1 −5.4 [−9.4, −2.1]) | `data/ablation_coverage.csv` |
-| Nothing more elaborate closes the gap: CovGate (an Ochiai tie-breaker) gives SemLoc only +3.9 Acc@3; propose-and-verify and voting do not improve the simple prompt (dev); ruff and pyrefly flag a faulty line in 1 and 0 of 250 programs. Mechanism (dev): a small patch passes every test in 23.3% of fix attempts at non-faulty candidate lines vs 42.5% at faulty ones | `data/pav_dev_grid.csv`, `data/pav_mechanism.csv`, `data/vote_dev.csv`, `data/static_tools.csv` |
-| On 31 real youtube-dl bugs SemLoc's top-1 is the guess (46.2 = 46.2); the simple prompt points the same way (Acc@3 71.0 vs 53.8) but n = 31 leaves the CI across 0 | `data/rq3_bugsinpy.csv` |
-| Renaming identifiers cuts the constraint-based ranking (spectrum-only Acc@3 70.6 → 55.1) but not the guess | `data/rq3_renamed.csv` |
-| The released BugsInPy runner ranks the LLM's guess instead of the fixed lines, and leaves stale bytecode after its counterfactual patch | `src/flx/bip_score.py`, `src/flx/bip_run.py` |
+| All 13 published configurations reproduce exactly from the released logs. SemLoc's top-1 is *guessed* by construction: an undocumented +1.2 bonus always ranks the LLM's own guess first (SemLoc Acc@1 52.3 = the guess's; spectrum alone 43.2), and the counterfactual step never changes a ranking yet costs 42% of the LLM calls | `Code/data/rq1_audit.csv`, `Code/data/rq1_cf_identity.json`, `Code/data/rq_decomposition.csv` |
+| 112 of 250 original labels move under review (56 on blank lines, 32 one line off); SemLoc's Acc@3 lead over LLM direct (60.3 vs 43.0 on original labels) vanishes on the LLM-suggested reviewed labels (90.0 vs 90.8) but remains on the repaired ones (75.4 vs 62.8) | `Code/data/label_audit.csv`, `Code/data/semfault_reviewed_gt.json` |
+| One prompt with the failing tests beats SemLoc at Acc@1 on all three label sets: +7.7 (original), +10.2 [+5.3, +16.0] (repaired), +12.5 (reviewed); Acc@3 +14.5 [+8.5, +20.8] (repaired); 2.0k vs 14.0k tokens per program | `Code/data/rq2_ours.csv`, `Code/data/llm_cost.csv` |
+| Failing tests carry the signal (Acc@3 +27.2 over LLM direct); per-line coverage does not (Acc@3 +2.1 [−0.2, +4.9], Acc@1 −5.4 [−9.4, −2.1]) | `Code/data/ablation_coverage.csv` |
+| Nothing more elaborate closes the gap: CovGate (an Ochiai tie-breaker) gives SemLoc only +3.9 Acc@3; propose-and-verify and voting do not improve the simple prompt (dev); ruff and pyrefly flag a faulty line in 1 and 0 of 250 programs. Mechanism (dev): a small patch passes every test in 23.3% of fix attempts at non-faulty candidate lines vs 42.5% at faulty ones | `Code/data/pav_dev_grid.csv`, `Code/data/pav_mechanism.csv`, `Code/data/vote_dev.csv`, `Code/data/static_tools.csv` |
+| On 31 real youtube-dl bugs SemLoc's top-1 is the guess (46.2 = 46.2); the simple prompt points the same way (Acc@3 71.0 vs 53.8) but n = 31 leaves the CI across 0 | `Code/data/rq3_bugsinpy.csv` |
+| Renaming identifiers cuts the constraint-based ranking (spectrum-only Acc@3 70.6 → 55.1) but not the guess | `Code/data/rq3_renamed.csv` |
+| The released BugsInPy runner ranks the LLM's guess instead of the fixed lines, and leaves stale bytecode after its counterfactual patch | `Code/src/flx/bip_score.py`, `Code/src/flx/bip_run.py` |
 
-Contributions, scientific stance and threats to validity: `docs/analysis/contributions.md`.
+Contributions, scientific stance and threats to validity: `Paper/analysis/contributions.md`.
 
-`scripts/regenerate_all.sh` rebuilds every table and figure from the runs; `data/runs.csv` lists every run and its health.
+`Code/scripts/regenerate_all.sh` rebuilds every table and figure from the runs; `Code/data/runs.csv` lists every run and its health.
 
 ## Layout
 
+The repository follows the course's suggested folders (Reference, Code, Paper, Presentation):
+
 ```
-src/flx/            our code: LLM gateway, coverage matrices, SBFL, CovGate, ranking, statistics, BugsInPy probe
-scripts/            experiment drivers (run_semloc.sh, run_matrix.sh, rq1_audit.py, covgate_eval.py, …)
-tests/              pytest suite (TDD; run with .venv/bin/pytest)
-data/               derived data: labels, dev/test split, coverage matrices, result tables
-third_party/semloc/ SemLoc artifact @ c1db564 (Apache-2.0), with one patch routing LLM calls through our gateway
-infra/proxy/        Docker compose for the OpenAI-compatible LLM proxy; MODELS.md documents models and reasoning levels
-docs/               spec and plans (docs/superpowers), literature notes, LaTeX report and paper, slides
+Reference/          the papers we collected and cite: PDFs of every open-access one (papers/), notes and keywords (notes/)
+Code/               everything that runs; run commands from this folder
+  src/flx/          our code: LLM gateway, coverage matrices, SBFL, CovGate, ranking, statistics, BugsInPy probe
+  scripts/          experiment drivers (run_semloc.sh, run_matrix.sh, rq1_audit.py, covgate_eval.py, …)
+  tests/            pytest suite (TDD; run with .venv/bin/pytest)
+  data/             derived data: labels, dev/test split, coverage matrices, result tables
+  third_party/semloc/  SemLoc artifact @ c1db564 (Apache-2.0), with one patch routing LLM calls through our gateway
+  infra/proxy/      Docker compose for the OpenAI-compatible LLM proxy; MODELS.md documents models and reasoning levels
+Paper/              the final report (bao-cao.pdf, LaTeX in vi/), the arXiv paper (paper.pdf, LaTeX in paper-en/),
+                    generated tables and figures, references.bib, analysis notes (analysis/: contributions, failure analysis)
+Presentation/       the slides of the three progress talks and the defence (pptx + pdf); build scripts in build/
+docs/               course material (requirement/), group roles (phan-cong.md), spec and plans (superpowers/)
 ```
 
 ## Reproducing
 
-Full instructions, four reproduction levels and a result-to-script map: **[REPRODUCE.md](REPRODUCE.md)**. Run outputs, the LLM call log and the replayable LLM response cache are released as an archive attached to the GitHub release (`scripts/export_artifact.py`); `docker build -t grounded-or-guessed .` gives an offline environment in which `scripts/regenerate_all.sh` rebuilds every CSV and table byte-identically.
+Full instructions, four reproduction levels and a result-to-script map: **[Code/REPRODUCE.md](Code/REPRODUCE.md)**. Run outputs, the LLM call log and the replayable LLM response cache are released as an archive attached to the GitHub release (`Code/scripts/export_artifact.py`); `docker build -t grounded-or-guessed Code` gives an offline environment in which `Code/scripts/regenerate_all.sh` rebuilds every CSV and table byte-identically.
 
 ### Quick start
 
 Requirements: Linux, Python ≥ 3.10, [uv](https://github.com/astral-sh/uv), Docker (for the LLM proxy), TeX Live (report/paper).
 
 ```bash
+cd Code
 uv venv && uv pip install -e ".[dev]" -e third_party/semloc
 .venv/bin/pytest -q                                   # unit tests
 
@@ -69,6 +77,7 @@ See `CITATION.cff`.
 
 ## Credits and licences
 
-- Project code (`src/`, `scripts/`, `tests/`, `infra/`, `docs/`): MIT, see `LICENSE`.
-- `third_party/semloc/`: SemLoc by Zhaorui Yang, Haichao Zhu, Qian Zhang, Rajiv Gupta, Ashish Kundu — Apache-2.0 (`third_party/semloc/LICENSE.txt`), including the SemFault-250 benchmark and published results. We thank the authors for releasing their complete artifact; this study would not be possible otherwise.
+- Project code and documents (`Code/` except `Code/third_party/`, `Paper/`, `Presentation/build/`, `Reference/notes/`, `docs/`): MIT, see `LICENSE`.
+- `Reference/papers/`: arXiv preprints, copyright of their authors; kept for study and citation in this course.
+- `Code/third_party/semloc/`: SemLoc by Zhaorui Yang, Haichao Zhu, Qian Zhang, Rajiv Gupta, Ashish Kundu — Apache-2.0 (`Code/third_party/semloc/LICENSE.txt`), including the SemFault-250 benchmark and published results. We thank the authors for releasing their complete artifact; this study would not be possible otherwise.
 - Slides use a Slidesgo template (credits slide kept).
