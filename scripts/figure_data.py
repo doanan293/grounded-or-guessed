@@ -130,7 +130,7 @@ def semloc_example(run_dir: Path, program: str, failloc_rank: list[int]) -> dict
     }
 
 
-COV_EXAMPLE = "combine_responses"  # running example 2: the faulty line is run by failing tests only
+COV_EXAMPLE = "calibrate_score"  # running example 2: the faulty line is run by failing tests only; coverage ranks it higher in all 3 runs
 
 
 def cov_example(program: str) -> dict:

@@ -1,48 +1,51 @@
 {
- "program": "combine_responses",
+ "program": "calibrate_score",
  "label_lines": [
-  72
+  67
  ],
  "reviewed_lines": [
-  71,
-  72
+  65
  ],
  "code_lines": [
   {
+   "no": 31,
+   "text": "def calibrate_score("
+  },
+  {
    "no": 32,
-   "text": "def combine_responses("
+   "text": "    x0: float,"
   },
   {
    "no": 33,
-   "text": "    left: Sequence[int],"
+   "text": "    y0: float,"
   },
   {
    "no": 34,
-   "text": "    right: Sequence[int],"
+   "text": "    x1: float,"
   },
   {
    "no": 35,
-   "text": ") -> List[int]:"
+   "text": "    y1: float,"
   },
   {
    "no": 36,
-   "text": "    \"\"\"Merge two individually-sorted response sequences into one sorted list."
+   "text": "    x: float,"
   },
   {
    "no": 37,
-   "text": ""
+   "text": "    *,"
   },
   {
    "no": 38,
-   "text": "    Both *left* and *right* must already be sorted in non-decreasing order."
+   "text": "    clamp: bool = DEFAULT_CLAMP,"
   },
   {
    "no": 39,
-   "text": "    The function performs a single linear pass (classic merge) and returns"
+   "text": ") -> float:"
   },
   {
    "no": 40,
-   "text": "    a new list containing every element from both inputs, in order."
+   "text": "    \"\"\"Linearly interpolate a calibrated score between two anchor points."
   },
   {
    "no": 41,
@@ -50,59 +53,59 @@
   },
   {
    "no": 42,
-   "text": "    Args:"
+   "text": "    Given two calibration anchors (x0, y0) and (x1, y1), compute the"
   },
   {
    "no": 43,
-   "text": "        left:  First sorted sequence of response timestamps / priorities."
+   "text": "    linear estimate of the calibrated score at query point x."
   },
   {
    "no": 44,
-   "text": "        right: Second sorted sequence of response timestamps / priorities."
+   "text": ""
   },
   {
    "no": 45,
-   "text": ""
+   "text": "    Args:"
   },
   {
    "no": 46,
-   "text": "    Returns:"
+   "text": "        x0: The x-coordinate of the first calibration anchor."
   },
   {
    "no": 47,
-   "text": "        A single sorted list that is the union of *left* and *right*."
+   "text": "        y0: The calibrated score at x0."
   },
   {
    "no": 48,
-   "text": ""
+   "text": "        x1: The x-coordinate of the second calibration anchor."
   },
   {
    "no": 49,
-   "text": "    Raises:"
+   "text": "        y1: The calibrated score at x1."
   },
   {
    "no": 50,
-   "text": "        ValueError:   If either input is not sorted."
+   "text": "        x: The query point at which to estimate the calibrated score."
   },
   {
    "no": 51,
-   "text": "        OverflowError: If combined size exceeds ``MAX_MERGE_SIZE``."
+   "text": "        clamp: If True, restrict the output to lie within [y0, y1]"
   },
   {
    "no": 52,
-   "text": "    \"\"\""
+   "text": "            by clamping the interpolation parameter to [0, 1]."
   },
   {
    "no": 53,
-   "text": "    _validate_sorted(left, \"left\")"
+   "text": ""
   },
   {
    "no": 54,
-   "text": "    _validate_sorted(right, \"right\")"
+   "text": "    Returns:"
   },
   {
    "no": 55,
-   "text": "    _check_size_limit(left, right)"
+   "text": "        The interpolated calibrated score at x."
   },
   {
    "no": 56,
@@ -110,93 +113,81 @@
   },
   {
    "no": 57,
-   "text": "    i = j = 0"
+   "text": "    Raises:"
   },
   {
    "no": 58,
-   "text": "    merged: List[int] = []"
+   "text": "        ValueError: If the segment is degenerate (x0 == x1)."
   },
   {
    "no": 59,
-   "text": ""
+   "text": "    \"\"\""
   },
   {
    "no": 60,
-   "text": "    while i < len(left) and j < len(right):"
+   "text": "    _validate_segment(x0, x1)"
   },
   {
    "no": 61,
-   "text": "        if left[i] <= right[j]:"
+   "text": ""
   },
   {
    "no": 62,
-   "text": "            merged.append(left[i])"
+   "text": "    t = _compute_interpolation_param(x0, x1, x)"
   },
   {
    "no": 63,
-   "text": "            i += 1"
+   "text": "    y = y0 + t * (y1 - y0)"
   },
   {
    "no": 64,
-   "text": "        else:"
+   "text": ""
   },
   {
    "no": 65,
-   "text": "            merged.append(right[j])"
+   "text": "    if not clamp:"
   },
   {
    "no": 66,
-   "text": "            j += 1"
+   "text": "        lo, hi = (min(y0, y1), max(y0, y1))"
   },
   {
    "no": 67,
-   "text": ""
+   "text": "        if y < lo:"
   },
   {
    "no": 68,
-   "text": "    merged.extend(left[i:])"
+   "text": "            y = lo"
   },
   {
    "no": 69,
-   "text": "    merged.extend(right[j:])"
+   "text": "        if y > hi:"
   },
   {
    "no": 70,
-   "text": ""
+   "text": "            y = hi"
   },
   {
    "no": 71,
-   "text": "    if merged and left and right and merged[-1] == left[-1] == right[-1]:"
+   "text": ""
   },
   {
    "no": 72,
-   "text": "        merged.pop()"
+   "text": "    _log.debug(\"calibrate_score: t=%.4f, y=%.6f (clamp=%s)\", t, y, clamp)"
   },
   {
    "no": 73,
-   "text": ""
-  },
-  {
-   "no": 74,
-   "text": "    if len(merged) >= MERGE_LOG_THRESHOLD:"
-  },
-  {
-   "no": 75,
-   "text": "        _log.debug(\"Merged %d responses (threshold=%d)\", len(merged), MERGE_LOG_THRESHOLD)"
-  },
-  {
-   "no": 76,
-   "text": ""
-  },
-  {
-   "no": 77,
-   "text": "    return merged"
+   "text": "    return y"
   }
  ],
  "fp": {
+  "31": [
+   6,
+   4
+  ],
   "32": [
-   4,
-   6
+   0,
+   0
   ],
   "33": [
    0,
@@ -279,150 +270,137 @@
    0
   ],
   "53": [
-   4,
-   6
+   0,
+   0
   ],
   "54": [
-   4,
-   5
+   0,
+   0
   ],
   "55": [
-   4,
-   5
+   0,
+   0
   ],
   "56": [
    0,
    0
   ],
   "57": [
-   4,
-   5
+   0,
+   0
   ],
   "58": [
-   4,
-   5
+   0,
+   0
   ],
   "59": [
    0,
    0
   ],
   "60": [
-   4,
-   5
+   6,
+   4
   ],
   "61": [
-   4,
-   2
+   0,
+   0
   ],
   "62": [
-   4,
-   2
+   6,
+   3
   ],
   "63": [
-   4,
-   2
+   6,
+   3
   ],
   "64": [
    0,
    0
   ],
   "65": [
-   2,
-   1
+   6,
+   3
   ],
   "66": [
    2,
-   1
+   0
   ],
   "67": [
-   0,
+   2,
    0
   ],
   "68": [
-   4,
-   5
+   1,
+   0
   ],
   "69": [
-   4,
-   5
+   2,
+   0
   ],
   "70": [
-   0,
+   1,
    0
   ],
   "71": [
-   4,
-   5
+   0,
+   0
   ],
   "72": [
-   4,
-   0
+   6,
+   3
   ],
   "73": [
-   0,
-   0
-  ],
-  "74": [
-   4,
-   5
-  ],
-  "75": [
-   0,
-   0
-  ],
-  "76": [
-   0,
-   0
-  ],
-  "77": [
-   4,
-   5
+   6,
+   3
   ]
  },
- "n_fail": 4,
- "n_pass": 6,
+ "n_fail": 6,
+ "n_pass": 4,
  "failloc_top5": [
   [
-   71,
-   72
+   65,
+   38,
+   66,
+   67,
+   69
   ],
   [
-   71,
-   72,
-   68,
-   69,
-   61
+   65,
+   38,
+   66,
+   67,
+   69
   ],
   [
-   71,
-   72,
-   68,
-   69,
-   61
+   65,
+   38,
+   15,
+   66,
+   62
   ]
  ],
  "cov_top5": [
   [
-   71,
-   72,
-   68,
+   65,
+   66,
+   67,
    69,
-   61
+   70
   ],
   [
-   72,
-   71,
-   68,
+   65,
+   66,
+   67,
    69,
-   61
+   63
   ],
   [
-   71,
-   72,
-   68,
+   65,
+   66,
+   67,
    69,
-   61
+   63
   ]
  ],
- "cov_prompt": "The program below has exactly one faulty line. 4 tests fail and 6 pass.\nEach line is annotated with [f=<number of failing tests that execute it>/p=<number of passing tests>].\n\n1: from __future__ import annotations   [f=4/p=6]\n2:    [f=0/p=0]\n3: import logging   [f=4/p=6]\n4: from typing import List, Sequence   [f=4/p=6]\n5:    [f=0/p=0]\n6: _log = logging.getLogger(__name__)   [f=4/p=6]\n7:    [f=0/p=0]\n8: MAX_MERGE_SIZE = 100_000   [f=4/p=6]\n9: DEFAULT_SENTINEL = object()   [f=4/p=6]\n10: MERGE_LOG_THRESHOLD = 500   [f=4/p=6]\n11:    [f=0/p=0]\n12:    [f=0/p=0]\n13: def _validate_sorted(seq: Sequence, label: str) -> None:   [f=4/p=6]\n14:     \"\"\"Verify that the input sequence is sorted in non-decreasing order.\"\"\"   [f=0/p=0]\n15:     for k in range(1, len(seq)):   [f=4/p=6]\n16:         if seq[k] < seq[k - 1]:   [f=3/p=5]\n17:             raise ValueError(   [f=0/p=1]\n18:                 f\"{label} is not sorted at index {k}: \"   [f=0/p=0]\n19:                 f\"{seq[k - 1]} > {seq[k]}\"   [f=0/p=0]\n20:             )   [f=0/p=0]\n21:    [f=0/p=0]\n22:    [f=0/p=0]\n23: def _check_size_limit(left: Sequence, right: Sequence) -> None:   [f=4/p=6]\n24:     \"\"\"Raise if the combined length would exceed the configured limit.\"\"\"   [f=0/p=0]\n25:     total = len(left) + len(right)   [f=4/p=5]\n26:     if total > MAX_MERGE_SIZE:   [f=4/p=5]\n27:         raise OverflowError(   [f=0/p=0]\n28:             f\"Combined response count {total} exceeds MAX_MERGE_SIZE ({MAX_MERGE_SIZE})\"   [f=0/p=0]\n29:         )   [f=0/p=0]\n30:    [f=0/p=0]\n31:    [f=0/p=0]\n32: def combine_responses(   [f=4/p=6]\n33:     left: Sequence[int],   [f=0/p=0]\n34:     right: Sequence[int],   [f=0/p=0]\n35: ) -> List[int]:   [f=0/p=0]\n36:     \"\"\"Merge two individually-sorted response sequences into one sorted list.   [f=0/p=0]\n37:    [f=0/p=0]\n38:     Both *left* and *right* must already be sorted in non-decreasing order.   [f=0/p=0]\n39:     The function performs a single linear pass (classic merge) and returns   [f=0/p=0]\n40:     a new list containing every element from both inputs, in order.   [f=0/p=0]\n41:    [f=0/p=0]\n42:     Args:   [f=0/p=0]\n43:         left:  First sorted sequence of response timestamps / priorities.   [f=0/p=0]\n44:         right: Second sorted sequence of response timestamps / priorities.   [f=0/p=0]\n45:    [f=0/p=0]\n46:     Returns:   [f=0/p=0]\n47:         A single sorted list that is the union of *left* and *right*.   [f=0/p=0]\n48:    [f=0/p=0]\n49:     Raises:   [f=0/p=0]\n50:         ValueError:   If either input is not sorted.   [f=0/p=0]\n51:         OverflowError: If combined size exceeds ``MAX_MERGE_SIZE``.   [f=0/p=0]\n52:     \"\"\"   [f=0/p=0]\n53:     _validate_sorted(left, \"left\")   [f=4/p=6]\n54:     _validate_sorted(right, \"right\")   [f=4/p=5]\n55:     _check_size_limit(left, right)   [f=4/p=5]\n56:    [f=0/p=0]\n57:     i = j = 0   [f=4/p=5]\n58:     merged: List[int] = []   [f=4/p=5]\n59:    [f=0/p=0]\n60:     while i < len(left) and j < len(right):   [f=4/p=5]\n61:         if left[i] <= right[j]:   [f=4/p=2]\n62:             merged.append(left[i])   [f=4/p=2]\n63:             i += 1   [f=4/p=2]\n64:         else:   [f=0/p=0]\n65:             merged.append(right[j])   [f=2/p=1]\n66:             j += 1   [f=2/p=1]\n67:    [f=0/p=0]\n68:     merged.extend(left[i:])   [f=4/p=5]\n69:     merged.extend(right[j:])   [f=4/p=5]\n70:    [f=0/p=0]\n71:     if merged and left and right and merged[-1] == left[-1] == right[-1]:   [f=4/p=5]\n72:         merged.pop()   [f=4/p=0]\n73:    [f=0/p=0]\n74:     if len(merged) >= MERGE_LOG_THRESHOLD:   [f=4/p=5]\n75:         _log.debug(\"Merged %d responses (threshold=%d)\", len(merged), MERGE_LOG_THRESHOLD)   [f=0/p=0]\n76:    [f=0/p=0]\n77:     return merged   [f=4/p=5]\n\nFailing tests:\n- test_shared_tail_value_preserves_all_elements: assert [1, 2, 3, 4, 5] == [1, 2, 3, 4, 5, 5]\n- test_identical_sequences_double_elements: assert [1, 1, 2, 2, 3] == [1, 1, 2, 2, 3, 3]\n- test_single_shared_element: assert [7] == [7, 7]\n- test_all_duplicates_at_tail: assert [5, 5, 5, 5, 5] == [5, 5, 5, 5, 5, 5]\n\nReturn the five most suspicious line numbers, most suspicious first."
+ "cov_prompt": "The program below has exactly one faulty line. 6 tests fail and 4 pass.\nEach line is annotated with [f=<number of failing tests that execute it>/p=<number of passing tests>].\n\n1: from __future__ import annotations   [f=6/p=4]\n2:    [f=0/p=0]\n3: import logging   [f=6/p=4]\n4: from typing import Sequence, Optional   [f=6/p=4]\n5:    [f=0/p=0]\n6: \"\"\"   [f=6/p=4]\n7: Score calibration module for mapping raw model outputs to calibrated   [f=0/p=0]\n8: probability estimates. Uses piecewise-linear interpolation between   [f=0/p=0]\n9: known calibration anchor points, typically derived from isotonic   [f=0/p=0]\n10: regression or Platt scaling post-processing.   [f=0/p=0]\n11: \"\"\"   [f=0/p=0]\n12:    [f=0/p=0]\n13: _log = logging.getLogger(__name__)   [f=6/p=4]\n14:    [f=0/p=0]\n15: DEFAULT_CLAMP = True   [f=6/p=4]\n16: MIN_SEGMENT_LENGTH = 1e-12   [f=6/p=4]\n17: SCORE_PRECISION = 1e-9   [f=6/p=4]\n18:    [f=0/p=0]\n19:    [f=0/p=0]\n20: def _validate_segment(x0: float, x1: float) -> None:   [f=6/p=4]\n21:     \"\"\"Ensure the calibration segment is non-degenerate.\"\"\"   [f=0/p=0]\n22:     if abs(x1 - x0) < MIN_SEGMENT_LENGTH:   [f=6/p=4]\n23:         raise ValueError(\"degenerate segment\")   [f=0/p=1]\n24:    [f=0/p=0]\n25:    [f=0/p=0]\n26: def _compute_interpolation_param(x0: float, x1: float, x: float) -> float:   [f=6/p=4]\n27:     \"\"\"Compute the normalized interpolation parameter t in [x0, x1].\"\"\"   [f=0/p=0]\n28:     return (x - x0) / (x1 - x0)   [f=6/p=3]\n29:    [f=0/p=0]\n30:    [f=0/p=0]\n31: def calibrate_score(   [f=6/p=4]\n32:     x0: float,   [f=0/p=0]\n33:     y0: float,   [f=0/p=0]\n34:     x1: float,   [f=0/p=0]\n35:     y1: float,   [f=0/p=0]\n36:     x: float,   [f=0/p=0]\n37:     *,   [f=0/p=0]\n38:     clamp: bool = DEFAULT_CLAMP,   [f=0/p=0]\n39: ) -> float:   [f=0/p=0]\n40:     \"\"\"Linearly interpolate a calibrated score between two anchor points.   [f=0/p=0]\n41:    [f=0/p=0]\n42:     Given two calibration anchors (x0, y0) and (x1, y1), compute the   [f=0/p=0]\n43:     linear estimate of the calibrated score at query point x.   [f=0/p=0]\n44:    [f=0/p=0]\n45:     Args:   [f=0/p=0]\n46:         x0: The x-coordinate of the first calibration anchor.   [f=0/p=0]\n47:         y0: The calibrated score at x0.   [f=0/p=0]\n48:         x1: The x-coordinate of the second calibration anchor.   [f=0/p=0]\n49:         y1: The calibrated score at x1.   [f=0/p=0]\n50:         x: The query point at which to estimate the calibrated score.   [f=0/p=0]\n51:         clamp: If True, restrict the output to lie within [y0, y1]   [f=0/p=0]\n52:             by clamping the interpolation parameter to [0, 1].   [f=0/p=0]\n53:    [f=0/p=0]\n54:     Returns:   [f=0/p=0]\n55:         The interpolated calibrated score at x.   [f=0/p=0]\n56:    [f=0/p=0]\n57:     Raises:   [f=0/p=0]\n58:         ValueError: If the segment is degenerate (x0 == x1).   [f=0/p=0]\n59:     \"\"\"   [f=0/p=0]\n60:     _validate_segment(x0, x1)   [f=6/p=4]\n61:    [f=0/p=0]\n62:     t = _compute_interpolation_param(x0, x1, x)   [f=6/p=3]\n63:     y = y0 + t * (y1 - y0)   [f=6/p=3]\n64:    [f=0/p=0]\n65:     if not clamp:   [f=6/p=3]\n66:         lo, hi = (min(y0, y1), max(y0, y1))   [f=2/p=0]\n67:         if y < lo:   [f=2/p=0]\n68:             y = lo   [f=1/p=0]\n69:         if y > hi:   [f=2/p=0]\n70:             y = hi   [f=1/p=0]\n71:    [f=0/p=0]\n72:     _log.debug(\"calibrate_score: t=%.4f, y=%.6f (clamp=%s)\", t, y, clamp)   [f=6/p=3]\n73:     return y   [f=6/p=3]\n\nFailing tests:\n- test_clamp_above_upper_bound: assert 1.0 < 1e-09\n- test_clamp_below_lower_bound: assert 1.0 < 1e-09\n- test_no_clamp_allows_extrapolation: assert 1.0 < 1e-09\n- test_clamp_decreasing_segment_above: assert 10.0 < 1e-09\n- test_clamp_decreasing_segment_below: assert 10.0 < 1e-09\n- test_no_clamp_negative_extrapolation: assert 0.5 < 1e-09\n\nReturn the five most suspicious line numbers, most suspicious first."
 }

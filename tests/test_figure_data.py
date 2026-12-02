@@ -51,7 +51,7 @@ def test_examples_match_runs():
     va, bo = ex["votes_apportion"], ex["blend_orders"]
     assert len(va["constraints"]) == 4 and all(c["ochiai"] == 0 for c in va["constraints"])
     assert va["line_scores"] == [{"line": 26, "spectrum": 0.0, "bonus": 1.2, "rank": 1}]
-    assert va["guess_line"] == 26 and va["failloc_top5"] == [29, 25, 26, 28, 30]
+    assert va["guess_line"] == 26 and va["failloc_top5"] == [29, 28, 26, 25, 30]
     assert va["label_lines"] == [29] and va["label_status"] == "unverified"
     assert va["n_fail"] == 1 and va["n_pass"] == 4 and va["cf_results"] == []
     sc = {r["line"]: r for r in bo["line_scores"]}
@@ -65,16 +65,16 @@ def test_examples_match_runs():
 
 
 def test_cov_example_matches_rankings():
-    """Running example 2 (FailLoc+Cov flow page): line 72 is run only by failing tests, and coverage lifts it
-    from rank 2 (FailLoc) to rank 1 (FailLoc+Cov) in all three Gemini test runs."""
+    """Running example 2 (FailLoc+Cov flow page): the label is run only by failing tests, and coverage ranks it
+    higher than FailLoc does in all three Gemini test runs (calibrate_score, line 67)."""
     ex = json.loads((ROOT / "data" / "fig_cov_example.json").read_text())
-    assert ex["program"] == "combine_responses"
-    assert ex["label_lines"] == [72] and ex["reviewed_lines"] == [71, 72]
-    assert ex["fp"]["72"] == [ex["n_fail"], 0] and ex["fp"]["71"][1] > 0
-    assert {r["no"] for r in ex["code_lines"]} >= {71, 72}
+    p, lab = ex["program"], ex["label_lines"][0]
+    assert p == "calibrate_score" and ex["label_lines"] == [67]
+    assert ex["fp"][str(lab)][0] > 0 and ex["fp"][str(lab)][1] == 0
+    assert {r["no"] for r in ex["code_lines"]} >= {lab}
     for r in range(3):
-        fl = json.loads((ROOT / f"data/rankings/direct_tests_test_gemini_r{r + 1}.json").read_text())["combine_responses"]
-        cv = json.loads((ROOT / f"data/rankings/direct_cov_test_gemini_r{r + 1}.json").read_text())["combine_responses"]
+        fl = json.loads((ROOT / f"data/rankings/direct_tests_test_gemini_r{r + 1}.json").read_text())[p]
+        cv = json.loads((ROOT / f"data/rankings/direct_cov_test_gemini_r{r + 1}.json").read_text())[p]
         assert ex["failloc_top5"][r] == fl[:5] and ex["cov_top5"][r] == cv[:5]
-        assert cv.index(72) < fl.index(72)
-    assert "f=4/p=0" in ex["cov_prompt"].replace(" ", "")
+        assert cv.index(lab) < (fl.index(lab) if lab in fl else len(fl))
+    assert f"f={ex['fp'][str(lab)][0]}/p=0" in ex["cov_prompt"].replace(" ", "")

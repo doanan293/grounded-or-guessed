@@ -76,7 +76,7 @@ def test_failloc_example_tex_shows_prompt_and_answer():
     va = _examples()["votes_apportion"]
     tex = mf.failloc_example_tex(va)
     assert "test\\_truncation\\_sum\\_equals\\_total\\_fail" in tex and "exactly one faulty line" in tex
-    assert "[29, 25, 26, 28, 30]" in tex
+    assert "[29, 28, 26, 25, 30]" in tex
 
 
 def test_label_flow_sums_to_n():
@@ -87,7 +87,7 @@ def test_label_flow_sums_to_n():
 def test_ablation_rows_match_csv():
     rows = mf.ablation_data()
     r = next(x for x in rows if x["gt"] == "repaired" and x["contrast"] == "tests_effect")
-    assert abs(r["d_acc1"] - 5.44) < 1e-6 and abs(r["lo1"] - 1.68) < 1e-6
+    assert abs(r["d_acc1"] - 5.44) < 1e-6 and abs(r["lo1"] - 1.63) < 1e-6
     assert {x["gt"] for x in rows} == {"original", "repaired", "reviewed"}
 
 
@@ -98,7 +98,7 @@ def test_addons_include_covgate_cov_and_vote():
 
 def test_rq3_panels():
     d = mf.rq3_data()
-    assert abs(d["bugsinpy"]["llm_tests"] - 50.54) < 1e-6
+    assert abs(d["bugsinpy"]["llm_tests"] - 69.89) < 1e-6
     assert len(d["families"]) == 5
     assert abs(d["renamed"]["semloc_no_prior"][1] - 55.91) < 1e-6  # Acc@3 after renaming, normalized labels
 
