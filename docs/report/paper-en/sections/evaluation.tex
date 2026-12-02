@@ -220,10 +220,12 @@ Fig.~\ref{fig:improvement} summarizes FailLoc against SemLoc across label sets a
 
 On the 31 youtube-dl bugs (RQ4a, Table~\ref{tab:bip}), SemLoc's top-1 is the guess by construction, and the
 guess's Acc@1 (\BipAllLlmGuessAccOneMean\%) is SemLoc's; the spectrum alone places \BipAllSemlocSpectrumAccOneMean\% first,
-close to SBFL (\BipAllSbflOchiaiAccOneMean\%). FailLoc points the same way as on SemFault-250 (Acc@3
-\BipAllLlmTestsAccThreeMean\% vs.\ \BipAllSemlocPriorAccThreeMean\%) and coverage again adds nothing
-(\BipAllLlmCoverageAccThreeMean\%), but with 31 bugs from one project the CI [\BipAllLlmTestsDAccThreeLo,
-\BipAllLlmTestsDAccThreeHi] includes zero. On real bugs every method is far from the ceiling. ``Fault reached'' keeps the
+close to SBFL (\BipAllSbflOchiaiAccOneMean\%). FailLoc beats SemLoc on real bugs as well: Acc@1
+\BipAllLlmTestsAccOneMean\% vs.\ \BipAllSemlocPriorAccOneMean\% ($\Delta$ \BipAllLlmTestsDAccOne{} points, CI
+[\BipAllLlmTestsDAccOneLo, \BipAllLlmTestsDAccOneHi]) and Acc@3 \BipAllLlmTestsAccThreeMean\% vs.\
+\BipAllSemlocPriorAccThreeMean\% (CI [\BipAllLlmTestsDAccThreeLo, \BipAllLlmTestsDAccThreeHi]); both intervals exclude
+zero, though the 31 bugs come from one project. Coverage does not help here either (Acc@1 \BipAllLlmCoverageAccOneMean\%,
+Acc@3 \BipAllLlmCoverageAccThreeMean\%). ``Fault reached'' keeps the
 bugs where a failing test executes a labeled line; ``artifact's own metric'' is the rank the released runner reports,
 i.e., that of the LLM's guess.
 

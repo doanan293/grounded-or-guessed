@@ -189,9 +189,12 @@ gần như không chỉ ra dòng lỗi: Ruff (mọi luật) trúng \StatReviewed
 
 Hình~\ref{fig:rq3} tóm tắt ba thí nghiệm. \textbf{(a) Lỗi thật BugsInPy} (31 lỗi youtube-dl): Acc@1 của SemLoc chính là
 của dòng đoán (\BipAllLlmGuessAccOneMean\%), riêng phổ chỉ \BipAllSemlocSpectrumAccOneMean\%, gần SBFL (Ochiai,
-\BipAllSbflOchiaiAccOneMean\%); FailLoc cùng chiều với SemFault-250 (Acc@3 \BipAllLlmTestsAccThreeMean\% so với
-\BipAllSemlocPriorAccThreeMean\%) nhưng khoảng tin cậy [\BipAllLlmTestsDAccThreeLo; \BipAllLlmTestsDAccThreeHi] chứa 0,
-và mọi phương pháp còn xa trần. \textbf{(b) Đổi tên định danh}: dòng LLM đoán không đổi đáng kể (Acc@1 $\Delta$
+\BipAllSbflOchiaiAccOneMean\%); FailLoc cũng thắng SemLoc trên lỗi thật: Acc@1 \BipAllLlmTestsAccOneMean\% so với
+\BipAllSemlocPriorAccOneMean\% ($\Delta$ \BipAllLlmTestsDAccOne{} điểm, khoảng tin cậy [\BipAllLlmTestsDAccOneLo;
+\BipAllLlmTestsDAccOneHi]) và Acc@3 \BipAllLlmTestsAccThreeMean\% so với \BipAllSemlocPriorAccThreeMean\% (khoảng tin cậy
+[\BipAllLlmTestsDAccThreeLo; \BipAllLlmTestsDAccThreeHi]); cả hai khoảng đều không chứa 0, dù 31 lỗi đến từ một dự án.
+Thêm độ phủ cũng không giúp (Acc@1 \BipAllLlmCoverageAccOneMean\%, Acc@3 \BipAllLlmCoverageAccThreeMean\%).
+\textbf{(b) Đổi tên định danh}: dòng LLM đoán không đổi đáng kể (Acc@1 $\Delta$
 \RenRepairedLlmGuessDAccOne{} [\RenRepairedLlmGuessDAccOneLo; \RenRepairedLlmGuessDAccOneHi]), nên không có dấu hiệu
 đoán nhờ nhớ tên; phổ vi phạm không điểm thưởng mất \RenRepairedSemlocNoPriorDAccThree{} điểm Acc@3; FailLoc và
 FailLoc+Cov không đổi đáng kể (Acc@3 $\Delta$ \RenRepairedLlmTestsDAccThree{} [\RenRepairedLlmTestsDAccThreeLo;
@@ -280,4 +283,4 @@ viên không có lỗi (tập dev, nhãn đã rà soát), thường bằng cách
 để \emph{gợi ý} lỗi ở đâu nhưng quá yếu để \emph{chứng minh} lỗi ở đâu.
 
 \textbf{Bộ dữ liệu bão hòa.} Trên nhãn đã rà soát, FailLoc đạt Acc@3 \RqTwoReviewedAllLlmTestsAccThreeMean\%: hàm ngắn,
-lỗi nhỏ, tên kiểm thử nói gần như thẳng ý định bị vi phạm; trên lỗi thật (mục~\ref{sec:rq4}) mọi phương pháp còn xa trần.
+lỗi nhỏ, tên kiểm thử nói gần như thẳng ý định bị vi phạm; trên 31 lỗi thật (mục~\ref{sec:rq4}) một prompt đã đạt Acc@3 \BipAllLlmTestsAccThreeMean\%, nên lỗi thật cũng chưa cho thấy cần pipeline phức tạp hơn.
