@@ -13,7 +13,10 @@ if [ -f "$WORKDIR/.flx_run_id" ] && [ "$(cat "$WORKDIR/.flx_run_id")" != "$RUN_I
     exit 3
 fi
 mkdir -p "$WORKDIR" && echo "$RUN_ID" > "$WORKDIR/.flx_run_id"
+# values already set in the environment (e.g. a different provider's URL and key) win over .env
+_keep=$(env | grep -E '^(FLX_LLM_BASE_URL|FLX_LLM_API_KEY|FLX_REQUIRE_SERVED)=' || true)
 set -a; [ -f "$ROOT/.env" ] && . "$ROOT/.env"; set +a
+while IFS= read -r _l; do [ -n "$_l" ] && export "$_l"; done <<< "$_keep"
 export FLX_USE_GATEWAY=1 FLX_RUN_ID="$RUN_ID"
 export PATH="$ROOT/.venv/bin:$PATH"  # SemLoc shells out to a bare `pytest`
 export FLX_LLM_LOG="${FLX_LLM_LOG:-$ROOT/runs/llm_log.jsonl}" FLX_LLM_CACHE_DIR="${FLX_LLM_CACHE_DIR:-$ROOT/runs/llm_cache}"

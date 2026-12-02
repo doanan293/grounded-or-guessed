@@ -99,7 +99,7 @@ def test_addons_include_covgate_cov_and_vote():
 def test_rq3_panels():
     d = mf.rq3_data()
     assert abs(d["bugsinpy"]["llm_tests"] - 69.89) < 1e-6
-    assert len(d["families"]) == 5
+    assert len(d["families"]) == 6  # five other models plus DeepSeek V4.1 Flash
     assert abs(d["renamed"]["semloc_no_prior"][1] - 55.91) < 1e-6  # Acc@3 after renaming, normalized labels
 
 

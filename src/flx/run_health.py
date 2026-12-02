@@ -13,12 +13,24 @@ import sys
 from pathlib import Path
 
 
+PASS_GAP_S = 120  # SemLoc workers call the LLM in one burst; a longer silence separates two passes of the pipeline
+
+
 def unrecovered_errors(records: list[dict], run_id: str) -> list[str]:
-    last: dict[str, dict] = {}
-    for r in records:
-        if r.get("run_id") == run_id:
-            last[r["key"]] = r
-    return sorted(k for k, r in last.items() if r.get("error"))
+    """Keys whose last record is an error AND that the final pipeline pass still asked for.
+
+    SemLoc skips later constraints once an earlier counterfactual decides the outcome, so after a failed call is
+    retried successfully the pipeline never asks the abandoned prompts again; their old error records are not
+    failures of the finished run. A key counts only if it was requested in the last pass (records since the last
+    silence longer than PASS_GAP_S)."""
+    mine = sorted((r for r in records if r.get("run_id") == run_id), key=lambda r: r["ts"])
+    last: dict[str, dict] = {r["key"]: r for r in mine}
+    start = 0
+    for i in range(1, len(mine)):
+        if mine[i]["ts"] - mine[i - 1]["ts"] > PASS_GAP_S:
+            start = i
+    final = {r["key"] for r in mine[start:]}
+    return sorted(k for k, r in last.items() if r.get("error") and k in final)
 
 
 def cf_error_programs(workdir: Path) -> list[str]:
