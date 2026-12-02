@@ -107,6 +107,37 @@ def test_log_records_served_model(env, monkeypatch):
     assert [r["served_model"] for r in _log(env)] == ["served-m", "served-m"]
 
 
+def test_require_served_refuses_substituted_model(env, monkeypatch):
+    """A router that answers with another model: the answer is neither returned nor cached, and the log says why."""
+    c = _use(monkeypatch, FakeClient())  # FakeClient serves "served-<model>"
+    monkeypatch.setenv("FLX_REQUIRE_SERVED", "deepseek")
+    monkeypatch.setenv("FLX_LLM_MAX_RETRIES", "2")
+    with pytest.raises(llm_gateway.LLMUnavailable):
+        llm_gateway.chat("step-5", "s", "u")
+    assert c.calls == 3 and not list((env / "cache").glob("*.json"))
+    assert all("required 'deepseek'" in r["error"] for r in _log(env))
+
+
+def test_require_served_ignores_cached_substituted_answer(env, monkeypatch):
+    """An answer cached from a substituted model must not be replayed once a served model is required."""
+    c = _use(monkeypatch, FakeClient(content="from-step"))
+    llm_gateway.chat("step-5", "s", "u")  # cached with served_model "served-step-5"
+    monkeypatch.setenv("FLX_REQUIRE_SERVED", "served-step")
+    assert llm_gateway.chat("step-5", "s", "u") == "from-step" and c.calls == 1  # matches: cache reused
+    monkeypatch.setenv("FLX_REQUIRE_SERVED", "deepseek")
+    with pytest.raises(llm_gateway.LLMUnavailable):
+        monkeypatch.setenv("FLX_LLM_MAX_RETRIES", "0")
+        llm_gateway.chat("step-5", "s", "u")  # does not match: cache skipped, network answers wrongly, refused
+    assert c.calls == 2
+
+
+def test_require_served_accepts_matching_model(env, monkeypatch):
+    c = _use(monkeypatch, FakeClient(content="ok"))
+    monkeypatch.setenv("FLX_REQUIRE_SERVED", "deepseek")
+    assert llm_gateway.chat("nvidia-deepseek-x", "s", "u") == "ok"
+    assert c.calls == 1 and _log(env)[0]["error"] is None
+
+
 def test_client_timeout_from_env(monkeypatch):
     seen = {}
     monkeypatch.setattr(llm_gateway.openai, "OpenAI", lambda **kw: seen.update(kw) or object())

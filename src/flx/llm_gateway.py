@@ -68,8 +68,11 @@ def chat(model: str, system: str, user: str, temperature: float = 0.0,
            "cache_hit": False, "prompt_tokens": None, "completion_tokens": None,
            "latency_s": None, "error": None, "served_model": None, "key": key}
 
-    if use_cache and cache_file.exists():
-        cached = json.loads(cache_file.read_text())
+    cached = json.loads(cache_file.read_text()) if use_cache and cache_file.exists() else None
+    need = os.environ.get("FLX_REQUIRE_SERVED")
+    if cached and need and need not in (cached.get("served_model") or ""):
+        cached = None  # an earlier answer from a substituted model is not reused
+    if cached:
         _log({**rec, "cache_hit": True, "prompt_tokens": cached.get("prompt_tokens"),
               "completion_tokens": cached.get("completion_tokens"), "served_model": cached.get("served_model")})
         return cached["content"]
@@ -90,6 +93,15 @@ def chat(model: str, system: str, user: str, temperature: float = 0.0,
     for attempt in range(max_retries + 1):
         try:
             resp = _client().chat.completions.create(**kwargs)
+            need = os.environ.get("FLX_REQUIRE_SERVED")  # reseller routers may answer with another model: refuse that
+            served = getattr(resp, "model", None) or ""
+            if need and need not in served:
+                _log({**rec, "latency_s": time.time() - t0, "served_model": served,
+                      "error": f"served by {served!r}, required {need!r}"})
+                if attempt >= max_retries:
+                    raise LLMUnavailable(f"{model}: answered by {served!r}, required {need!r}")
+                time.sleep(min(2 * 2 ** attempt, 60))
+                continue
             break
         except openai.APIError as e:
             limit = min(max_retries, timeout_retries) if isinstance(e, openai.APITimeoutError) else max_retries

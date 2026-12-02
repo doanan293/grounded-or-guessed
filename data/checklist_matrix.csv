@@ -19,11 +19,11 @@ LLM direct,ground truth: original → repaired,acc3,0.43,0.6491,0.2191,rq2_ours.
 LLM direct,repeats (ours),n,,3.0,,rq2_ours.csv
 LLM direct,McNemar vs SemLoc (max p over repeats),p (Acc@3),,0.0124,,rq2_ours.csv
 LLM direct,cost,LLM tokens / program,,2506.0,,llm_cost.csv
-LLM + coverage (ours),ground truth: original → repaired,acc1,0.4017,0.586,0.1843,rq2_ours.csv:llm_coverage
-LLM + coverage (ours),ground truth: original → repaired,acc3,0.6817,0.9246,0.2429,rq2_ours.csv:llm_coverage
+LLM + coverage (ours),ground truth: original → repaired,acc1,0.4217,0.6053,0.1836,rq2_ours.csv:llm_coverage
+LLM + coverage (ours),ground truth: original → repaired,acc3,0.6867,0.9281,0.2414,rq2_ours.csv:llm_coverage
 LLM + coverage (ours),repeats (ours),n,,3.0,,rq2_ours.csv
-LLM + coverage (ours),McNemar vs SemLoc (max p over repeats),p (Acc@3),,0.0001,,rq2_ours.csv
-LLM + coverage (ours),cost,LLM tokens / program,,2572.0,,llm_cost.csv
+LLM + coverage (ours),McNemar vs SemLoc (max p over repeats),p (Acc@3),,0.0,,rq2_ours.csv
+LLM + coverage (ours),cost,LLM tokens / program,,5058.0,,llm_cost.csv
 SemLoc,scoring: author → fair,acc1,0.428,0.428,0.0,rq1_audit.csv:semloc_claude_T0.8
 SemLoc,scoring: author → fair,acc3,0.68,0.656,-0.024,rq1_audit.csv:semloc_claude_T0.8
 SemLoc,scoring: author → fair,acc5,0.768,0.768,0.0,rq1_audit.csv:semloc_claude_T0.8

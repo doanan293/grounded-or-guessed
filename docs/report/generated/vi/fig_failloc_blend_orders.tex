@@ -49,12 +49,12 @@
 76: ~~~~return merged\\
 ~\\
 Failing tests:\\
-- test\_matching\_last\_elements\_preserved: \\
-- test\_identical\_streams: \\
-- test\_all\_equal\_elements: \\
-- test\_shared\_tail\_value\_three\_elements: \\
+- test\_matching\_last\_elements\_preserved: assert [1, 3, 5] == [1, 3, 5, 5]\\
+- test\_identical\_streams: assert [2, 2, 4, 4, 6] == [2, 2, 4, 4, 6, 6]\\
+- test\_all\_equal\_elements: assert [7, 7, 7, 7] == [7, 7, 7, 7, 7]\\
+- test\_shared\_tail\_value\_three\_elements: assert [1, 2, 5, 8, 10] == [1, 2, 5, 8, 10, 10]\\
 ~\\
 Return the five most suspicious line numbers, most suspicious first.}}
 
 \medskip
-\fbox{\parbox{0.95\linewidth}{Câu trả lời của LLM (năm dòng nghi nhất): \texttt{[72, 73, 64, 65, 71]}; dòng lỗi theo nhãn: 72.}}}
+\fbox{\parbox{0.95\linewidth}{Câu trả lời của LLM (năm dòng nghi nhất): \texttt{[72, 73, 64, 65, 63]}; dòng lỗi theo nhãn: 72.}}}

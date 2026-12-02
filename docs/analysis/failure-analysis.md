@@ -9,21 +9,21 @@ Trên 190 [`\FailProgramsN`] chương trình test có ground truth đã sửa:
 | Nhóm | Định nghĩa | Số chương trình |
 |---|---|---|
 | `guess_right` | dòng LLM tự đoán (`fault_line`) là dòng ground truth | 103 [`\FailGuessRightN`] |
-| `coverage_only_wins` | SemLoc trượt top-3, LLM + độ phủ trúng top-3 | 33 [`\FailCoverageOnlyWinsN`] |
+| `coverage_only_wins` | SemLoc trượt top-3, LLM + độ phủ trúng top-3 | 34 [`\FailCoverageOnlyWinsN`] |
 | `rescued_by_spectrum` | đoán sai nhưng SemLoc vẫn có dòng lỗi trong top-3 | 25 [`\FailRescuedBySpectrumN`] |
 | `prior_hurts` | phổ ngữ nghĩa xếp dòng lỗi hạng 1, điểm thưởng đẩy dòng đoán sai lên trên | 20 [`\FailPriorHurtsN`] |
-| `gt_suspect` | ground truth chưa kiểm chứng được và mọi phương pháp trượt top-3 | 7 [`\FailGtSuspectN`] |
+| `gt_suspect` | ground truth chưa kiểm chứng được và mọi phương pháp trượt top-3 | 6 [`\FailGtSuspectN`] |
 | `all_miss` | còn lại: mọi phương pháp trượt | 2 [`\FailAllMissN`] |
 
 Khoảng một nửa số chương trình được giải quyết bởi chính dòng đoán; 25 [`\FailRescuedBySpectrumN`] chương trình là nơi bằng chứng thực thi thật sự "cứu" SemLoc — phiên bản theo chương trình của phân rã Shapley (`data/rq_decomposition.csv`).
 
 ## 2. Phát hiện chính: phần lớn "thất bại" là dòng kề cạnh
 
-**Độ lệch dòng top-1 − ground truth gần nhất**, gộp 3 lần chạy (`data/failure_offsets.csv`). Dòng LLM tự đoán: 0 → 307 [`\OffLlmGuessZeroCount`]; +1 → 101 [`\OffLlmGuessOneCount`]; +2 → 61 [`\OffLlmGuessTwoCount`]; −1 → 28 [`\OffLlmGuessMinusOneCount`]; −2 → 26 [`\OffLlmGuessMinusTwoCount`]; |lệch| > 3 → 32 [`\OffLlmGuessFarCount`]. LLM + độ phủ lệch cùng hướng: +1 → 116 [`\OffLlmCoverageOneCount`] so với −1 → 24 [`\OffLlmCoverageMinusOneCount`]. Lần đoán sai lệch hẳn **xuống dưới** ground truth.
+**Độ lệch dòng top-1 − ground truth gần nhất**, gộp 3 lần chạy (`data/failure_offsets.csv`). Dòng LLM tự đoán: 0 → 307 [`\OffLlmGuessZeroCount`]; +1 → 101 [`\OffLlmGuessOneCount`]; +2 → 61 [`\OffLlmGuessTwoCount`]; −1 → 28 [`\OffLlmGuessMinusOneCount`]; −2 → 26 [`\OffLlmGuessMinusTwoCount`]; |lệch| > 3 → 32 [`\OffLlmGuessFarCount`]. LLM + độ phủ lệch cùng hướng: +1 → 107 [`\OffLlmCoverageOneCount`] so với −1 → 27 [`\OffLlmCoverageMinusOneCount`]. Lần đoán sai lệch hẳn **xuống dưới** ground truth.
 
 **Quan hệ cú pháp** giữa dòng đoán (đa số) và ground truth, trên 87 [`\FailWrongGuessN`] chương trình đoán sai (`line_relation`, `src/flx/failures.py`): 45 [`\FailRelationHeaderBodyN`] là cặp đầu câu lệnh ghép (`if`/`for`/`while`/…) và câu lệnh nó bảo vệ; 42 [`\FailRelationOtherN`] là quan hệ khác (chủ yếu cùng luồng dữ liệu, xem P4).
 
-**Độ nhạy của Acc@1** (`data/failure_tolerance.csv`) khi chấp nhận cả đầu khối lẫn câu lệnh được bảo vệ. SemLoc: 53,9 [`\TolSemlocAccOneExact`] (chặt chẽ) → 74,6 [`\TolSemlocAccOneGuardStrict`] (chỉ dòng đầu khối và dòng đầu tiên của thân) → 76,7 [`\TolSemlocAccOneGuardOrBody`] (cận trên: cả câu lệnh đầu tiên của thân, tối đa 3 dòng, kể cả khối lồng nhau). LLM + độ phủ: 58,6 [`\TolLlmCoverageAccOneExact`] → 80,0 [`\TolLlmCoverageAccOneGuardStrict`] → 82,1 [`\TolLlmCoverageAccOneGuardOrBody`]. Hơn 20 điểm Acc@1 phụ thuộc vào việc người gán nhãn chọn dòng điều kiện hay dòng thân — lớn hơn mọi khác biệt giữa các phương pháp dùng LLM trong RQ2. Thứ tự giữa các phương pháp không đổi.
+**Độ nhạy của Acc@1** (`data/failure_tolerance.csv`) khi chấp nhận cả đầu khối lẫn câu lệnh được bảo vệ. SemLoc: 53,9 [`\TolSemlocAccOneExact`] (chặt chẽ) → 74,6 [`\TolSemlocAccOneGuardStrict`] (chỉ dòng đầu khối và dòng đầu tiên của thân) → 76,7 [`\TolSemlocAccOneGuardOrBody`] (cận trên: cả câu lệnh đầu tiên của thân, tối đa 3 dòng, kể cả khối lồng nhau). LLM + độ phủ: 60,5 [`\TolLlmCoverageAccOneExact`] → 80,9 [`\TolLlmCoverageAccOneGuardStrict`] → 83,0 [`\TolLlmCoverageAccOneGuardOrBody`]. Hơn 20 điểm Acc@1 phụ thuộc vào việc người gán nhãn chọn dòng điều kiện hay dòng thân — lớn hơn mọi khác biệt giữa các phương pháp dùng LLM trong RQ2. Thứ tự giữa các phương pháp không đổi.
 
 ## 3. Đọc các ca: năm mẫu nguyên nhân
 

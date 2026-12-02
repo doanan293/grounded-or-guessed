@@ -2,9 +2,9 @@
  "adjust_allocation": [
   67,
   65,
-  64,
   63,
-  61
+  61,
+  58
  ],
  "adjust_portfolio": [
   68,
@@ -15,23 +15,23 @@
  ],
  "attention_mask_merge": [
   67,
-  57,
+  66,
+  65,
   60,
-  61,
-  65
+  57
  ],
  "bandwidth_apportion": [
   69,
   32,
   65,
   64,
-  67
+  55
  ],
  "budget_mix": [
   71,
-  69,
   65,
-  28,
+  69,
+  57,
   62
  ],
  "bump_conversion": [
@@ -39,7 +39,14 @@
   57,
   56,
   54,
-  53
+  52
+ ],
+ "bump_purchase": [
+  64,
+  63,
+  62,
+  60,
+  59
  ],
  "calibrate_latency": [
   70,
@@ -51,9 +58,9 @@
  "calibrate_score": [
   65,
   66,
-  67,
-  69,
-  68
+  68,
+  70,
+  62
  ],
  "calibrate_trend": [
   63,
@@ -71,10 +78,10 @@
  ],
  "email_send_quota": [
   66,
-  28,
+  68,
   58,
   59,
-  16
+  28
  ],
  "estimate_reliability": [
   68,
@@ -88,14 +95,14 @@
   64,
   65,
   66,
-  28
+  73
  ],
  "event_gate": [
   62,
-  57,
   64,
+  20,
   26,
-  16
+  57
  ],
  "gain_trendline": [
   70,
@@ -119,81 +126,81 @@
   70
  ],
  "histogram_bucket_merge": [
+  78,
+  77,
   69,
   70,
-  71,
-  72,
-  78
+  62
  ],
  "inspection_booking": [
   65,
   22,
-  68,
   71,
-  72
+  72,
+  64
  ],
  "limit_query": [
   69,
-  36,
+  71,
   64,
-  24,
+  36,
   28
  ],
  "limit_sensor": [
   64,
   66,
-  59,
   27,
-  57
+  59,
+  60
  ],
  "load_rolling_avg": [
   68,
   65,
   63,
-  72,
-  60
+  60,
+  61
  ],
  "message_counter": [
   61,
+  62,
   60,
   58,
-  55,
-  56
+  30
  ],
  "metric_rolling_avg": [
-  76,
   70,
-  31,
+  67,
+  68,
   63,
-  64
+  59
  ],
  "optimizer_step_guard": [
-  66,
   62,
+  66,
+  60,
   32,
-  33,
   26
  ],
  "payment_payout": [
   73,
-  27,
+  70,
   68,
-  69,
-  70
+  71,
+  27
  ],
  "percentile_estimator": [
   59,
   60,
-  55,
   16,
-  24
+  24,
+  52
  ],
  "prices_stream": [
   82,
   81,
-  78,
-  79,
-  66
+  74,
+  75,
+  76
  ],
  "probability_rebalance": [
   59,
@@ -207,56 +214,56 @@
   75,
   76,
   70,
-  71
+  35
  ],
  "realign_power": [
   59,
-  57,
-  56,
   55,
-  53
+  57,
+  53,
+  25
  ],
  "request_token_bucket": [
   62,
   61,
-  57,
-  58,
-  59
+  63,
+  64,
+  57
  ],
  "rolling_errors": [
   62,
   66,
   59,
-  60,
-  29
+  57,
+  64
  ],
  "rolling_usage": [
   67,
   64,
   71,
-  30,
-  73
+  73,
+  30
  ],
  "sales_window_avg": [
   71,
   66,
   67,
   69,
-  64
+  73
  ],
  "schedule_call": [
-  71,
+  72,
   75,
-  76,
+  71,
   62,
   65
  ],
  "shift_demand": [
-  23,
-  58,
+  64,
   60,
   62,
-  64
+  58,
+  53
  ],
  "shift_feature": [
   61,
@@ -275,43 +282,43 @@
  "slots_apportion": [
   70,
   36,
-  64,
   67,
-  62
+  68,
+  64
  ],
  "temperature_window_avg": [
   67,
   64,
   65,
-  71,
-  61
+  69,
+  71
  ],
  "tensor_slice_pad": [
   64,
   63,
   60,
-  61,
+  56,
   24
  ],
  "time_range_filter": [
   75,
   70,
-  73,
-  68,
-  66
+  66,
+  67,
+  68
  ],
  "timestamps_stream": [
   75,
+  74,
   65,
   66,
-  67,
   69
  ],
  "token_expiry_check": [
-  69,
   64,
+  69,
   27,
-  67,
+  57,
   62
  ],
  "track_release": [
@@ -319,34 +326,27 @@
   59,
   58,
   55,
-  56
+  62
  ],
  "upload_gate": [
   74,
-  30,
   64,
   65,
-  62
+  30,
+  16
  ],
  "versions_stream": [
   81,
+  80,
   73,
   74,
-  75,
-  76
+  75
  ],
  "view_tally": [
   68,
   67,
   64,
-  70,
-  61
- ],
- "bump_purchase": [
-  64,
-  63,
-  62,
-  66,
-  67
+  34,
+  70
  ]
 }

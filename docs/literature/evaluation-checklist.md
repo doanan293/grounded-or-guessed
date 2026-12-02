@@ -54,11 +54,11 @@ ground truth). "Before" and "after" are the two sides of each check.
 | LLM direct | repeats (ours) | n | – | 3 | – |
 | LLM direct | McNemar vs SemLoc (max p over repeats) | p (Acc@3) | – | 0.012 | – |
 | LLM direct | cost | LLM tokens / program | – | 2,506 | – |
-| LLM + coverage (ours) | ground truth: original → repaired | acc1 | 40.2 | 58.6 | +18.4 |
-| LLM + coverage (ours) | ground truth: original → repaired | acc3 | 68.2 | 92.5 | +24.3 |
+| LLM + coverage (ours) | ground truth: original → repaired | acc1 | 42.2 | 60.5 | +18.4 |
+| LLM + coverage (ours) | ground truth: original → repaired | acc3 | 68.7 | 92.8 | +24.1 |
 | LLM + coverage (ours) | repeats (ours) | n | – | 3 | – |
 | LLM + coverage (ours) | McNemar vs SemLoc (max p over repeats) | p (Acc@3) | – | 0.000 | – |
-| LLM + coverage (ours) | cost | LLM tokens / program | – | 2,572 | – |
+| LLM + coverage (ours) | cost | LLM tokens / program | – | 5,058 | – |
 | SemLoc | scoring: author → fair | acc1 | 42.8 | 42.8 | +0.0 |
 | SemLoc | scoring: author → fair | acc3 | 68.0 | 65.6 | -2.4 |
 | SemLoc | scoring: author → fair | acc5 | 76.8 | 76.8 | +0.0 |

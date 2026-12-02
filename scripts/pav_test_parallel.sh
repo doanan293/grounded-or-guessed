@@ -6,7 +6,9 @@ set -u
 cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
 export PYTHONPATH=src
-G=gemini-3.8-flash-high
+# Antigravity dropped the gemini-3.8-flash-high id on 30/11/2026; the same Gemini 3.8 Flash is now listed as
+# gemini-3.8-flash-tiered (provider-default thinking, as before). Repeats started earlier used the -high id.
+G=${G:-gemini-3.8-flash-tiered}
 W=${WORKERS:-4}
 deadline=$(( $(date +%s) + 72 * 3600 ))
 

@@ -26,7 +26,8 @@ LIST_METHODS = [("LLM direct", "direct_test_gemini_r", "Gemini 3.8 Flash"),
                 ("LLM + coverage", "direct_cov_sub50_luna_r", "GPT-6 luna"),
                 ("LLM + coverage", "direct_cov_sub50_claude55_r", "Claude Sonnet 5.5"),
                 ("LLM + coverage", "direct_cov_sub50_gptoss_r", "gpt-oss-120b"),
-                ("LLM + coverage", "direct_cov_sub50_flashlite_r", "Gemini 3.5 Flash-Lite")]
+                ("LLM + coverage", "direct_cov_sub50_flashlite_r", "Gemini 3.5 Flash-Lite"),
+                ("LLM + coverage", "direct_cov_sub50_deepseek_r", "DeepSeek V4.1 Flash")]
 
 
 def _cost_rows() -> list[dict]:

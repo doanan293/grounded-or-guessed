@@ -10,9 +10,9 @@ CovGate,gpt-oss-120b,48,3,0.5,0.7083,4635
 SemLoc,Gemini 3.5 Flash-Lite,48,3,0.4514,0.6597,3634
 CovGate,Gemini 3.5 Flash-Lite,48,3,0.4514,0.7153,3634
 LLM direct,Gemini 3.8 Flash,48,3,0.6319,0.6736,2506
-LLM + coverage,Gemini 3.8 Flash,48,3,0.5972,0.9583,2572
-LLM + coverage,GPT-6 luna,48,3,0.5347,0.9306,1463
-LLM + coverage,Claude Sonnet 5.5,48,3,0.5833,0.9583,2164
-LLM + coverage,gpt-oss-120b,48,3,0.5556,0.9583,2179
-LLM + coverage,Gemini 3.5 Flash-Lite,48,3,0.5556,0.8333,1692
+LLM + coverage,Gemini 3.8 Flash,48,3,0.6319,0.9722,5058
+LLM + coverage,GPT-6 luna,48,3,0.5694,0.9167,3110
+LLM + coverage,Claude Sonnet 5.5,48,3,0.5833,0.9514,4381
+LLM + coverage,gpt-oss-120b,48,3,0.5556,0.9375,4414
+LLM + coverage,Gemini 3.5 Flash-Lite,48,3,0.5347,0.875,3431
 SBFL Ochiai,-,48,1,0.0208,0.1875,0

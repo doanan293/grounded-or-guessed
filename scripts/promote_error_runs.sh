@@ -12,7 +12,7 @@ A=$R/names_only
 PREFIXES="direct_tests_test_gemini direct_tests_bip_gemini direct_tests_dev_gemini direct_tests_renamed_gemini
 direct_cov_test_gemini direct_cov_bip_gemini direct_cov_renamed_gemini
 direct_tests_sub50_claude55 direct_tests_sub50_flashlite direct_tests_sub50_gptoss direct_tests_sub50_luna
-direct_cov_sub50_claude55 direct_cov_sub50_flashlite direct_cov_sub50_gptoss direct_cov_sub50_luna pav_test_gemini"
+direct_cov_sub50_claude55 direct_cov_sub50_flashlite direct_cov_sub50_gptoss direct_cov_sub50_luna"
 
 src() {  # rerun file for <prefix> <repeat>
   case $1 in

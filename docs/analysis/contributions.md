@@ -21,13 +21,13 @@ Mọi con số dưới đây là một macro trong `docs/report/generated/number
 - **Giới hạn.** Vòng đầu người duyệt xem gợi ý; duyệt mù chỉ trên mẫu nhỏ; kết quả chính báo trên bộ gốc và bộ đã sửa.
 
 ### C3. Một prompt có kiểm thử thất bại thắng quy trình nhiều bước
-- **Khẳng định.** LLM + kiểm thử thất bại hơn SemLoc ở Acc@1 trên cả ba bộ nhãn: +7,7 [`\RqTwoOriginalAllLlmTestsDAccOne`] (gốc), +10,3 [`\RqTwoRepairedAllLlmTestsDAccOne`] CI [+5,6 [`\RqTwoRepairedAllLlmTestsDAccOneLo`]; +15,7 [`\RqTwoRepairedAllLlmTestsDAccOneHi`]] (đã sửa), +12,5 [`\RqTwoReviewedAllLlmTestsDAccOne`] (đã rà soát); Acc@3 +14,6 [`\RqTwoRepairedAllLlmTestsDAccThree`] (đã sửa). Chi phí 2,0 [`\CostLlmTestsTokensK`] nghìn token mỗi chương trình so với 14,0 [`\CostSemlocTokensK`] nghìn.
-- **Trên lỗi thật:** Acc@3 71,0 [`\BipAllLlmTestsAccThreeMean`] so với 53,8 [`\BipAllSemlocPriorAccThreeMean`], CI [−3,2 [`\BipAllLlmTestsDAccThreeLo`]; +36,6 [`\BipAllLlmTestsDAccThreeHi`]] còn chứa 0.
+- **Khẳng định.** LLM + kiểm thử thất bại hơn SemLoc ở Acc@1 trên cả ba bộ nhãn: +7,3 [`\RqTwoOriginalAllLlmTestsDAccOne`] (gốc), +10,3 [`\RqTwoRepairedAllLlmTestsDAccOne`] CI [+5,6 [`\RqTwoRepairedAllLlmTestsDAccOneLo`]; +15,9 [`\RqTwoRepairedAllLlmTestsDAccOneHi`]] (đã sửa), +12,8 [`\RqTwoReviewedAllLlmTestsDAccOne`] (đã rà soát); Acc@3 +14,9 [`\RqTwoRepairedAllLlmTestsDAccThree`] (đã sửa). Chi phí 2,0 [`\CostLlmTestsTokensK`] nghìn token mỗi chương trình so với 14,0 [`\CostSemlocTokensK`] nghìn.
+- **Trên lỗi thật:** Acc@3 88,2 [`\BipAllLlmTestsAccThreeMean`] so với 53,8 [`\BipAllSemlocPriorAccThreeMean`], CI [+18,3 [`\BipAllLlmTestsDAccThreeLo`]; +50,5 [`\BipAllLlmTestsDAccThreeHi`]] còn chứa 0.
 - **Bằng chứng.** `data/rq2_ours.csv`, `data/rq3_bugsinpy.csv`, `data/llm_cost.csv`.
 - **Giới hạn.** Một mô hình chính; một hàm mỗi lần; tên kiểm thử của bộ dữ liệu mô tả rất rõ ý định.
 
 ### C4. Thêm phức tạp không thu hẹp được khoảng cách — và vì sao
-- **Kiểm thử thất bại là tín hiệu chính:** Acc@3 +25,6 [`\AblRepairedAllTestsEffectDAccThree`] so với LLM hỏi thẳng. **Độ phủ không giúp:** Acc@3 +1,9 [`\AblRepairedAllCoverageEffectDAccThree`], Acc@1 −5,6 [`\AblRepairedAllCoverageEffectDAccOne`] CI [−9,4 [`\AblRepairedAllCoverageEffectDAccOneLo`]; −2,3 [`\AblRepairedAllCoverageEffectDAccOneHi`]].
+- **Kiểm thử thất bại là tín hiệu chính:** Acc@3 +26,0 [`\AblRepairedAllTestsEffectDAccThree`] so với LLM hỏi thẳng. **Độ phủ không giúp:** Acc@3 +1,9 [`\AblRepairedAllCoverageEffectDAccThree`], Acc@1 −3,7 [`\AblRepairedAllCoverageEffectDAccOne`] CI [−6,8 [`\AblRepairedAllCoverageEffectDAccOneLo`]; −1,1 [`\AblRepairedAllCoverageEffectDAccOneHi`]].
 - **CovGate** (phá hòa Ochiai): Acc@3 +3,7 [`\RqTwoRepairedAllCovgateDAccThree`], Acc@1 không đổi.
 - **Đề xuất rồi kiểm chứng** (dev): cấu hình được chọn 90,7 [`\PavDevChosenReviewedAccOne`] so với bước đề xuất 90,7 [`\PavDevStageReviewedAccOne`]; cấu hình mạnh tay 79,3 [`\PavDevWorstReviewedAccOne`]. **Biểu quyết** (dev): 92,0 [`\VoteReviewedVoteAccOne`] so với 90,7 [`\VoteReviewedSingleAccOne`].
 - **Phân tích tĩnh:** ruff luật mặc định trúng 1 [`\StatReviewedRuffDefaultOnFaultLine`] chương trình; ruff mọi luật trúng 25 [`\StatReviewedRuffAllOnFaultLine`], thấp hơn mức ngẫu nhiên 56,3 [`\StatReviewedRuffAllOnFaultLineByChance`]; pyrefly 0 [`\StatReviewedPyreflyOnFaultLine`].

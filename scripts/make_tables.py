@@ -347,7 +347,7 @@ def pareto_figure(path: Path, lang: str = "en") -> None:
     style = {"SemLoc": ("#2a78d6", "o"), "CovGate": ("#2a78d6", "o"), "LLM + coverage": ("#1baf7a", "s"),
              "LLM direct": ("#eb6834", "^")}
     short = {"Gemini 3.8 Flash": "Gemini 3.8", "GPT-6 luna": "luna", "Claude Sonnet 5.5": "Sonnet 5.5",
-             "gpt-oss-120b": "gpt-oss", "Gemini 3.5 Flash-Lite": "Flash-Lite"}
+             "gpt-oss-120b": "gpt-oss", "Gemini 3.5 Flash-Lite": "Flash-Lite", "DeepSeek V4.1 Flash": "DeepSeek"}
     plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(3.5, 2.7))
     pts = {(r["method"], r["model"]): (float(r["tokens_per_program"]), 100 * float(r["acc3"]))

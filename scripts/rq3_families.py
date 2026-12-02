@@ -25,6 +25,7 @@ FAMILIES = [  # (label, run prefix, served model id)
     ("Claude Sonnet 5.5", "semloc_sub50_claude55", "claude-sonnet-5-5"),
     ("gpt-oss-120b", "semloc_sub50_gptoss", "gpt-oss-120b-medium"),
     ("Gemini 3.5 Flash-Lite", "semloc_sub50_flashlite", "gemini-3.5-flash-lite"),
+    ("DeepSeek V4.1 Flash", "semloc_sub50_deepseek", "deepseek-deepseek-v4.1-flash:free"),
 ]
 
 
@@ -46,7 +47,7 @@ METHODS = ("semloc", "semloc_no_prior", "covgate")
 DIRECT = {"llm_tests": "direct_tests", "llm_coverage": "direct_cov"}
 DIRECT_FAMILY = {"semloc_test_gemini": "test_gemini", "semloc_sub50_luna": "sub50_luna",
                  "semloc_sub50_claude55": "sub50_claude55", "semloc_sub50_gptoss": "sub50_gptoss",
-                 "semloc_sub50_flashlite": "sub50_flashlite"}
+                 "semloc_sub50_flashlite": "sub50_flashlite", "semloc_sub50_deepseek": "sub50_deepseek"}
 
 
 def direct_files(method: str, prefix: str, progs: list[str]) -> list[Path]:
