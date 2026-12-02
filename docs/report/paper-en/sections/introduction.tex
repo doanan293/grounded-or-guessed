@@ -26,7 +26,7 @@ the guess bonus that the paper does not describe, and on labels checked by execu
 \textbf{RQ2 (comparison):} Is a single prompt with the failing tests at least as accurate as SemLoc, and at what cost?
 \textbf{RQ3 (why):} Which signal drives the difference (failing tests or coverage), and do more elaborate additions help?
 \textbf{RQ4 (robustness):} Do the conclusions hold (a)~on real bugs (BugsInPy~\cite{widyasari2020}), (b)~on identifier-renamed
-programs, (c)~across five models and (d)~on all three label sets? Every LLM configuration runs three times, with program- and template-cluster bootstrap confidence intervals.
+programs, (c)~across six models and (d)~on all three label sets? Every LLM configuration runs three times, with program- and template-cluster bootstrap confidence intervals.
 
 \noindent\textbf{Contributions.}
 \begin{itemize}
@@ -45,7 +45,7 @@ patches as arbiter), voting and static analysis do not improve on the simple pro
 tests at many non-faulty candidate lines.
 \item \textbf{C4 (RQ4), robustness:} the simple prompt still beats SemLoc on real BugsInPy bugs (Acc@3
 \BipAllLlmTestsAccThreeMean\% vs.\ \BipAllSemlocPriorAccThreeMean\%), barely moves on identifier-renamed programs (Acc@3
-\RenRepairedLlmTestsDAccThree{} points), and does not lose to SemLoc with any of five models.
+\RenRepairedLlmTestsDAccThree{} points), and does not lose to SemLoc with any of six models.
 \end{itemize}
 Alongside, we provide a seven-item evaluation checklist and a fully replayable artifact, including every reviewer's
 answers. Code, data and LLM logs: \url{https://github.com/doanan293/grounded-or-guessed}.

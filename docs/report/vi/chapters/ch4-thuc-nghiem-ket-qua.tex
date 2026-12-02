@@ -84,8 +84,8 @@ nào chạy tới (chỉ tính lỗi được chạy tới: \RqTwoOriginalExecut
 SBFL (Ochiai) thấp nhất ở Acc@1 và Acc@3 trên mọi bộ nhãn. Ở Acc@5, FailLoc đạt \RqTwoRepairedAllLlmTestsAccFiveMean\% so với
 \RqTwoRepairedAllSemlocAccFiveMean\% của SemLoc trên bộ đã chuẩn hóa, nhưng trên nhãn gốc SemLoc cao hơn
 (\RqTwoOriginalAllSemlocAccFiveMean\% so với \RqTwoOriginalAllLlmTestsAccFiveMean\%); FailLoc chỉ trả về năm dòng. Trên một tập con
-(\ParetoSemlocGeminiThreeEightFlashN{} chương trình), FailLoc+Cov có Acc@3 cao hơn và tốn ít token hơn SemLoc với cả năm mô
-hình (Hình~\ref{fig:pareto}; chưa có khoảng tin cậy). Trên bộ đã rà soát FailLoc đạt Acc@3 \RqTwoReviewedAllLlmTestsAccThreeMean\%:
+(\ParetoSemlocGeminiThreeEightFlashN{} chương trình), FailLoc+Cov tốn ít token hơn SemLoc ở cả sáu mô hình và có Acc@3 cao hơn ở năm mô hình; với DeepSeek V4.1 Flash thì thấp hơn khoảng hai điểm
+nhưng chỉ dùng chưa đến nửa số token (Hình~\ref{fig:pareto}; chưa có khoảng tin cậy). Trên bộ đã rà soát FailLoc đạt Acc@3 \RqTwoReviewedAllLlmTestsAccThreeMean\%:
 SemFault-250 gần như bão hòa với một prompt đơn giản (Mục~\ref{chap:that-bai}).
 
 \begin{table}[H]
@@ -213,14 +213,15 @@ FailLoc+Cov không đổi đáng kể (Acc@3 $\Delta$ \RenRepairedLlmTestsDAccTh
 \RenRepairedLlmTestsDAccThreeHi] và \RenRepairedLlmCoverageDAccThree{} [\RenRepairedLlmCoverageDAccThreeLo;
 \RenRepairedLlmCoverageDAccThreeHi]).
 \textbf{(c) Họ mô hình} (tập con \ParetoSemlocGeminiThreeEightFlashN{} chương trình, chưa có khoảng tin cậy): bỏ điểm
-thưởng làm Acc@1 của SemLoc giảm ở cả năm mô hình, nhưng mức giảm khác nhau nhiều và không theo độ mạnh của mô hình:
+thưởng làm Acc@1 của SemLoc giảm ở cả sáu mô hình, nhưng mức giảm khác nhau nhiều và không theo độ mạnh của mô hình:
 Gemini 3.8 Flash từ \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% xuống
 \FamRepairedGeminiThreeEightFlashSemlocNoPriorAccOneMean\%, GPT-6 luna từ \FamRepairedGptSixLunaSemlocAccOneMean\% xuống
-\FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%. FailLoc hơn SemLoc rõ ở Acc@1 trên bốn mô hình (Claude Sonnet 5.5
+\FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%. FailLoc hơn SemLoc rõ ở Acc@1 trên bốn trong sáu mô hình (Claude Sonnet 5.5
 \FamRepairedClaudeSonnetFiveFiveLlmTestsAccOneMean\% so với \FamRepairedClaudeSonnetFiveFiveSemlocAccOneMean\%, Gemini 3.5
 Flash-Lite \FamRepairedGeminiThreeFiveFlashLiteLlmTestsAccOneMean\% so với
 \FamRepairedGeminiThreeFiveFlashLiteSemlocAccOneMean\%) và ngang SemLoc trên GPT-6 luna
-(\FamRepairedGptSixLunaLlmTestsAccOneMean\% so với \FamRepairedGptSixLunaSemlocAccOneMean\%). Với prompt FailLoc, luna
+(\FamRepairedGptSixLunaLlmTestsAccOneMean\% so với \FamRepairedGptSixLunaSemlocAccOneMean\%) và DeepSeek V4.1 Flash
+(\FamRepairedDeepseekVFourOneFlashLlmTestsAccOneMean\% so với \FamRepairedDeepseekVFourOneFlashSemlocAccOneMean\%). Với prompt FailLoc, luna
 thường trả ít hơn năm dòng, nên Acc@3 của nó (\FamRepairedGptSixLunaLlmTestsAccThreeMean\%) thấp hơn SemLoc
 (\FamRepairedGptSixLunaSemlocAccThreeMean\%). FailLoc trên luna được gọi qua OpenAI API vì tài khoản Codex hết hạn mức; một
 lần chạy FailLoc+Cov qua cùng API trả đủ năm dòng và cho độ chính xác như khi qua Codex, nên đường gọi không phải nguyên nhân. \textbf{(d) Ba bộ nhãn}: FailLoc hơn SemLoc ở Acc@1 trên cả ba bộ; trên nhãn gốc, khoảng tin cậy ở
@@ -229,7 +230,7 @@ Acc@3 chứa 0 và ở Acc@5 SemLoc cao hơn (Bảng~\ref{tab:ket-qua-chinh}).
 \begin{figure}[H]
 \centering
 \includegraphics{../generated/vi/fig_rq3.pdf}
-\caption{Độ bền: (a) lỗi thật BugsInPy, (b) trước và sau khi đổi tên định danh, (c) năm họ mô hình trên một tập con cố định của tập test}
+\caption{Độ bền: (a) lỗi thật BugsInPy, (b) trước và sau khi đổi tên định danh, (c) sáu họ mô hình trên một tập con cố định của tập test}
 \label{fig:rq3}
 \end{figure}
 

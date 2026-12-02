@@ -16,7 +16,7 @@ dời khi rà soát (Mục~\ref{sec:overclaim}).
 \item \textbf{RQ3}: kiểm thử thất bại là tín hiệu chính, độ phủ không giúp; CovGate chỉ tăng Acc@3 của SemLoc, còn
 FailLoc+Verify, FailLoc+Vote và phân tích tĩnh không cải thiện được; không cách nào thu hẹp khoảng cách với FailLoc.
 \item \textbf{RQ4}: trên lỗi thật kết quả cùng chiều nhưng chưa đủ mẫu; đổi tên làm yếu phổ ràng buộc nhưng không ảnh
-hưởng dòng đoán hay FailLoc+Cov; ở cả năm mô hình, bỏ điểm thưởng đều làm Acc@1 của SemLoc giảm.
+hưởng dòng đoán hay FailLoc+Cov; ở cả sáu mô hình, bỏ điểm thưởng đều làm Acc@1 của SemLoc giảm.
 \end{itemize}
 
 \begin{figure}[H]
@@ -44,7 +44,7 @@ Mỗi đóng góp có bằng chứng là tệp dữ liệu trong kho mã (\textt
   \PavmechReviewedOtherLineFixable\% lần thử tại dòng không có lỗi (tập dev, nhãn đã rà soát; Mục~\ref{chap:that-bai}).
 \item \textbf{C4 (RQ4). Kiểm chứng độ bền}: FailLoc vẫn thắng SemLoc trên lỗi thật BugsInPy (Acc@3
   \BipAllLlmTestsAccThreeMean\% so với \BipAllSemlocPriorAccThreeMean\%), gần như không đổi khi mã bị đổi tên định danh
-  (Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và không thua SemLoc ở cả năm họ mô hình.
+  (Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và không thua SemLoc ở cả sáu họ mô hình.
 \end{itemize}
 
 Kèm theo các đóng góp là bảng kiểm tra bảy mục (phá hòa, mẫu số, dòng lỗi kiểm chứng, loại bỏ thành phần ẩn, lặp và
@@ -78,7 +78,7 @@ bốn nhóm hạn chế sau có thể ảnh hưởng tới tính hợp lệ củ
 \item \textbf{Prompt và tên kiểm thử}: prompt của FailLoc do nhóm viết, không tinh chỉnh; tên kiểm thử của SemFault-250
   ``nói hộ'' ý định, nhóm chưa chạy thí nghiệm giấu tên kiểm thử.
 \item \textbf{Lỗi thật}: chỉ 31 lỗi của một dự án (youtube-dl), hàm đích lấy từ bản sửa nên định vị cấp hàm chưa được đánh giá.
-\item \textbf{Mô hình}: một mô hình chính; nghiên cứu năm mô hình chạy trên một tập con, chưa có khoảng tin cậy, và
+\item \textbf{Mô hình}: một mô hình chính; nghiên cứu sáu mô hình chạy trên một tập con, chưa có khoảng tin cậy, và
   FailLoc trên GPT-6 luna gọi qua OpenAI API thay vì Codex.
 \end{itemize}
 

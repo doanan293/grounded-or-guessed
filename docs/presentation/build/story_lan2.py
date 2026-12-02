@@ -173,7 +173,7 @@ def pages(bd) -> None:
     bd.A("rq3_thiet_ke.svg", P("rq3-ba-cach", 380, 104, 550, [
         ("Lỗi thật BugsInPy (Widyasari 2020)", f"{m('BipAllSemlocPriorN')} lỗi thật của dự án youtube-dl, mỗi lỗi kèm test fail."),
         ("Mã đổi tên định danh", "Tên thành v1, v2, xóa chú thích. Nếu LLM nhớ bộ dữ liệu thì độ chính xác sẽ giảm."),
-        ("Năm họ mô hình", "Gemini 3.8 Flash, GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b, Gemini 3.5 Flash-Lite."),
+        ("Sáu họ mô hình", "Gemini 3.8 Flash, GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b, Gemini 3.5 Flash-Lite, DeepSeek V4.1 Flash."),
     ], size=15, h=290))
 
     # 10. three prompt levels on the running example
@@ -462,7 +462,7 @@ def notes(bd) -> dict:
                    "gợi ý của LLM, nên nhóm làm thêm một vòng duyệt mù: phiếu không ghi nhãn nào, và kết quả ủng hộ bộ "
                    "nhãn đã rà soát.",
         "rq3_thiet_ke": f"RQ4 thử độ bền theo ba cách: {m('BipAllSemlocPriorN')} lỗi thật của BugsInPy, mã đã đổi tên mọi định "
-                        "danh để kiểm tra LLM có nhớ bộ dữ liệu không, và năm họ mô hình khác nhau. Bên trái là hàm ví dụ trước và sau khi đổi "
+                        "danh để kiểm tra LLM có nhớ bộ dữ liệu không, và sáu họ mô hình khác nhau. Bên trái là hàm ví dụ trước và sau khi đổi "
                         "tên: các tên gợi ý như weights hay shares thành v4, v8, còn chú thích và docstring ở các dòng tô màu bị "
                         "xóa, số dòng giữ nguyên.",
         "ba_prompt": "Đây là ba mức prompt trên ví dụ 1. LLM-Direct chỉ có mã; FailLoc thêm tên và lỗi của test fail; FailLoc+Cov "
@@ -485,10 +485,10 @@ def notes(bd) -> dict:
         "doi_ten": "Khi đổi tên mọi định danh, dòng LLM đoán gần như giữ nguyên, nhưng SemLoc trừ Bonus giảm mạnh: ràng buộc "
                    "LLM viết dựa vào tên gợi ý. FailLoc và FailLoc+Cov gần như không đổi, nên kết quả của FailLoc không đến từ "
                    "việc LLM nhớ bộ dữ liệu.",
-        "ho_mo_hinh": f"Với {r3['n_families']} chương trình và năm họ mô hình, SemLoc trừ Bonus có Acc@1 thấp hơn SemLoc ở "
+        "ho_mo_hinh": f"Với {r3['n_families']} chương trình và sáu họ mô hình, SemLoc trừ Bonus có Acc@1 thấp hơn SemLoc ở "
                       f"{sum(v['semloc_no_prior'] < v['semloc'] for v in r3['families'].values())} trên "
                       f"{len(r3['families'])} họ. Vậy ở mô hình nào, hạng 1 của SemLoc cũng dựa vào dòng LLM đoán. FailLoc, hình thoi "
-                      "cam, hơn SemLoc rõ ở bốn họ; với GPT-6 luna thì hai phương pháp ngang nhau ở Acc@1. Luna với prompt FailLoc "
+                      "cam, hơn SemLoc rõ ở bốn họ; với GPT-6 luna và DeepSeek V4.1 Flash thì hai phương pháp ngang nhau ở Acc@1. Luna với prompt FailLoc "
                       "thường chỉ trả hai, ba dòng thay vì năm, nên Acc@3 của nó thấp hơn.",
         "ablation_kq": "Ablation trả lời vì sao FailLoc thắng. Thêm test fail vào prompt tăng Acc@3 trên cả ba bộ nhãn; thêm độ "
                        "phủ từng dòng thì không tăng. LLM không cần thông tin mà phương pháp SBFL dùng.",
@@ -502,7 +502,7 @@ def notes(bd) -> dict:
                       "dòng LLM đoán nhờ điểm thưởng bài báo không mô tả, và gần một nửa nhãn gốc lệch nên nhóm công bố hai bộ "
                       "nhãn mới. C2: FailLoc, chỉ một prompt có test fail, thắng SemLoc trên cả ba bộ nhãn và rẻ hơn nhiều. "
                       "C3: FailLoc thắng nhờ thông tin của test fail, còn thêm phức tạp không giúp. C4: FailLoc vẫn thắng trên "
-                      "lỗi thật, gần như không đổi khi mã bị đổi tên, và không thua SemLoc ở cả năm họ mô hình.",
+                      "lỗi thật, gần như không đổi khi mã bị đổi tên, và không thua SemLoc ở cả sáu họ mô hình.",
         "tien_do_2": "Về tiến độ, chuẩn hóa và rà soát nhãn, phương pháp FailLoc và so sánh chính đã xong. Lần 3 nhóm trình "
                      "bày độ bền, ablation, các hướng bổ sung, chi phí và đóng góp khoa học. Bài báo arXiv và phân tích thất "
                      "bại để dành cho buổi bảo vệ.",

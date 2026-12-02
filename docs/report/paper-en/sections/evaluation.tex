@@ -9,8 +9,8 @@ BugsInPy~\cite{widyasari2020} whose environment builds, whose triggering tests f
 whose coverage can be measured; the target function is the one containing a developer-changed line that a declared
 failing test executes, and its changed lines are the ground truth. The renamed variant replaces every program-defined
 identifier with an opaque name and blanks comments while preserving line numbers and each test's outcome (199 test
-programs). The main model is Gemini~3.8 Flash; the model-family study adds GPT-6 luna, Claude Sonnet~5.5, gpt-oss-120b
-and Gemini~3.5 Flash-Lite on a fixed subset of the test split (\ParetoSemlocGeminiThreeEightFlashN{} programs with
+programs). The main model is Gemini~3.8 Flash; the model-family study adds GPT-6 luna, Claude Sonnet~5.5, gpt-oss-120b,
+Gemini~3.5 Flash-Lite and DeepSeek V4.1 Flash on a fixed subset of the test split (\ParetoSemlocGeminiThreeEightFlashN{} programs with
 repaired labels). All models run at their provider-default reasoning level; SemLoc and the single-prompt methods run at
 $T=\ConstTemperature$. Every LLM configuration is repeated three times; a run is used only if it finished without
 unrecovered LLM errors. Differences are $\Delta$ (percentage points) with \ConstCiLevel\% bootstrap CIs that resample
@@ -209,9 +209,9 @@ total is SemLoc as released; lower block: all four signals (a different system).
 \resizebox{\columnwidth}{!}{\input{../generated/rq_decomposition_ours}}
 \end{table}
 
-Fig.~\ref{fig:pareto} places five models on one subset using the single prompt with coverage,
-the variant run on every model: for every model it has higher Acc@3 at lower cost than SemLoc. These per-model comparisons
-have no CIs; at Acc@1 GPT-6 luna does not improve.
+Fig.~\ref{fig:pareto} places six models on one subset using the single prompt with coverage,
+the variant run on every model: it costs less than SemLoc for all six, and has higher Acc@3 on five; on DeepSeek V4.1 Flash its
+Acc@3 is about two points lower at under half the tokens. These per-model comparisons have no CIs; at Acc@1 GPT-6 luna does not improve.
 
 \begin{figure}[!t]
 \centering
@@ -266,21 +266,22 @@ leaves test names intact, so they still state the intent.
 \end{table*}
 
 Across model families on the subset (RQ4c, Table~\ref{tab:fam}; no CIs), every model leans on the guess: without the bonus,
-SemLoc's Acc@1 falls on all five, by amounts that differ widely and do not follow model strength (Gemini 3.8 Flash from
+SemLoc's Acc@1 falls on all six, by amounts that differ widely and do not follow model strength (Gemini 3.8 Flash from
 \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% to \FamRepairedGeminiThreeEightFlashSemlocNoPriorAccOneMean\%, GPT-6
 luna from \FamRepairedGptSixLunaSemlocAccOneMean\% to \FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%); the subset is too
-small to rank models on this effect. FailLoc clearly beats SemLoc at Acc@1 on four models (e.g.\ Claude
+small to rank models on this effect. FailLoc clearly beats SemLoc at Acc@1 on four of six models (e.g.\ Claude
 Sonnet 5.5, \FamRepairedClaudeSonnetFiveFiveLlmTestsAccOneMean\% vs.\ \FamRepairedClaudeSonnetFiveFiveSemlocAccOneMean\%;
 Gemini 3.5 Flash-Lite, \FamRepairedGeminiThreeFiveFlashLiteLlmTestsAccOneMean\% vs.\
 \FamRepairedGeminiThreeFiveFlashLiteSemlocAccOneMean\%) and ties it on GPT-6 luna
-(\FamRepairedGptSixLunaLlmTestsAccOneMean\% vs.\ \FamRepairedGptSixLunaSemlocAccOneMean\%). With the FailLoc prompt, luna often
+(\FamRepairedGptSixLunaLlmTestsAccOneMean\% vs.\ \FamRepairedGptSixLunaSemlocAccOneMean\%) and DeepSeek V4.1 Flash
+(\FamRepairedDeepseekVFourOneFlashLlmTestsAccOneMean\% vs.\ \FamRepairedDeepseekVFourOneFlashSemlocAccOneMean\%). With the FailLoc prompt, luna often
 returns fewer than five lines, so its Acc@3 (\FamRepairedGptSixLunaLlmTestsAccThreeMean\%) falls below SemLoc's
 (\FamRepairedGptSixLunaSemlocAccThreeMean\%). Luna's FailLoc runs went through the OpenAI API after the Codex quota ran out; a
 FailLoc+Cov run through the same API returned full lists and matched the Codex runs, so the access route is not the cause.
 
 \begin{table}[!t]
 \centering
-\caption{RQ4c: five models on the same subset (repaired labels, three repeats, no CIs)}
+\caption{RQ4c: six models on the same subset (repaired labels, three repeats, no CIs)}
 \label{tab:fam}
 \resizebox{\columnwidth}{!}{\input{../generated/rq3_families}}
 \end{table}

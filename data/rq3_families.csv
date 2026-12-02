@@ -24,6 +24,11 @@ original,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,semloc_no_prior,50,3,0.1533
 original,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,covgate,50,3,0.3067,0.0231,0.5933,0.0306,0.7067,0.0115
 original,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,llm_tests,50,3,0.4067,0.0115,0.5867,0.0115,0.5867,0.0115
 original,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,llm_coverage,50,3,0.3333,0.0115,0.64,0.0529,0.6667,0.0416
+original,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,semloc,50,3,0.3667,0.0115,0.7267,0.0115,0.84,0.02
+original,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,semloc_no_prior,50,3,0.32,0.0346,0.68,0.0,0.8,0.0346
+original,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,covgate,50,3,0.3667,0.0115,0.7267,0.0115,0.8333,0.0115
+original,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,llm_tests,50,3,0.3933,0.0115,0.6133,0.0611,0.62,0.0721
+original,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,llm_coverage,50,3,0.3667,0.0115,0.6067,0.0115,0.6067,0.0115
 repaired,Gemini 3.8 Flash,gemini-3.8-flash-n,semloc,48,3,0.5556,0.0318,0.875,0.0,0.9097,0.0318
 repaired,Gemini 3.8 Flash,gemini-3.8-flash-n,semloc_no_prior,48,3,0.5,0.0551,0.8472,0.012,0.8819,0.0241
 repaired,Gemini 3.8 Flash,gemini-3.8-flash-n,covgate,48,3,0.5556,0.0318,0.8819,0.012,0.9236,0.012
@@ -49,6 +54,11 @@ repaired,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,semloc_no_prior,48,3,0.2361
 repaired,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,covgate,48,3,0.4514,0.0318,0.7153,0.012,0.7847,0.0241
 repaired,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,llm_tests,48,3,0.6319,0.012,0.8333,0.0208,0.8333,0.0208
 repaired,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,llm_coverage,48,3,0.5347,0.012,0.875,0.0551,0.9028,0.0434
+repaired,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,semloc,48,3,0.5903,0.0318,0.8542,0.0208,0.9028,0.012
+repaired,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,semloc_no_prior,48,3,0.4931,0.0318,0.8056,0.012,0.8611,0.0241
+repaired,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,covgate,48,3,0.5903,0.0318,0.8611,0.012,0.9028,0.012
+repaired,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,llm_tests,48,3,0.5972,0.012,0.8542,0.0625,0.8611,0.0732
+repaired,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,llm_coverage,48,3,0.5694,0.012,0.8333,0.0,0.8333,0.0
 reviewed,Gemini 3.8 Flash,gemini-3.8-flash-n,semloc,50,3,0.8333,0.0115,0.94,0.0,0.9467,0.0115
 reviewed,Gemini 3.8 Flash,gemini-3.8-flash-n,semloc_no_prior,50,3,0.6533,0.0503,0.92,0.02,0.92,0.02
 reviewed,Gemini 3.8 Flash,gemini-3.8-flash-n,covgate,50,3,0.8333,0.0115,0.9467,0.0115,0.9467,0.0115
@@ -74,3 +84,8 @@ reviewed,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,semloc_no_prior,50,3,0.42,0
 reviewed,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,covgate,50,3,0.72,0.02,0.82,0.0,0.8267,0.0115
 reviewed,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,llm_tests,50,3,0.8867,0.0115,0.9667,0.0115,0.9667,0.0115
 reviewed,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,llm_coverage,50,3,0.7933,0.0115,0.94,0.0346,0.98,0.0346
+reviewed,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,semloc,50,3,0.8667,0.0231,0.9267,0.0115,0.94,0.0
+reviewed,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,semloc_no_prior,50,3,0.6533,0.0115,0.88,0.02,0.8933,0.0306
+reviewed,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,covgate,50,3,0.8667,0.0231,0.9333,0.0115,0.9333,0.0115
+reviewed,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,llm_tests,50,3,0.8933,0.0115,0.9933,0.0115,0.9933,0.0115
+reviewed,DeepSeek V4.1 Flash,deepseek-deepseek-v4.1-flash:free,llm_coverage,50,3,0.8667,0.0115,0.9733,0.0231,0.9733,0.0231

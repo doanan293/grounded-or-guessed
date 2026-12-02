@@ -213,9 +213,9 @@ def results_pages() -> None:
            f'<g id="hinh-pareto" data-pptx-bounds="84 120 480 371"><image x="84" y="120" width="480" height="371" '
            f'href="../images/pareto_rq.png" preserveAspectRatio="xMidYMid meet"/></g>'
            + _para("ket-luan-pareto", 590, 150, 300, 300, [
-               (20, NAVY, "bold", ["FailLoc+Cov rẻ hơn ở", "mọi mô hình"]),
-               (16, INK, "normal", [f"Cùng {_csv('pareto.csv')[0]['n']} chương trình, ở cả 5 họ", "model: FailLoc+Cov có Acc@3",
-                                    "cao hơn SemLoc và tốn ít token hơn", "(với lỗi được test fail chạy tới)."]),
+               (20, NAVY, "bold", ["FailLoc+Cov rẻ hơn ở", "cả 6 mô hình"]),
+               (16, INK, "normal", [f"Cùng {_csv('pareto.csv')[0]['n']} chương trình, ở cả 6 họ", "model: FailLoc+Cov tốn ít token hơn SemLoc,",
+                                    "Acc@3 cao hơn ở 5 họ (DeepSeek thấp hơn", "2 điểm), với lỗi được test fail chạy tới."]),
                (16, INK, "normal", [f"Bước vá thử (CF) chiếm {cf_share}% lượt", "gọi LLM nhưng không cải thiện có",
                                     "ý nghĩa thống kê."])]))
 
@@ -443,7 +443,7 @@ def group_pages() -> None:
     A("cong_cu_ai.svg", table("bang-cong-cu-ai", 84, 125, [220, 580], [
         ["Công cụ", "Dùng để làm gì"],
         ["Claude Code\n(Anthropic)", "Trợ lý chính: đọc tài liệu, viết mã và kiểm thử,\nchạy thực nghiệm, soạn LaTeX và slide"],
-        ["LLM thực nghiệm\n(qua proxy)", "Gemini 3.8 Flash (chính), Claude Sonnet 4.6 (đối chiếu bài gốc);\nRQ3: Gemini 3.5 Flash-Lite, Claude Sonnet 5.5, GPT-6 luna, gpt-oss-120b"],
+        ["LLM thực nghiệm\n(qua proxy)", "Gemini 3.8 Flash (chính), Claude Sonnet 4.6 (đối chiếu bài gốc);\nRQ3: Gemini 3.5 Flash-Lite, Claude Sonnet 5.5, GPT-6 luna, gpt-oss-120b, DeepSeek V4.1 Flash"],
         ["Kiểm soát", "Nhóm trưởng duyệt mọi thay đổi; số liệu sinh tự động\ntừ dữ liệu; mọi lượt gọi LLM có nhật ký và bộ đệm"],
     ], head_h=40, row_h=66, fs=15))
     early = EARLY()

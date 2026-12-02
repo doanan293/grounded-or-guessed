@@ -33,7 +33,7 @@ bao nhiêu?
 \textbf{RQ3 (vì sao):} tín hiệu nào tạo ra khác biệt (kiểm thử thất bại hay độ phủ), và các cách bổ sung (CovGate, kiểm
 chứng bằng bản sửa, biểu quyết, phân tích tĩnh) có thêm được gì không?
 \textbf{RQ4 (độ bền):} kết luận có còn đúng trên lỗi thật (BugsInPy~\cite{widyasari2020}), trên mã đã đổi tên định danh,
-với năm họ mô hình và trên cả ba bộ nhãn (gốc, đã chuẩn hóa, đã rà soát) không?
+với sáu họ mô hình và trên cả ba bộ nhãn (gốc, đã chuẩn hóa, đã rà soát) không?
 \label{sec:rq}%
 Câu hỏi chung, thứ hạng của SemLoc đến từ bằng chứng thực thi hay dòng LLM tự đoán, được kiểm qua giả thuyết H1.
 
@@ -58,7 +58,7 @@ vì bản sửa nhỏ làm mọi kiểm thử đạt ở \PavmechReviewedOtherLi
 rà soát).
 \item \textbf{C4 (RQ4). Kiểm chứng độ bền:} FailLoc vẫn thắng SemLoc trên lỗi thật BugsInPy (Acc@3
 \BipAllLlmTestsAccThreeMean\% so với \BipAllSemlocPriorAccThreeMean\%), gần như không đổi khi mã bị đổi tên định danh
-(Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và không thua SemLoc ở cả năm họ mô hình.
+(Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và không thua SemLoc ở cả sáu họ mô hình.
 \end{itemize}
 Kèm theo là bảng kiểm tra bảy mục cho đánh giá định vị lỗi bằng LLM và gói tái hiện (Docker, bộ đệm lượt gọi LLM).
 

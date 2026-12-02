@@ -110,7 +110,7 @@ khi có cảnh báo đúng dòng lỗi chuẩn, và số trúng được so vớ
 \section{Thiết lập thực nghiệm và kiểm định thống kê}
 \label{sec:thiet-lap}\label{sec:audit-phan-ra}
 
-Mô hình chính là Gemini 3.8 Flash; RQ4 thêm GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b và Gemini 3.5 Flash-Lite trên
+Mô hình chính là Gemini 3.8 Flash; RQ4 thêm GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b, Gemini 3.5 Flash-Lite và DeepSeek V4.1 Flash trên
 một tập con cố định 50 chương trình của tập test (\ParetoSemlocGeminiThreeEightFlashN{} trên nhãn đã chuẩn hóa). SemLoc chạy ở $T = \ConstTemperature$ như bài báo; mọi lượt gọi LLM được ghi nhật ký
 và lưu đệm nên phát lại được. Mỗi cấu hình có LLM chạy 3 lần, chỉ dùng lượt qua kiểm tra sức khỏe (không còn lỗi gọi
 LLM hay lỗi ở bước kiểm chứng phản thực tế). Kết quả là trung bình $\pm$ độ lệch chuẩn qua 3 lần; so sánh cặp dùng
