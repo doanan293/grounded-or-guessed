@@ -176,7 +176,7 @@ def notes(bd) -> dict:
                            f"token. Chạy lại cả bộ test thì mọi test pass, nên nhãn dời sang dòng {n}. LLM chỉ đề xuất, test "
                            "mới quyết định.",
         "luong_failloc": f"Đây là luồng của phương pháp FailLoc trên ví dụ 1. Đầu vào là mã nguồn đánh số dòng, cộng thêm tên "
-                         "test fail, đó là hộp cam, chỗ duy nhất khác LLM-Direct. Prompt cố định nói chương trình có đúng một "
+                         "và thông báo lỗi của test fail, đó là hộp cam, chỗ duy nhất khác LLM-Direct. Prompt cố định nói chương trình có đúng một "
                          "dòng lỗi và yêu cầu năm dòng đáng nghi nhất. Một lượt gọi LLM trả về "
                          f"{', '.join(map(str, va['failloc_top5']))}: dòng lỗi {gt} đứng hạng 1. Trên cả tập test, FailLoc đạt "
                          f"{_acc('repaired', 'llm_tests')}% Acc@1, LLM-Direct {_acc('repaired', 'llm_direct')}%.",
