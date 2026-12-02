@@ -133,10 +133,13 @@ def pages(bd) -> None:
     fl, cv = cr["failloc_top5"][0], cr["cov_top5"][0]
     rv = cr["reviewed_lines"]
     other = [n for n in rv if n != cgt]
-    _title(bd, pg, f"Luồng FailLoc+Cov trên ví dụ 3: độ phủ đưa dòng {cgt} lên hạng 1")
+    ctx = max(n for n in ccode if n < other[0] and cr["fp"][str(n)][1] > 0)  # a context line that tests of both kinds run
+    rk = lambda tops: [t.index(cgt) + 1 if cgt in t else None for t in tops]  # rank of the label per run (None: not in top 5)
+    rk_s = lambda tops: ", ".join(str(r) if r else "ngoài top 5" for r in rk(tops))
+    _title(bd, pg, f"Luồng FailLoc+Cov trên ví dụ 3: độ phủ nâng dòng {cgt} từ hạng {fl.index(cgt) + 1} lên hạng {cv.index(cgt) + 1}")
     band(bd, pg, 3)
     bd.A(pg, viz.flow("luong", 30, Y, [
-        ("Mã nguồn + độ phủ [f/p]", [f"{fp(n)} {n}: {ccode[n]}" for n in (68, 71, cgt)]),
+        ("Mã nguồn + độ phủ [f/p]", [f"{fp(n)} {n}: {ccode[n]}" for n in (ctx, other[0], cgt)]),
         ("+ Test fail", cfails[:3] + [f"({cr['n_fail']} fail, {cr['n_pass']} pass)"]),
         ("Một lượt gọi LLM", ["Prompt như FailLoc,", "thêm câu giải thích", "[f/p] ở đầu"]),
         ("Kết quả", ["FailLoc:", f"{_ranks(fl[:4])} → hạng {fl.index(cgt) + 1}",
@@ -145,9 +148,10 @@ def pages(bd) -> None:
     _diff(bd, pg, "Khác FailLoc ở đúng một chỗ: mỗi dòng mã có thêm [f/p] (hộp cam).")
     bd.A(pg, P("doc-cov", 30, 300, 900, [
         ("Đọc sơ đồ", f"[f/p] là số test fail và số test pass chạy qua dòng đó. Dòng {cgt} là {fp(cgt)}: chỉ test fail chạy "
-                      f"tới nó, và FailLoc+Cov xếp nó hạng 1 ở cả 3 lần chạy ({cr['program']}, Gemini 3.8 Flash)."),
+                      f"tới nó. Hạng của dòng này qua 3 lần chạy: FailLoc {rk_s(cr['failloc_top5'])}; FailLoc+Cov {rk_s(cr['cov_top5'])} "
+                      f"({cr['program']}, Gemini 3.8 Flash). Ví dụ được chọn vì ở đó độ phủ giúp ở cả 3 lần."),
         ("Phụ thuộc bộ nhãn", f"Theo nhãn đã chuẩn hóa (dòng {cgt}), độ phủ đẩy dòng lỗi từ hạng {fl.index(cgt) + 1} lên "
-                              f"hạng 1. Nhãn đã rà soát tính cả dòng {', '.join(map(str, other))} (câu if) là lỗi, và FailLoc "
+                              f"hạng {cv.index(cgt) + 1}. Nhãn đã rà soát đặt lỗi ở dòng {', '.join(map(str, other))} (câu if), và FailLoc "
                               "đã xếp dòng đó hạng 1: ở bộ nhãn này độ phủ không thêm gì."),
         ("Trên cả tập test", f"thêm độ phủ đổi Acc@1 của FailLoc {m('AblRepairedAllCoverageEffectDAccOne')} điểm (nhãn đã "
                              "chuẩn hóa)."),
@@ -159,6 +163,9 @@ def notes(bd) -> dict:
     va = examples()["votes_apportion"]
     cr = cov_example()
     gt, cgt = va["label_lines"][0], cr["label_lines"][0]
+    fl, cv = cr["failloc_top5"][0], cr["cov_top5"][0]
+    other = [n for n in cr["reviewed_lines"] if n != cgt]
+    rk_s = lambda tops: ", ".join(str(t.index(cgt) + 1) if cgt in t else "ngoài top 5" for t in tops)
     g = "original" if bd.EARLY() else "repaired"
     le = _label_example()
     o, n = le["original"][0], le["lines"][0]
@@ -180,8 +187,9 @@ def notes(bd) -> dict:
                               f"giảm từ {_acc(g, 'semloc')}% xuống {_acc(g, 'semloc_no_prior')}%.",
         "luong_cov": f"FailLoc+Cov giống FailLoc, chỉ thêm độ phủ: mỗi dòng có thêm hai số f và p, là số test fail và số test pass chạy qua nó. "
                      f"Nhóm chọn ví dụ 3, {cr['program']}, vì ở ví dụ 1 dòng nào cũng như nhau. Ở đây dòng {cgt} chỉ được test "
-                     f"fail chạy qua, và FailLoc+Cov xếp nó hạng 1 ở cả ba lần chạy, còn FailLoc xếp hạng 2. Nhưng mức lợi "
-                     f"này phụ thuộc bộ nhãn: nhãn đã rà soát tính cả câu if ngay trên là lỗi, và FailLoc đã xếp câu if hạng "
-                     f"1. Trên cả tập test, thêm độ phủ làm Acc@1 đổi {m('AblRepairedAllCoverageEffectDAccOne')} điểm, nên "
-                     "thông tin của test fail mới là thứ tạo ra khác biệt.",
+                     f"fail chạy qua, FailLoc+Cov xếp nó hạng {cv.index(cgt) + 1} ở cả ba lần chạy, còn FailLoc xếp hạng {rk_s(cr['failloc_top5'])}. "
+                     f"Nhóm chọn ví dụ này vì độ phủ giúp ở cả ba lần, và mức lợi còn phụ thuộc bộ nhãn: nhãn đã rà soát đặt lỗi "
+                     f"ở câu if, dòng {', '.join(map(str, other))}, mà FailLoc đã xếp hạng 1. Trên cả tập test, thêm độ phủ làm "
+                     f"Acc@1 đổi {m('AblRepairedAllCoverageEffectDAccOne')} điểm, nên thông tin của test fail mới là thứ tạo ra "
+                     "khác biệt.",
     }

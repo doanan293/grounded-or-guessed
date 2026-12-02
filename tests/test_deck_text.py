@@ -129,7 +129,8 @@ def test_flow_pages_state_the_real_ranks():
     s = t2["luong_semloc_bonus"]
     assert "26" in s and "1,2" in s and "SemLoc−Bonus" in s and "29" in s
     c = t3["luong_cov"]
-    assert "f=4/p=0" in c.replace(" ", "") and "72" in c
+    lab = cr["label_lines"][0]
+    assert f"f={cr['fp'][str(lab)][0]}/p=0" in c.replace(" ", "") and str(lab) in c
     assert ", ".join(map(str, cr["cov_top5"][0][:3])) in c and ", ".join(map(str, cr["failloc_top5"][0][:3])) in c
 
 
@@ -150,11 +151,11 @@ def test_flow_pages_are_in_the_right_decks():
 
 
 def test_cov_example_names_its_label_set():
-    """combine_responses: the coverage gain holds on the normalized label (72) only; the reviewed labels also count the
-    if line 71, which FailLoc already ranks first. The page must say so, and must not call it 'ví dụ 2' (blend_orders)."""
+    """calibrate_score: the coverage gain holds on the normalized label (67) only; the reviewed label is the if line 65,
+    which FailLoc already ranks first. The page must say so, and must not call it 'ví dụ 2' (blend_orders)."""
     for deck in ("lan3", "baove"):
         c = _pages(deck)["luong_cov"].lower()
-        assert "nhãn đã chuẩn hóa" in c and "nhãn đã rà soát" in c and "71" in c, deck
+        assert "nhãn đã chuẩn hóa" in c and "nhãn đã rà soát" in c and "65" in c, deck
         assert "ví dụ 2" not in c.lower(), deck
 
 
