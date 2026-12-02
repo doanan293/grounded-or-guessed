@@ -143,6 +143,18 @@ thất bại và vì sao}, không cần biết dòng nào được chạy qua.
 \label{fig:ablation}
 \end{figure}
 
+Bảng~\ref{tab:inputs} tách phần kiểm thử thất bại đóng góp thành tên và dòng thông báo lỗi đầu tiên (che tên nghĩa là
+gọi là \texttt{test\_1}, \texttt{test\_2}, \ldots). Trên SemFault-250 chỉ cần một trong hai: khi đã có tên thì dòng lỗi
+gần như không thêm gì, còn khi che tên thì dòng lỗi bù lại phần lớn, vì tên kiểm thử đã nói ý định bị vi phạm. Trên
+BugsInPy, nơi tên kiểm thử chung chung, dòng thông báo lỗi mới là tín hiệu chính.
+
+\begin{table}[H]
+\centering
+\caption{FailLoc khi có và không có tên, thông báo lỗi của kiểm thử thất bại (tập test SemFault-250 với nhãn đã chuẩn hóa, ba lần chạy)}
+\label{tab:inputs}
+\input{../generated/vi/rq_inputs}
+\end{table}
+
 \label{sec:phan-ra}%
 Ở phía SemLoc, phân rã Shapley tách tín hiệu dòng đoán khỏi phổ vi phạm để kiểm giả thuyết H1. Vì điểm thưởng lớn hơn mọi điểm ràng buộc, \textbf{hạng 1 của SemLoc là ``guessed'' theo thiết kế}
 (Hình~\ref{fig:phan-ra}): riêng dòng đoán và SemLoc cùng đạt Acc@1 \RqTwoRepairedAllSemlocAccOneMean\% trên bộ đã chuẩn

@@ -136,7 +136,7 @@ def pages(bd) -> None:
     ctx = max(n for n in ccode if n < other[0] and cr["fp"][str(n)][1] > 0)  # a context line that tests of both kinds run
     rk = lambda tops: [t.index(cgt) + 1 if cgt in t else None for t in tops]  # rank of the label per run (None: not in top 5)
     rk_s = lambda tops: ", ".join(str(r) if r else "ngoài top 5" for r in rk(tops))
-    _title(bd, pg, f"Luồng FailLoc+Cov trên ví dụ 3: độ phủ nâng dòng {cgt} từ hạng {fl.index(cgt) + 1} lên hạng {cv.index(cgt) + 1}")
+    _title(bd, pg, f"FailLoc+Cov trên ví dụ 3: dòng {cgt} từ hạng {fl.index(cgt) + 1} lên hạng {cv.index(cgt) + 1}")
     band(bd, pg, 3)
     bd.A(pg, viz.flow("luong", 30, Y, [
         ("Mã nguồn + độ phủ [f/p]", [f"{fp(n)} {n}: {ccode[n]}" for n in (ctx, other[0], cgt)]),

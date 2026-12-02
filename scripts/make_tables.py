@@ -315,6 +315,20 @@ def rq3_bugsinpy_table() -> str:
     return "\n".join(lines) + "\n"
 
 
+def rq_inputs_table() -> str:
+    """The 2x2 of what FailLoc's prompt takes from a failing test: its name, its first error line."""
+    get = {(r["bench"], r["subset"], r["name"]): r for r in _rows("failloc_inputs.csv") if r["kind"] == "cell"}
+    sf, bip = ("semfault", "repaired"), ("bugsinpy", "all")
+    lines = [r"\begin{tabular}{llrrrr}", r"\toprule",
+             rf" & & \multicolumn{{2}}{{c}}{{SemFault-250 ($n={get[(*sf, 'err')]['n']}$)}} & \multicolumn{{2}}{{c}}{{BugsInPy ($n={get[(*bip, 'err')]['n']}$)}} \\",
+             r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}", r"Test name & Error message & Acc@1 & Acc@3 & Acc@1 & Acc@3 \\", r"\midrule"]
+    for cell, has_name, has_err in (("err", "yes", "yes"), ("names", "yes", "no"), ("anonerr", "no", "yes"), ("anon", "no", "no")):
+        cells = " & ".join(pct(float(get[(*b, cell)][f"acc{k}"])) for b in (sf, bip) for k in (1, 3))
+        lines.append(f"{has_name} & {has_err} & {cells} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
 def rq3_renamed_table() -> str:
     rows = [r for r in _rows("rq3_renamed.csv") if r["gt"] == "repaired"]
     names = {"semloc": "SemLoc", "semloc_no_prior": "SemLoc−Bonus", "llm_guess": "LLM guess alone",
@@ -397,6 +411,8 @@ def pareto_figure(path: Path, lang: str = "en") -> None:
 
 # Vietnamese report: same tables, labels translated (guide: Việt hóa thuật ngữ) and decimal commas.
 VI = [
+    ("Test name & Error message", "Tên test & Thông báo lỗi"),
+    ("yes & yes &", "có & có &"), ("yes & no &", "có & không &"), ("no & yes &", "không & có &"), ("no & no &", "không & không &"),
     ("Per-line coverage: FailLoc+Cov (FailLoc)", "Độ phủ từng dòng: FailLoc+Cov (so với FailLoc)"),
     ("FailLoc+AnyFix (FailLoc)", "FailLoc+AnyFix (so với FailLoc)"),
     ("FailLoc+MinFix (FailLoc)", "FailLoc+MinFix (so với FailLoc)"),
@@ -506,6 +522,7 @@ def main() -> None:
     (OUT / "rq3_families.tex").write_text(rq3_families_table())
     (OUT / "rq3_bugsinpy.tex").write_text(rq3_bugsinpy_table())
     (OUT / "rq3_renamed.tex").write_text(rq3_renamed_table())
+    (OUT / "rq_inputs.tex").write_text(rq_inputs_table())
     (OUT / "rq_main_results.tex").write_text(main_results_table())
     (OUT / "rq_main_results_two.tex").write_text(main_results_table(("original", "repaired"), with_coverage=False))
     if (DATA / "rq2_tolerant.csv").exists():

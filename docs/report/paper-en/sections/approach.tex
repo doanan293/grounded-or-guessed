@@ -92,7 +92,8 @@ writes a small fix at that line (the oracle's proposer and size criterion), the 
 and lines with a passing fix move to the front. A \PavGridSize-point grid ($k$, attempts per line, order among verified
 lines, maximum fix size) is evaluated offline from one widest run on the dev split, three repeats; the selection rule
 (mean dev Acc@1 over the original and reviewed labels; the repaired labels are excluded because they were built by the
-same fix-and-test mechanism) was fixed in code before running.
+same fix-and-test mechanism) was fixed in code before running. The first stage of this method uses FailLoc answers
+whose prompt carried the failing test names without their error lines.
 
 Two more comparisons complete the set. \emph{FailLoc+Vote}, an addition, merges three answers of FailLoc by summed reciprocal rank (dev split). As a static baseline, pinned versions of ruff (default and all rules) and pyrefly (type checking) run on all 250
 programs; a program counts as hit when a diagnostic sits on a labeled line, compared with the hits expected if the

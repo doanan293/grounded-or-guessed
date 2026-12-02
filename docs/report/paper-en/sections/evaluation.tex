@@ -136,6 +136,19 @@ points (repaired). Per-line coverage does not: adding it changes Acc@3 by \AblRe
 (repaired), and Acc@1 by \AblReviewedAllCoverageEffectDAccOne{} on the reviewed labels. The model needs to know which test
 fails and how, not which lines ran.
 
+Table~\ref{tab:inputs} splits what the failing tests contribute into their names and their first error lines (hiding a
+name means calling it \texttt{test\_1}, \texttt{test\_2}, \ldots). On SemFault-250 either one is enough: with the names
+present the error line changes little, and without them it recovers most of what the names gave, because the names
+already state the violated intent. On BugsInPy, whose test names are generic, the error line carries the signal.
+
+\begin{table}[!t]
+\caption{FailLoc with and without each failing test's name and first error line (repaired labels on SemFault-250 test
+split, three runs).}
+\label{tab:inputs}
+\centering
+\resizebox{\columnwidth}{!}{\input{../generated/rq_inputs}}
+\end{table}
+
 \textbf{More elaborate additions do not help} (Table~\ref{tab:addons}). CovGate, an Ochiai tie-breaker as selected,
 changes SemLoc's Acc@3 by \RqTwoRepairedAllCovgateDAccThree{} [\RqTwoRepairedAllCovgateDAccThreeLo,
 \RqTwoRepairedAllCovgateDAccThreeHi] and leaves Acc@1 unchanged; its other components lower Acc@1 (grounded bonus
