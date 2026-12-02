@@ -526,7 +526,7 @@ def analysis_pages() -> None:
     E("de_doa.svg", [
         ("Features of the topic", "Các mối đe dọa"),
         ("Mars", "Vòng tròn"), ("Despite being red", ["Nhãn rà soát do LLM", "gợi ý; báo cả 3 bộ"]),
-        ("Neptune", "Lỗi thật ít"), ("It’s the farthest", ["31 lỗi, 1 dự án;", "CI còn chứa 0"]),
+        ("Neptune", "Lỗi thật ít"), ("It’s the farthest", ["31 lỗi, 1 dự án;", "mẫu nhỏ"]),
         ("Jupiter", "Mô hình"), ("Jupiter is the biggest", ["Suy luận mặc định,", "mô hình mới hơn"]),
         ("Saturn", "Tên test"), ("Saturn is a gas giant", ["Tên test nói rõ ý", "định; 1 hàm/lần"]),
     ])

@@ -394,10 +394,10 @@ def pages(bd) -> None:
              f"{_p(r[f'failloc{k_of(r)}'] - r[f'semloc{k_of(r)}'])} điểm") for r in imp]
     ratio = float(m("CostSemlocTokensK").replace(",", ".")) / float(m("CostLlmTestsTokensK").replace(",", "."))
     rows.append(("Token mỗi chương trình", f"{m('CostSemlocTokensK')} nghìn", f"{m('CostLlmTestsTokensK')} nghìn", f"ít hơn {_p(ratio, 0)} lần"))
-    _title(bd, "cai_tien_2.svg", "Cải tiến giữ được trên ba bộ nhãn, cùng chiều trên lỗi thật")
+    _title(bd, "cai_tien_2.svg", "Cải tiến giữ được trên ba bộ nhãn và trên lỗi thật")
     band(bd, "cai_tien_2.svg", 5, rq="RQ2")
     bd.A("cai_tien_2.svg", viz.before_after("truoc-sau-2", 30, 98, 900, rows, row_h=56))
-    bd.A("cai_tien_2.svg", _note(30, 438, ["Cùng chương trình, cùng Gemini 3.8 Flash, trung bình 3 lần chạy; BugsInPy là lỗi thật, mẫu nhỏ, khoảng tin cậy chứa 0."],
+    bd.A("cai_tien_2.svg", _note(30, 438, ["Cùng chương trình, cùng Gemini 3.8 Flash, trung bình 3 lần chạy; BugsInPy là lỗi thật, mẫu nhỏ (31 lỗi, một dự án)."],
                                  size=13, gid="dieu-kien-2", w=900))
 
     # 21. conclusion: an answer per research question, then the contributions (content 3)
@@ -496,7 +496,7 @@ def notes(bd) -> dict:
                       "trên tập test chỉ tăng nửa điểm, nằm trong sai số. Công cụ phân tích tĩnh gần như không trúng dòng lỗi.",
         "phan_ra": "Phân rã Shapley cho thấy ở Acc@1, phần lớn độ chính xác của SemLoc đến từ dòng LLM đoán; bằng chứng thực thi "
                    "chỉ chiếm phần lớn ở Acc@3. Điều này khớp với giả thuyết H1 nhóm đặt ra từ đầu.",
-        "cai_tien_2": "Gói lại, mức hơn của FailLoc so với SemLoc giữ được trên cả ba bộ nhãn và cùng chiều trên lỗi thật, với chi phí thấp "
+        "cai_tien_2": "Gói lại, mức hơn của FailLoc so với SemLoc giữ được trên cả ba bộ nhãn và trên lỗi thật, với chi phí thấp "
                       "hơn nhiều. Đây là cải tiến chính của nhóm so với bài gốc.",
         "dong_gop_2": "Đây là nội dung 3: bốn đóng góp, mỗi đóng góp trả lời một câu hỏi nghiên cứu. C1: hạng 1 của SemLoc là "
                       "dòng LLM đoán nhờ điểm thưởng bài báo không mô tả, và gần một nửa nhãn gốc lệch nên nhóm công bố hai bộ "
