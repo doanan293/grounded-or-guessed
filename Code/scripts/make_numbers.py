@@ -91,6 +91,9 @@ def all_specs() -> list[Spec]:
     specs += table_specs("spend", DATA / "llm_spend.csv", ["model"],
                          {"calls": "int", "in_m": "dec2", "out_m": "dec2", "usd_lo": "dec1", "usd_hi": "dec1", "share": "pct"})
     specs += table_specs("spend", DATA / "llm_spend_methods.csv", ["method"], {"usd_lo": "int", "share": "pct"})
+    if (DATA / "name_leak.csv").exists():
+        specs += table_specs("leak", DATA / "name_leak.csv", ["gt"], {"acc1": "pct", "acc3": "pct", "acc5": "pct"},
+                             {"gt": ["original", "repaired", "reviewed"]})
     if (DATA / "rq3_families_ci.csv").exists():
         specs += table_specs("famci", DATA / "rq3_families_ci.csv", ["gt", "family", "a", "b"], diff, {"gt": ["repaired"]})
     specs += table_specs("dec", DATA / "rq_decomposition.csv", ["game", "gt", "subset", "metric"],

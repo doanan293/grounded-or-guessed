@@ -169,6 +169,10 @@ Table~\ref{tab:inputs} splits what the failing tests contribute into their names
 name means calling it \texttt{test\_1}, \texttt{test\_2}, \ldots). On SemFault-250 either one is enough: with the names
 present the error line changes little, and without them it recovers most of what the names gave, because the names
 already state the violated intent. On BugsInPy, whose test names are generic, the error line carries the signal.
+The names help through meaning, not word overlap: a baseline without an LLM that ranks lines by how many failing-test
+name words occur in the line's identifiers (first five letters, generic words such as \texttt{test} dropped) reaches
+Acc@1 \LeakRepairedAccOne\% and Acc@3 \LeakRepairedAccThree\% (repaired; \LeakReviewedAccThree\% reviewed), against
+\RqTwoRepairedAllLlmTestsAccOneMean\% and \RqTwoRepairedAllLlmTestsAccThreeMean\% for FailLoc.
 
 \begin{table}[!t]
 \caption{FailLoc with and without each failing test's name and first error line (repaired labels on SemFault-250 test

@@ -1,0 +1,5 @@
+gt,n,acc1,acc3,acc5
+original,200,0.0,0.045,0.085
+repaired,190,0.0,0.0579,0.1263
+reviewed,200,0.0,0.065,0.155
+no_overlap,0,,,

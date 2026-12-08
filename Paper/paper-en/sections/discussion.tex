@@ -78,7 +78,8 @@ ranks now treat scores within $10^{-9}$ as tied, a unit test pins this, and ever
 
 Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
 single prompt's advantage may shrink. Hiding the names from FailLoc (Table~\ref{tab:inputs}) costs little on SemFault-250
-when the error line is kept, but on BugsInPy the error line carries the signal; we did not hide names from SemLoc. Every program is one function, and
+when the error line is kept, but on BugsInPy the error line carries the signal, and matching name words to code reaches only
+Acc@3 \LeakRepairedAccThree\%, so the names do not leak the faulty line literally; we did not hide names from SemLoc. Every program is one function, and
 for real bugs the target function is taken from the developer fix, so localizing the function within a project, the
 hard part on large code bases, is not evaluated. Real bugs come from one project (31 youtube-dl bugs). The main comparison, the signal ablations, the
 decomposition and the renaming study use one model; the model-family subset is small (48--50 programs), so its CIs are wide, and GPT-6 luna's FailLoc runs used the OpenAI API rather than Codex; models run at provider-default

@@ -170,6 +170,11 @@ Bảng~\ref{tab:inputs} tách phần kiểm thử thất bại đóng góp thàn
 gọi là \texttt{test\_1}, \texttt{test\_2}, \ldots). Trên SemFault-250 chỉ cần một trong hai: khi đã có tên thì dòng lỗi
 gần như không thêm gì, còn khi che tên thì dòng lỗi bù lại phần lớn, vì tên kiểm thử đã nói ý định bị vi phạm. Trên
 BugsInPy, nơi tên kiểm thử chung chung, dòng thông báo lỗi mới là tín hiệu chính.
+Tên kiểm thử giúp mô hình qua nghĩa chứ không qua việc trùng chữ: một mốc không dùng LLM xếp các dòng theo số từ
+trong tên kiểm thử thất bại xuất hiện trong định danh của dòng (so khớp năm chữ cái đầu, bỏ từ chung như
+\texttt{test}, \texttt{should}) chỉ đạt Acc@1 \LeakRepairedAccOne\% và Acc@3 \LeakRepairedAccThree\% trên tập test với
+nhãn đã chuẩn hóa (\LeakReviewedAccThree\% với nhãn đã rà soát), so với \RqTwoRepairedAllLlmTestsAccOneMean\% và
+\RqTwoRepairedAllLlmTestsAccThreeMean\% của FailLoc (\texttt{Code/scripts/name\_leak.py}).
 
 \begin{table}[H]
 \centering

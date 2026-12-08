@@ -136,9 +136,15 @@ semantic-preserving transformation & biến đổi giữ nguyên ngữ nghĩa \\
 \end{table}
 
 \label{sec:nhat-ky-tim}%
-\textbf{Nhật ký tìm kiếm.} Bảng~\ref{tab:truy-van} ghi chuỗi truy vấn và số kết quả trên arXiv (giao diện
-lập trình arXiv, tìm trong tóm tắt, chạy ngày 08/12/2026); số kết quả trên ba thư viện còn lại không được ghi lại trong
-các lần tìm trước đó nên không báo cáo. Bài được chọn nếu định vị lỗi cấp dòng, phương thức hoặc tệp bằng LLM hay bằng các
+\textbf{Nhật ký tìm kiếm.} Bảng~\ref{tab:truy-van} ghi chuỗi truy vấn và số kết quả trên hai nguồn, chạy lại
+bằng script ngày 08/12/2026 (\texttt{Code/scripts/lit\_search.py}): arXiv (giao diện lập trình, tìm trong tóm tắt) và
+OpenAlex (tìm trong tiêu đề và tóm tắt; OpenAlex lập chỉ mục các bài hội nghị, tạp chí của ACM, IEEE, Springer cùng
+bản arXiv, nên thay cho việc đếm trên ACM DL và IEEE Xplore). DBLP và Semantic Scholar chặn truy vấn tự động nên không
+được đếm. Với hai truy vấn về LLM (Q2, Q3), hai nguồn cho 583 bản ghi (156 trên arXiv, 427 trên OpenAlex), còn 402 bài
+sau khi bỏ trùng theo mã arXiv, DOI và tiêu đề; sàng lọc tiêu đề và tóm tắt giữ lại các bài định vị lỗi bằng LLM có
+đánh giá, và 12 trong 402 bài này nằm trong danh mục tham khảo. Các tài liệu còn lại đến từ ba bài gốc, tìm ngược qua
+danh mục tham khảo (ví dụ bài của Wu và cộng sự viết ``localisation'' nên không khớp Q2), các truy vấn Q1, Q4--Q6 về
+phương pháp cổ điển và tính hợp lệ của đánh giá, và các bài giảng viên nêu tên. Bài được chọn nếu định vị lỗi cấp dòng, phương thức hoặc tệp bằng LLM hay bằng các
 họ phương pháp SemLoc so sánh, là bộ dữ liệu lỗi thật có kiểm thử, hoặc bàn về tính hợp lệ của cách đánh giá (phá hòa,
 nhãn sai, nhiễm dữ liệu, kiểm thử yếu, bản sửa lách kiểm thử). Bài bị loại nếu không có mã hoặc kiểm thử chạy được (ví dụ
 phát hiện bất thường trong nhật ký), chỉ dự đoán lỗi mà không định vị, không có đánh giá, hoặc là bản nháp của một bài đã
@@ -147,19 +153,19 @@ giá của giảng viên, nhóm bổ sung các bài được nêu tên và ngu�
 
 \begin{table}[H]
 \centering
-\caption{Chuỗi truy vấn trên arXiv và số kết quả (08/12/2026)}
+\caption{Chuỗi truy vấn và số kết quả trên arXiv và OpenAlex (08/12/2026)}
 \label{tab:truy-van}
 \small
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
 \toprule
- & Truy vấn (trường tóm tắt) & Kết quả \\
+ & Truy vấn (tóm tắt; với OpenAlex: tiêu đề và tóm tắt) & arXiv & OpenAlex \\
 \midrule
-Q1 & \texttt{"fault localization"} & 359 \\
-Q2 & \texttt{"fault localization" AND ("large language model" OR LLM OR LLMs)} & 122 \\
-Q3 & \texttt{"bug localization" AND ("large language model" OR LLM OR LLMs)} & 34 \\
-Q4 & \texttt{"fault localization" AND (benchmark OR label OR reproducibility OR reproduction)} & 112 \\
-Q5 & \texttt{"fault localization" AND semantic} & 46 \\
-Q6 & \texttt{"plausible patch" OR "patch overfitting" OR "test overfitting"} & 54 \\
+Q1 & \texttt{"fault localization"} & 359 & 6032 \\
+Q2 & \texttt{"fault localization" AND ("large language model" OR LLM OR LLMs)} & 122 & 327 \\
+Q3 & \texttt{"bug localization" AND ("large language model" OR LLM OR LLMs)} & 34 & 100 \\
+Q4 & \texttt{"fault localization" AND (benchmark OR label OR reproducibility OR reproduction)} & 112 & 798 \\
+Q5 & \texttt{"fault localization" AND semantic} & 46 & 213 \\
+Q6 & \texttt{"plausible patch" OR "patch overfitting" OR "test overfitting"} & 54 & 144 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -208,28 +214,28 @@ liệu~\cite{ramos2024memorize}. Trên SWE-bench, nhiều bản vá ``giải đ�
 yếu~\cite{aleithan2024swebenchplus}, và thêm kiểm thử sinh tự động làm đổi thứ hạng bảng xếp hạng~\cite{yu2025utboost};
 BetterBench~\cite{reuel2024betterbench} chấm các bộ đánh giá AI theo 46 tiêu chí và thấy phần lớn không báo ý nghĩa thống kê,
 còn Arcuri và Briand~\cite{arcuri2011practical} là hướng dẫn chuẩn về lặp và kiểm định cho thuật toán ngẫu nhiên.
-Bảng~\ref{tab:so-sanh-llm-fl} so các công trình định vị lỗi bằng LLM theo các trục mà đề tài quan tâm. FlexFL và FaR-Loc có tách đóng góp bằng cách bỏ từng đầu vào hoặc thành phần, nhưng mỗi cấu hình chỉ chạy một lần và không kèm khoảng tin cậy; phân rã Shapley kèm bootstrap của nhóm bổ sung đúng phần này. Bảng~\ref{tab:so-sanh-tai-lieu} đặt ba bài cạnh hướng của nhóm. Khoảng trống còn lại: chưa ai đo phần độ chính xác thật
+Bảng~\ref{tab:so-sanh-llm-fl} so các công trình định vị lỗi bằng LLM theo các trục mà đề tài quan tâm. FlexFL và FaR-Loc có tách đóng góp bằng cách bỏ từng đầu vào hoặc thành phần, nhưng mỗi cấu hình chỉ chạy một lần và không kèm khoảng tin cậy; trong các công trình được so, chỉ Wu và cộng sự lặp lại cả thí nghiệm để đo phương sai, và chỉ FuseFL tự xác định lại dòng lỗi thay vì dùng nhãn có sẵn. Phân rã Shapley kèm bootstrap và việc kiểm nhãn bằng thực thi của nhóm bổ sung đúng hai phần này. Bảng~\ref{tab:so-sanh-tai-lieu} đặt ba bài cạnh hướng của nhóm. Khoảng trống còn lại: chưa ai đo phần độ chính xác thật
 sự đến từ bằng chứng thực thi; kết quả SemLoc đến từ một lần chạy với cách chấm lạc quan trên nhãn chưa kiểm tra; và
 chưa có so sánh với cách làm đơn giản mà lập trình viên vẫn dùng, tức một prompt có kiểm thử thất bại. Năm câu hỏi nghiên
 cứu ở Chương~\ref{chap:mo-dau} lấp ba khoảng trống này.
 
 \begin{table}[H]
 \centering
-\caption{Các công trình định vị lỗi bằng LLM theo trục đơn vị, tín hiệu đầu vào và việc tách đóng góp của từng tín hiệu}
+\caption{Các công trình định vị lỗi bằng LLM theo đơn vị, tín hiệu đầu vào, việc tách đóng góp của từng tín hiệu, số lần lặp thí nghiệm và việc kiểm tra nhãn của bộ dữ liệu}
 \label{tab:so-sanh-llm-fl}
-\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
 \toprule
-Công trình & Đơn vị & Tín hiệu đầu vào & Tách đóng góp tín hiệu \\
+Công trình & Đơn vị & Tín hiệu đầu vào & Tách đóng góp tín hiệu & Lặp thí nghiệm & Kiểm tra nhãn \\
 \midrule
-AutoFL~\cite{kang2024autofl} & phương thức & kiểm thử thất bại, mã qua lời gọi công cụ & không \\
-FlexFL~\cite{xu2025flexfl} & phương thức & kết quả các kỹ thuật định vị lỗi khác, kiểm thử, báo cáo lỗi & có (bỏ từng đầu vào, một lần chạy) \\
-FuseFL~\cite{widyasari2024fusefl} & dòng & kết quả SBFL, kết quả kiểm thử, mô tả mã & có (tổ hợp đầu vào) \\
-Wu và cộng sự~\cite{wu2023llmfl} & hàm, lớp & mã, nhật ký lỗi & có (có/không nhật ký lỗi) \\
-LLMAO~\cite{yang2024llmao} & dòng & chỉ mã, không kiểm thử & không áp dụng \\
-FaR-Loc~\cite{shi2025farloc} & phương thức & kiểm thử thất bại, vết ngăn xếp, phương thức được phủ & có (bỏ từng thành phần, một lần chạy) \\
-SemLoc~\cite{yang2026semloc} & dòng & ràng buộc do LLM sinh, chạy kiểm thử, dòng tự đoán & không tách dòng đoán \\
-Nhóm M9 & dòng & tên và thông báo lỗi của kiểm thử thất bại; độ phủ & có (ablation, Shapley, ba lần chạy, khoảng tin cậy) \\
+AutoFL~\cite{kang2024autofl} & phương thức & kiểm thử thất bại, mã qua lời gọi công cụ & không & 5 lần nhưng gộp trong phương pháp & dùng nhãn có sẵn \\
+FlexFL~\cite{xu2025flexfl} & phương thức & kết quả các kỹ thuật định vị lỗi khác, kiểm thử, báo cáo lỗi & có (bỏ từng đầu vào) & 1 lần, không phương sai & dùng nhãn có sẵn \\
+FuseFL~\cite{widyasari2024fusefl} & dòng & kết quả SBFL, kết quả kiểm thử, mô tả mã & có (tổ hợp đầu vào) & 1 lần; Wilcoxon giữa các lỗi & tự viết lại bản sửa để xác định dòng lỗi \\
+Wu và cộng sự~\cite{wu2023llmfl} & hàm, lớp & mã, nhật ký lỗi & có (có/không nhật ký lỗi) & 5 lần độc lập, có phương sai & dùng nhãn có sẵn, chỉ lọc \\
+LLMAO~\cite{yang2024llmao} & dòng & chỉ mã, không kiểm thử & không áp dụng & kiểm chứng chéo 10 phần & nhãn từ diff, thừa nhận có nhiễu \\
+FaR-Loc~\cite{shi2025farloc} & phương thức & kiểm thử thất bại, vết ngăn xếp, phương thức được phủ & có (bỏ từng thành phần) & 1 lần, không phương sai & lọc lỗi ngoài phương thức \\
+SemLoc~\cite{yang2026semloc} & dòng & ràng buộc do LLM sinh, chạy kiểm thử, dòng tự đoán & không tách dòng đoán & 1 lần mỗi cấu hình & nhãn tự tạo, không kiểm \\
+Nhóm M9 & dòng & tên và thông báo lỗi của kiểm thử thất bại; độ phủ & có (ablation, Shapley) & 3 lần, khoảng tin cậy bootstrap & kiểm bằng thực thi và duyệt mù \\
 \bottomrule
 \end{tabularx}
 \end{table}

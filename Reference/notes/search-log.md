@@ -17,21 +17,19 @@ How the related work was found, so the search can be repeated. Every work cited 
 
 ## Queries and result counts
 
-arXiv counts come from the arXiv API (`export.arxiv.org/api/query`, field `abs:` = abstract), run on **2026-12-08**.
-ACM DL, IEEE Xplore and Google Scholar were searched with the same strings; their result counts were not recorded at the
-time of the earlier searches (8–18/11/2026), so they are not reported here.
+Counted by `Code/scripts/lit_search.py` on **2026-12-08** (raw counts: `search-counts.csv`; flow: `search-flow.csv`).
+arXiv: `export.arxiv.org/api/query`, abstract field. OpenAlex: `title_and_abstract.search`; OpenAlex indexes ACM,
+IEEE and Springer venues as well as arXiv, so it stands in for counts on ACM DL and IEEE Xplore. DBLP (bot check) and
+Semantic Scholar (rate limit without a key) refuse scripted queries and are not counted; Google Scholar has no API.
 
-| # | Query (arXiv API syntax) | Hits on 2026-12-08 |
-|---|---|---|
-| Q1 | `abs:"fault localization"` | 359 |
-| Q2 | `abs:"fault localization" AND (abs:"large language model" OR abs:LLM OR abs:LLMs)` | 122 |
-| Q3 | `abs:"bug localization" AND (abs:"large language model" OR abs:LLM OR abs:LLMs)` | 34 |
-| Q4 | `abs:"fault localization" AND (abs:benchmark OR abs:"label" OR abs:reproducibility OR abs:reproduction)` | 112 |
-| Q5 | `abs:"fault localization" AND abs:semantic` | 46 |
-| Q6 | `abs:"plausible patch" OR abs:"patch overfitting" OR abs:"test overfitting"` | 54 |
-
-Generic form for the other libraries: `("fault localization" OR "bug localization") AND ("large language model" OR LLM)`;
-`"fault localization" AND (benchmark OR "label error" OR reproducib*)`.
+| # | Query | arXiv | OpenAlex |
+|---|---|---|---|
+| Q1 | `"fault localization"` | 359 | 6032 |
+| Q2 | `"fault localization" AND ("large language model" OR LLM OR LLMs)` | 122 | 327 |
+| Q3 | `"bug localization" AND ("large language model" OR LLM OR LLMs)` | 34 | 100 |
+| Q4 | `"fault localization" AND (benchmark OR label OR reproducibility OR reproduction)` | 112 | 798 |
+| Q5 | `"fault localization" AND semantic` | 46 | 213 |
+| Q6 | `"plausible patch" OR "patch overfitting" OR "test overfitting"` | 54 | 144 |
 
 ## Inclusion and exclusion
 
@@ -46,7 +44,13 @@ Generic form for the other libraries: `("fault localization" OR "bug localizatio
 ## Flow
 
 ```
-seeds (3) ──► backward search ──┐
-keyword/forward search (Q1–Q6, 3 libraries) ──► title/abstract screening ──► full text ──► cited: 50 works
-reviewer-named additions (16) ──┘
+Q2 ∪ Q3 records: arXiv 156 + OpenAlex 427 = 583
+  └─ de-duplicated (arXiv id, DOI, title) ──► 402 works
+       └─ title/abstract screening, then full text ──► 12 of them cited
+seeds (3) + backward search + Q1, Q4–Q6 (classic methods, evaluation validity) + reviewer-named additions
+                                               ──► the other 38 cited works          total cited: 50
 ```
+
+The 12 LLM-query works in the bibliography: haroon2026localizability, kang2024autofl, medeiros2026crash,
+qin2025agentfl, shi2025farloc, widyasari2024fusefl, xiao2026empirical, xu2025flexfl, yang2024llmao, yang2026effiholmes,
+yang2026semloc, zhang2024autocoderover. Wu et al. (2023) titles "localisation" and was found through SemLoc's references.

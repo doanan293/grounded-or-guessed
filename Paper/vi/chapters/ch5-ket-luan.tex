@@ -119,7 +119,8 @@ bốn nhóm hạn chế sau có thể ảnh hưởng tới tính hợp lệ củ
   bằng nhau tuyệt đối, nên sai số làm tròn phá các nhóm hòa và thổi phồng Acc@1 của SemLoc$-$Bonus; nay điểm chênh dưới
   $10^{-9}$ được coi là hòa, có test đơn vị giữ quy tắc này, và mọi bảng đã được sinh lại.
 \item \textbf{Prompt và tên kiểm thử}: prompt của FailLoc do nhóm viết, không tinh chỉnh; tên kiểm thử của SemFault-250
-  ``nói hộ'' ý định; giấu tên kiểm thử khỏi FailLoc làm giảm ít nếu giữ dòng thông báo lỗi (Bảng~\ref{tab:inputs}), nhưng nhóm chưa giấu tên kiểm thử khỏi SemLoc.
+  ``nói hộ'' ý định; giấu tên kiểm thử khỏi FailLoc làm giảm ít nếu giữ dòng thông báo lỗi (Bảng~\ref{tab:inputs}), và so khớp chữ giữa tên kiểm thử với dòng mã chỉ đạt Acc@3 \LeakRepairedAccThree\%, nên tên không
+  ``lộ'' dòng lỗi theo nghĩa đen; nhóm chưa giấu tên kiểm thử khỏi SemLoc.
 \item \textbf{Lỗi thật}: chỉ 31 lỗi của một dự án (youtube-dl), hàm đích lấy từ bản sửa nên định vị cấp hàm chưa được đánh giá.
 \item \textbf{Mô hình}: một mô hình chính; nghiên cứu sáu mô hình chạy trên một tập con 48--50 chương trình nên khoảng tin cậy
   rộng, và FailLoc trên GPT-6 luna gọi qua OpenAI API.
