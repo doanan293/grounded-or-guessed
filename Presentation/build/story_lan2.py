@@ -1,7 +1,6 @@
 """Báo cáo lần 2 (≤ 18 trang): the second week, fixing the labels and proposing FailLoc. A recap of lần 1, label
-normalization, FailLoc (idea, flow on example 1), SemLoc−Bonus, the compared methods and the design, the main comparison,
-the two-step label review, then the progress table. Pages for lần 3 (ablation, additions, RQ4, contributions) and the
-defence are built here too; the LAN*/BAOVE lists decide which deck shows them.
+normalization, the two-step label review and its result, FailLoc (idea, flow on example 1), then the progress table.
+Pages for lần 3 and lần 4 (comparison, ablation, additions, RQ4, contributions) and the defence are built here too; the LAN*/BAOVE lists decide which deck shows them.
 Numbers come from the same data functions as the report figures (scripts/make_figures.py) or from the macros."""
 import viz
 from story_common import (MAIN, ROOT, _csv, _note, _title, _unbold, band, cite, examples, name, progress_rows)  # noqa: F401
@@ -11,9 +10,7 @@ import make_figures as mf  # noqa: E402  (scripts/ is on sys.path via story_comm
 
 LAN2 = [("slide_01.svg", 1), ("muc_luc_2.svg", 22), ("bai_toan.svg", 22), ("nhac_lai.svg", 22),
         ("chuan_hoa.svg", 22), ("luong_chuan_hoa.svg", 22), ("nhan_lech.svg", 22), ("ra_soat.svg", 22),
-        ("failloc_y_tuong.svg", 22), ("luong_failloc.svg", 22), ("failloc_vd.svg", 22), ("luong_semloc_bonus.svg", 22),
-        ("phuong_phap.svg", 22), ("thiet_ke_tn.svg", 22), ("ket_qua.svg", 22), ("cai_tien.svg", 22),
-        ("nhan_di_dau.svg", 22), ("ba_bo_nhan.svg", 22),
+        ("failloc_y_tuong.svg", 22), ("luong_failloc.svg", 22), ("failloc_vd.svg", 22), ("nhan_di_dau.svg", 22),
         ("tien_do_2.svg", 22), ("slide_30.svg", 30)]
 GT_VI = {"original": "Nhãn gốc", "repaired": "Nhãn đã chuẩn hóa", "reviewed": "Nhãn đã rà soát"}
 GT_COL = {"original": GREY, "repaired": ORANGE, "reviewed": NAVY}
@@ -50,8 +47,7 @@ def pages(bd) -> None:
     items = [("", "Nhắc lại bài toán và lần 1", "Định vị lỗi, Acc@k; SemLoc: điểm thưởng, nhãn có vấn đề"),
              ("2", "Phương pháp giải quyết", "Chuẩn hóa nhãn bằng thực thi; rà soát nhãn hai bước"),
              ("3", "Cải tiến", "Phương pháp FailLoc; luồng chạy trên ví dụ"),
-             ("4", "Thực nghiệm", "Năm phương pháp, ba bộ nhãn"),
-             ("5", "Kết quả", "FailLoc so với SemLoc; nhãn sau rà soát, ba bộ nhãn"),
+             ("5", "Kết quả", "Nhãn sau chuẩn hóa và rà soát"),
              ("", "Tiến độ", "Việc đã xong và việc của lần 3")]
     body = []
     for i, (k, head, desc) in enumerate(items):
@@ -71,8 +67,8 @@ def pages(bd) -> None:
         bd.A("nhac_lai.svg", viz.big_number(gid, 40 + k * 300, 110, val, cap, color=c, size=48, w=280))
     bd.A("nhac_lai.svg", P("lan2-lam-gi", 40, 300, 890, [
         ("Tuần này nhóm làm", "1. Chuẩn hóa nhãn bằng cách chạy test, để phép chấm công bằng."),
-        ("", "2. Đề xuất phương pháp FailLoc và so sánh với SemLoc trên cùng điều kiện."),
-        ("", "3. Rà soát lại cả 250 nhãn theo hai bước."),
+        ("", "2. Rà soát lại cả 250 nhãn theo hai bước."),
+        ("", "3. Đề xuất phương pháp FailLoc và chạy thử trên ví dụ."),
     ], size=15, h=170))
 
     # 4. a label one line off changes the score
@@ -236,12 +232,12 @@ def pages(bd) -> None:
         bd.A("nhan_di_dau.svg", P(f"nhan-vd-{k}", 40 + k * 300, 270, 285, [(h, txt)], size=15, head_color=c, h=96))
 
     # 13. results on three label sets
-    _title(bd, "ba_bo_nhan.svg", ("Năm" if bd.DECK == "lan2" else "Sáu") + " phương pháp trên ba bộ nhãn: FailLoc luôn cao nhất ở Acc@1")
+    _title(bd, "ba_bo_nhan.svg", ("Năm" if bd.DECK in ("lan2", "lan3") else "Sáu") + " phương pháp trên ba bộ nhãn: FailLoc luôn cao nhất ở Acc@1")
     band(bd, "ba_bo_nhan.svg", 5, rq="RQ2")
     short = {"original": "Gốc", "repaired": "Chuẩn hóa", "reviewed": "Rà soát"}
     sets = ("original", "repaired", "reviewed")
     # lần 2 has not shown the additions (CovGate, FailLoc+Cov) yet: its table holds the five methods of the main comparison
-    meths = tuple(MAIN) if bd.DECK == "lan2" else ("sbfl_ochiai", "llm_direct", "semloc", "covgate", "llm_coverage", "llm_tests")
+    meths = tuple(MAIN) if bd.DECK in ("lan2", "lan3") else ("sbfl_ochiai", "llm_direct", "semloc", "covgate", "llm_coverage", "llm_tests")
     col = lambda mm: ORANGE if mm == "llm_tests" else NAVY if mm == "semloc" else GREY
     bd.A("ba_bo_nhan.svg", viz.small_multiples("ba-bo", 30, 92, [(cite(mm), mm in ("semloc", "llm_tests")) for mm in meths],
                                                [(f"Nhãn {short[g].lower()}", [(acc(g, mm, 1), acc(g, mm, 3), col(mm)) for mm in meths])
@@ -345,7 +341,7 @@ def pages(bd) -> None:
               ("FailLoc+Vote", [("FailLoc", vv("single_acc1"), vv("single_acc3"), GREY),
                                 ("+ gộp 3 lần", vv("vote_acc1"), vv("vote_acc3"), ORANGE)],
                f"{sgn(vv('vote_acc1') - vv('single_acc1'))} @1")]
-    bv = bd.DECK == "baove"  # FailLoc+Verify (test split) is shown only at the defence
+    bv = bd.DECK in ("lan4", "baove")  # FailLoc+Verify (test split) is shown from lần 4 on
     if bv:
         pav = {r["config"]: r for r in _csv(ROOT / "data" / "pav_test.csv") if r["gt"] == "repaired"}
         pv = lambda c, k: 100 * float(pav[c][k])
@@ -440,12 +436,12 @@ def notes(bd) -> dict:
         **({"slide_01": "Chào thầy và các bạn, nhóm M9 xin trình bày báo cáo tiến độ lần 2 của đề tài bằng chứng hay phỏng "
                         "đoán."} if bd.DECK == "lan2" else {}),
         "muc_luc_2": "Tuần vừa rồi nhóm sửa nhãn và đề xuất phương pháp FailLoc. Sau phần nhắc lại bài toán và lần 1, nhóm trình bày cách chuẩn "
-                     "hóa nhãn, phương pháp FailLoc và luồng chạy của nó trên ví dụ, thiết kế thực nghiệm, kết quả so sánh "
-                     "chính, rà soát nhãn, rồi tiến độ.",
+                     "hóa nhãn và rà soát nhãn hai bước, ý tưởng phương pháp FailLoc và luồng chạy của nó trên ví dụ, rồi kết "
+                     "quả rà soát nhãn và tiến độ.",
         "nhac_lai": f"Nhắc lại lần 1: nhóm tái hiện SemLoc và đạt Acc@1 {_p(acc('original', 'semloc'))}% trên nhãn gốc. Nhưng "
                     f"bỏ điểm thưởng cho dòng LLM đoán thì Acc@1 chỉ còn {_p(acc('original', 'semloc_no_prior'))}%, và "
-                    f"{m('GtBlankN')} nhãn gốc nằm trên dòng trống. Tuần này nhóm làm ba việc: chuẩn hóa nhãn, đề xuất FailLoc "
-                    "và so sánh với SemLoc, rồi rà soát lại toàn bộ nhãn.",
+                    f"{m('GtBlankN')} nhãn gốc nằm trên dòng trống. Tuần này nhóm làm ba việc: chuẩn hóa nhãn, rà soát lại toàn "
+                    "bộ nhãn, rồi đề xuất phương pháp FailLoc.",
         "nhan_lech": "Chuẩn hóa xong vẫn còn một vấn đề về nhãn. Ở chương trình blend_orders, nhãn gốc là dòng điều kiện 72, nhưng câu lệnh "
                      "được bảo vệ ở dòng 73 cũng hợp lý. Phép chấm chặt chỉ công nhận một dòng, nên nhãn lệch một dòng là đủ "
                      "làm sai kết quả. Vì vậy nhóm rà soát lại cả 250 nhãn.",
@@ -475,7 +471,7 @@ def notes(bd) -> dict:
                        "dòng trống hoặc dòng không phải mã, rồi đến nhãn lệch một dòng. Một số lỗi trải hai dòng nên nhóm "
                        "thêm dòng thứ hai. Đây là bộ nhãn đã rà soát dùng ở các trang sau.",
         "ba_bo_nhan": ("Bảng này có năm phương pháp của so sánh chính: phương pháp SBFL, LLM-Direct, SemLoc, SemLoc−Bonus và "
-                       "FailLoc." if bd.DECK == "lan2" else "Bảng này có đủ sáu phương pháp của so sánh chính: phương pháp "
+                       "FailLoc." if bd.DECK in ("lan2", "lan3") else "Bảng này có đủ sáu phương pháp của so sánh chính: phương pháp "
                        "SBFL, LLM-Direct, SemLoc, CovGate, FailLoc+Cov và FailLoc.") +
                       " Trên cả ba bộ nhãn, FailLoc cao nhất ở Acc@1 và đều hơn SemLoc. Ở Acc@1 là "
                       f"{m('RqTwoOriginalAllLlmTestsDAccOne')} điểm trên nhãn gốc, {m('RqTwoRepairedAllLlmTestsDAccOne')} trên nhãn "
@@ -503,8 +499,7 @@ def notes(bd) -> dict:
                       "nhãn mới. C2: FailLoc, chỉ một prompt có test fail, thắng SemLoc trên cả ba bộ nhãn và rẻ hơn nhiều. "
                       "C3: FailLoc thắng nhờ thông tin của test fail, còn thêm phức tạp không giúp. C4: FailLoc vẫn thắng trên "
                       "lỗi thật, gần như không đổi khi mã bị đổi tên, và ở Acc@1 hơn SemLoc rõ trên bốn trong sáu họ mô hình, ngang trên hai họ còn lại.",
-        "tien_do_2": "Về tiến độ, chuẩn hóa và rà soát nhãn, phương pháp FailLoc và so sánh chính đã xong. Lần 3 nhóm trình "
-                     "bày độ bền, ablation, các hướng bổ sung, chi phí và đóng góp khoa học. Bài báo arXiv và phân tích thất "
-                     "bại để dành cho buổi bảo vệ.",
+        "tien_do_2": "Về tiến độ, chuẩn hóa và rà soát nhãn cùng ý tưởng phương pháp FailLoc đã xong. Lần 3 nhóm trình bày so "
+                     "sánh FailLoc với SemLoc, ablation và phân rã Shapley; lần 4 là các hướng bổ sung, độ bền và đóng góp.",
         "slide_30": "Nhóm xin cảm ơn thầy và các bạn, rất mong nhận được câu hỏi và góp ý.",
     }

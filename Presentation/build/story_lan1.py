@@ -107,7 +107,7 @@ def pages(bd) -> None:
     items = [("1", "Cơ sở lý thuyết", "Bài toán, phương pháp SBFL, nghiên cứu liên quan, phương pháp SemLoc"),
              ("2", "Phương pháp giải quyết", "Bốn câu hỏi nghiên cứu; tái hiện SemLoc"),
              ("5", "Kết quả", "Điểm thưởng quyết định hạng 1; nhãn của bộ dữ liệu có vấn đề"),
-             ("", "Tiến độ", "Việc đã xong và việc của lần 2, lần 3")]
+             ("", "Tiến độ", "Việc đã xong và việc của các lần sau")]
     body = []
     for i, (k, head, desc) in enumerate(items):
         y = 112 + i * 62
@@ -570,7 +570,7 @@ def notes(bd) -> dict:
                     f"ít token hơn khoảng {_p(ratio, 0)} lần. Về cách đánh giá, nhóm chấm trên nhãn đã chuẩn hóa, chạy ba lần "
                     "và báo khoảng tin cậy.",
         "tien_do": "Về tiến độ, nội dung 1 và nội dung 2 đã xong, cùng với việc tái hiện SemLoc. Lần 2 nhóm trình bày chuẩn "
-                   "hóa nhãn, phương pháp FailLoc và so sánh chính; lần 3 là độ bền, ablation, các hướng bổ sung và đóng góp. "
-                   "Bài báo arXiv và phân tích thất bại để dành cho buổi bảo vệ.",
+                   "hóa nhãn và ý tưởng FailLoc; lần 3 là so sánh chính và ablation; lần 4 là các hướng bổ sung, độ bền và "
+                   "đóng góp. Bài báo arXiv bản cuối để dành cho buổi bảo vệ.",
         "slide_30": "Nhóm xin cảm ơn thầy và các bạn đã lắng nghe, và rất mong nhận được câu hỏi và góp ý.",
     }

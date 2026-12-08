@@ -17,6 +17,7 @@ import story_common  # noqa: E402
 import story_lan1  # noqa: E402
 import story_lan2  # noqa: E402
 import story_lan3  # noqa: E402
+import story_lan4  # noqa: E402
 import story_flow  # noqa: E402
 import story_baove  # noqa: E402
 
@@ -39,10 +40,10 @@ SOURCE = {
     "triet_ly.svg": 19, "de_doa.svg": 9, "ket_luan.svg": 5,
     "chuong_nhom.svg": 4, "nhom.svg": 22, "phan_cong.svg": 22, "cong_cu_ai.svg": 22, "hien_trang.svg": 22,
 }
-SOURCE.update({n: src for n, src in story_lan1.LAN1 + story_lan2.LAN2 + story_lan3.LAN3 + story_baove.BAOVE
+SOURCE.update({n: src for n, src in story_lan1.LAN1 + story_lan2.LAN2 + story_lan3.LAN3 + story_lan4.LAN4 + story_baove.BAOVE
                if n not in SOURCE})
 # every deck builds every module's pages (E/A/D are no-ops for pages the deck lacks); later modules' notes win
-STORIES = (story_lan1, story_lan2, story_lan3, story_flow, story_baove)
+STORIES = (story_lan1, story_lan2, story_lan3, story_lan4, story_flow, story_baove)
 INTRO = ["slide_04.svg", "slide_05.svg", "slide_08.svg", "slide_25.svg", "slide_09.svg", "slide_22.svg", "slide_11.svg"]
 METHOD = ["chuong02.svg", "slide_20.svg", "slide_19.svg", "thiet_ke.svg"]
 RESULTS = ["slide_14.svg", "ket_qua_thu.svg", "ket_qua_rq3.svg", "pareto.svg"]
@@ -55,14 +56,15 @@ DECKS = {
     # report 2 (25–26/11): + RQ3, cost, contributions; failure analysis waits for the final submission
     "lan2": [n for n, _ in story_lan2.LAN2],  # storytelling deck, see story_lan2.py
     "lan3": [n for n, _ in story_lan3.LAN3],  # storytelling deck, see story_lan3.py
+    "lan4": [n for n, _ in story_lan4.LAN4],  # storytelling deck, see story_lan4.py
     "baove": [n for n, _ in story_baove.BAOVE],  # storytelling deck, see story_baove.py
 }
 # Cover: the Vietnamese title (report cover, bia.tex) large, the English title (paper) small underneath; never mixed.
 TITLE_VI = ("Bằng chứng hay phỏng đoán: Tái hiện và đánh giá việc định vị lỗi ngữ nghĩa trong mã nguồn "
             "bằng mô hình ngôn ngữ lớn")
 TITLE_EN = "Grounded or Guessed: A Reproducibility Study of LLM-Based Semantic Fault Localization"
-OCCASION = {"lan1": "Báo cáo lần 1", "lan2": "Báo cáo lần 2", "lan3": "Báo cáo lần 3", "baove": "Bảo vệ tiểu luận"}
-OUT_NAME = {"lan1": "slide-lan-1.pptx", "lan2": "slide-lan-2.pptx", "lan3": "slide-lan-3.pptx",
+OCCASION = {"lan1": "Báo cáo lần 1", "lan2": "Báo cáo lần 2", "lan3": "Báo cáo lần 3", "lan4": "Báo cáo lần 4", "baove": "Bảo vệ tiểu luận"}
+OUT_NAME = {"lan1": "slide-lan-1.pptx", "lan2": "slide-lan-2.pptx", "lan3": "slide-lan-3.pptx", "lan4": "slide-lan-4.pptx",
             "baove": "slide-bao-ve.pptx"}
 DECK = "lan1"
 PAGES: list = []
@@ -564,6 +566,9 @@ def main(deck: str) -> None:
     for story in STORIES:
         story.pages(bd)
         notes.update(story.notes(bd))
+    if deck == "baove":  # the defence runs about 30 minutes: each page gets a second paragraph
+        for k, v in story_baove.extra_notes(bd).items():
+            notes[k] = notes.get(k, "").rstrip() + " " + v
     write_notes(notes)
     json.dump({"schema": "ppt-master.roundtrip-page-plan.v1",
                "pages": [{"source_slide": s, **({} if n == f"slide_{s:02d}.svg" else {"svg": n})} for s, n in PAGES]},

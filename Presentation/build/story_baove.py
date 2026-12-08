@@ -13,7 +13,7 @@ import make_figures as mf  # noqa: E402
 BAOVE = [("slide_01.svg", 1), ("muc_luc_bv.svg", 22),
          # 1. cơ sở lý thuyết
          ("bai_toan.svg", 22), ("vi_du.svg", 22), ("sbfl_mu.svg", 22), ("lien_quan.svg", 22),
-         ("semloc_tong_quan.svg", 22),
+         ("semloc_tong_quan.svg", 22), ("shapley.svg", 22),
          # 2. phương pháp giải quyết
          ("cau_hoi.svg", 20), ("nhan_sai.svg", 22), ("chuan_hoa.svg", 22),
          # 3. cải tiến
@@ -21,9 +21,10 @@ BAOVE = [("slide_01.svg", 1), ("muc_luc_bv.svg", 22),
          # 4. thực nghiệm
          ("thiet_ke_tn.svg", 22),
          # 5. kết quả
-         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("ba_bo_nhan.svg", 22), ("bugsinpy.svg", 22),
-         ("doi_ten.svg", 22), ("ho_mo_hinh.svg", 22), ("ablation_kq.svg", 22), ("bo_sung_kq.svg", 22),
-         ("verify_bv.svg", 22), ("that_bai_bv.svg", 22), ("cai_tien_2.svg", 22),
+         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("ket_qua.svg", 22), ("ba_bo_nhan.svg", 22),
+         ("ablation_kq.svg", 22), ("thong_tin_test.svg", 22), ("phan_ra.svg", 22),
+         ("bugsinpy.svg", 22), ("doi_ten.svg", 22), ("ho_mo_hinh.svg", 22),
+         ("bo_sung_kq.svg", 22), ("verify_bv.svg", 22), ("that_bai_bv.svg", 22), ("cai_tien_2.svg", 22),
          # đóng góp và kết luận
          ("dong_gop_2.svg", 22),
          ("slide_30.svg", 30)]
@@ -36,11 +37,11 @@ def pages(bd) -> None:
 
     # agenda, no progress part
     _title(bd, "muc_luc_bv.svg", "Nội dung trình bày")
-    items = [("1", "Cơ sở lý thuyết", "Bài toán, SBFL, nghiên cứu liên quan, SemLoc"),
+    items = [("1", "Cơ sở lý thuyết", "Bài toán, SBFL, nghiên cứu liên quan, SemLoc, Shapley"),
              ("2", "Phương pháp giải quyết", "Bốn câu hỏi nghiên cứu; chuẩn hóa nhãn bằng thực thi"),
              ("3", "Cải tiến", "Phương pháp FailLoc; các hướng bổ sung"),
              ("4", "Thực nghiệm", "Năm phương pháp, thiết kế thực nghiệm"),
-             ("5", "Kết quả", "Overclaim, ba bộ nhãn, độ bền, vì sao FailLoc thắng"),
+             ("5", "Kết quả", "Ba bộ nhãn, vì sao FailLoc thắng, độ bền, phân tích thất bại"),
              ("", "Đóng góp", "Bốn đóng góp trả lời bốn RQ; hướng phát triển")]
     body = []
     for i, (k, head, desc) in enumerate(items):
@@ -107,7 +108,7 @@ def _pav_worst() -> dict:
 
 def notes(bd) -> dict:
     """Notes of the defence-only pages, plus the defence's own wording of shared pages (applied last, defence only)."""
-    if bd.DECK != "baove":
+    if bd.DECK not in ("lan4", "baove"):  # FailLoc+Verify and the failure analysis are shown from lần 4 on
         return {}
     m = bd._m
     n2 = story_lan2.notes(bd)
@@ -128,4 +129,99 @@ def notes(bd) -> dict:
                           "tìm ra năm nguyên nhân sai, liệt kê bên phải.")
     out["dong_gop_2"] = n2["dong_gop_2"] + (" Hướng phát triển là tìm thêm nhiều bộ dữ liệu, nhất là lỗi thật từ nhiều dự án, "
                                              "để chạy các phương pháp trên quy mô lớn hơn.")
-    return out
+    return out if bd.DECK == "baove" else {k: out[k] for k in ("verify_bv", "that_bai_bv")}
+
+
+def extra_notes(bd) -> dict:
+    """Defence only (about 30 minutes): a second paragraph per page on how to read it and why it matters. Progress
+    talks keep the short notes; build_deck.main appends these after every module's notes when the deck is baove."""
+    m = bd._m
+    return {
+        "slide_01": "Đề tài thuộc chương phát hiện và định vị lỗi, theo hướng nghiên cứu khoa học. Bài trình bày khoảng ba mươi phút, sau đó nhóm xin nhận câu hỏi.",
+        "muc_luc_bv": "Phần một giới thiệu bài toán và phương pháp SemLoc của bài gốc. Phần hai nêu bốn câu hỏi nghiên cứu và "
+                      "cách nhóm làm sạch nhãn. Phần ba là cải tiến của nhóm, phương pháp FailLoc, cùng các hướng bổ sung. Phần "
+                      "bốn và năm là thiết kế thực nghiệm và kết quả, theo thứ tự bốn câu hỏi. Cuối cùng là bốn đóng góp.",
+        "bai_toan": "Nhóm chọn Acc@1 và Acc@3 vì lập trình viên thường chỉ đọc vài dòng đầu của danh sách. Khi nhiều dòng hòa "
+                    "điểm, nhóm lấy hạng trung bình của cả nhóm hòa, để phương pháp không được lợi nhờ thứ tự dòng trong tệp.",
+        "vi_du": "Ví dụ này được dùng xuyên suốt bài: cùng một chương trình, nhóm cho chạy phương pháp SBFL, SemLoc và FailLoc "
+                 "để thầy thấy mỗi phương pháp nhìn vào thông tin gì và xếp dòng lỗi ở đâu.",
+        "sbfl_mu": "Phương pháp SBFL là mốc cổ điển: chỉ dùng việc dòng nào được test fail và test pass chạy qua. Khi chỉ có một "
+                   "test fail và nó chạy qua gần như mọi dòng, phương pháp này không phân biệt được dòng nào. Đó là lý do các "
+                   "nghiên cứu gần đây chuyển sang dùng LLM để hiểu ý nghĩa của mã.",
+        "lien_quan": "Nhóm tìm theo bộ từ khóa song ngữ trên arXiv, ACM, IEEE và Google Scholar, rồi lần ngược và xuôi từ ba bài "
+                     "được giao. Các nghiên cứu chia thành bốn mảng: định vị lỗi dựa trên phổ, định vị lỗi bằng LLM, bộ dữ liệu "
+                     "và tính hợp lệ của nhãn, và rủi ro khi đánh giá bằng LLM.",
+        "semloc_tong_quan": f"Con số {m('RqOneSemlocClaudeTZeroEightAuthorAllAccOne')}% là của Claude Sonnet 4.6 trên cả 250 "
+                            "chương trình. Điểm then chốt của bài gốc là lời khẳng định: thứ hạng được neo vào bằng chứng thực "
+                            "thi chứ không phải LLM tự đoán. Toàn bộ đề tài của nhóm kiểm tra lời khẳng định đó.",
+        "cau_hoi": "Mỗi câu hỏi có giả thuyết và điều kiện bác bỏ viết trước khi chạy. Câu hỏi một kiểm tra bài gốc, câu hai so "
+                   "sánh với một mốc đơn giản, câu ba tìm nguyên nhân, câu bốn kiểm tra độ bền. Các trang kết quả phía sau đều "
+                   "ghi rõ trang đó trả lời câu hỏi nào.",
+        "nhan_sai": "Nhãn là dòng lỗi chuẩn dùng để chấm điểm. Nếu nhãn nằm trên dòng trống thì không phương pháp nào có thể xếp "
+                    "đúng, và mọi so sánh giữa các phương pháp đều bị nhiễu. Vì vậy trước khi so sánh, nhóm phải kiểm tra lại "
+                    "nhãn.",
+        "chuan_hoa": "Nguyên tắc là test làm trọng tài, không phải LLM hay con người. Những nhãn không kiểm chứng được bằng thực "
+                     f"thi thì giữ nguyên hoặc loại, nên bộ nhãn đã chuẩn hóa còn {m('GtRepairedN')} chương trình. Ngoài ra nhóm "
+                     "còn rà soát hai bước, LLM rà trước và thành viên duyệt sau, kèm một vòng duyệt mù.",
+        "luong_failloc": "Ý tưởng của FailLoc rất gần với cách lập trình viên đang làm: dán lỗi cho trợ lý AI và hỏi lỗi ở đâu. "
+                         "Một lượt gọi rẻ hơn nhiều so với SemLoc, vốn gọi LLM nhiều lần cho mỗi chương trình. Nhóm cố định prompt trước khi xem kết quả trên tập test.",
+        "luong_semloc_bonus": "Trang này cho thấy vì sao nhóm tách riêng điểm thưởng. Khi phổ vi phạm không có thông tin, SemLoc "
+                              "vẫn trả lời tự tin nhờ dòng LLM đoán. Người dùng nhìn kết quả sẽ tưởng dòng đó được bằng chứng "
+                              "thực thi ủng hộ, trong khi thực ra đó là phỏng đoán.",
+        "bo_sung": "Ba hướng này đại diện cho ba ý tưởng thường gặp: thêm tín hiệu cổ điển vào LLM, hỏi nhiều lần rồi biểu quyết, "
+                   "và dùng công cụ phân tích tĩnh. Nhóm chọn tham số trên tập dev rồi áp dụng nguyên vẹn lên tập test.",
+        "luong_cov": "Ví dụ này được chọn để thầy thấy độ phủ có thể giúp ở một chương trình cụ thể. Nhưng tính trên toàn tập test "
+                     "thì không giúp; nhóm cho rằng phần lớn thông tin độ phủ mang lại đã nằm sẵn trong tên test và thông báo lỗi.",
+        "thiet_ke_tn": "Tập dev gồm 50 chương trình chỉ dùng để chọn tham số; mọi kết quả trên trang sau là trên tập test. Khoảng "
+                       "tin cậy lấy mẫu theo cụm chương trình gần giống nhau, vì bộ dữ liệu có nhiều chương trình sinh từ cùng một "
+                       "khuôn, coi chúng là độc lập sẽ làm khoảng tin cậy hẹp quá mức.",
+        "shapley": "Giá trị Shapley vốn dùng trong lý thuyết trò chơi để chia công cho từng người chơi. Ở đây hai người chơi là "
+                   "dòng đoán và phổ vi phạm, phần thưởng là độ chính xác. Ưu điểm là cách chia không phụ thuộc thứ tự thêm thành "
+                   "phần, nên không thiên vị bên nào.",
+        "overclaim": "Nhóm muốn nói rõ: điểm thưởng tự nó không sai, dòng đoán của LLM thường đúng về ngữ nghĩa. Vấn đề là cách "
+                     "diễn giải. Nếu hạng 1 là phỏng đoán của mô hình thì công cụ nên nói rõ điều đó, thay vì quy cho bằng chứng "
+                     "thực thi. Bước vá thử tốn nhiều lượt gọi LLM nhưng không đổi thứ hạng nào.",
+        "nhan_di_dau": "Biểu đồ đọc từ trái sang phải: nhãn gốc đi vào từng loại vấn đề. Phần lớn nhãn bị dời chỉ lệch một hai "
+                       "dòng, nhưng phép chấm theo dòng rất nhạy với lệch một dòng. Nhóm công bố cả bộ nhãn đã chuẩn hóa và bộ "
+                       "nhãn đã rà soát để các nghiên cứu sau dùng lại.",
+        "ket_qua": f"Khoảng tin cậy của mức hơn ở Acc@1 là từ {m('RqTwoRepairedAllLlmTestsDAccOneLo')} đến "
+                   f"{m('RqTwoRepairedAllLlmTestsDAccOneHi')} điểm, không chứa 0, nên mức hơn này không phải do may rủi. Phương "
+                   f"pháp SBFL chỉ đạt {m('RqTwoRepairedAllSbflOchiaiAccOneMean')}% Acc@1, cho thấy bài toán này cần hiểu ý "
+                   "nghĩa của mã.",
+        "ba_bo_nhan": "Ba bộ nhãn đóng vai kiểm tra độ nhạy: nhãn gốc là của bộ dữ liệu, nhãn đã chuẩn hóa do test quyết định, "
+                      "nhãn đã rà soát có LLM gợi ý nên chỉ dùng để kiểm tra. Kết luận chính đứng vững trên cả ba.",
+        "ablation_kq": "Hàng đầu là LLM-Direct, chỉ có mã nguồn. Hàng giữa thêm test fail, đó là FailLoc. Hàng cuối thêm độ phủ "
+                       "từng dòng. Bước nhảy lớn nằm giữa hàng một và hàng hai, nên test fail là thông tin quan trọng nhất.",
+        "thong_tin_test": "Thí nghiệm này cũng trả lời một câu hỏi phản biện hay gặp: tên test của SemFault-250 nói quá rõ ý định, "
+                          "có phải FailLoc thắng chỉ nhờ tên test không. Câu trả lời là không hẳn: ẩn tên đi, thông báo lỗi vẫn "
+                          "giữ được phần lớn độ chính xác.",
+        "phan_ra": f"Trên nhãn đã chuẩn hóa, ở Acc@1 phần của dòng đoán là {m('DecSemlocRepairedAllAccOnePhiGuess')} điểm, phần "
+                   f"của phổ chỉ {m('DecSemlocRepairedAllAccOnePhiSpectrum')} điểm. Ở Acc@3 thì ngược lại: phổ "
+                   f"{m('DecSemlocRepairedAllAccThreePhiSpectrum')} điểm, dòng đoán {m('DecSemlocRepairedAllAccThreePhiGuess')} "
+                   "điểm. Nghĩa là bằng chứng thực thi có ích thật, nhưng ở các vị trí sau hạng 1.",
+        "bugsinpy": "BugsInPy là lỗi thật từ dự án youtube-dl. Trên lỗi thật, tên test không nói hộ ý định, nhưng thông báo lỗi vẫn "
+                    "đủ để LLM tìm đúng chỗ.",
+        "doi_ten": "Thí nghiệm đổi tên kiểm tra rủi ro LLM đã thấy bộ dữ liệu khi huấn luyện. Nếu mô hình nhớ đáp án thì đổi tên sẽ "
+                   f"làm nó sai nhiều. Phổ của SemLoc giảm từ {m('RenRepairedSemlocNoPriorOrigAccThreeMean')}% xuống "
+                   f"{m('RenRepairedSemlocNoPriorRenamedAccThreeMean')}% Acc@3, còn FailLoc chỉ đổi "
+                   f"{m('RenRepairedLlmTestsDAccThree')} điểm.",
+        "ho_mo_hinh": "Sáu mô hình gồm Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b và DeepSeek "
+                      "V4.1 Flash, cả mô hình đóng lẫn mô hình mở. Trên tập con này "
+                      "chưa có khoảng tin cậy, nên nhóm chỉ đọc chiều của kết quả: SemLoc dựa vào dòng đoán ở mọi mô hình, và "
+                      "không mô hình nào mà SemLoc hơn rõ FailLoc ở Acc@1.",
+        "bo_sung_kq": "Kết quả âm tính này cũng là đóng góp: nó cho thấy khoảng cách giữa FailLoc và SemLoc không lấp được bằng "
+                      "cách thêm tín hiệu hay thêm bước. Thứ quyết định là LLM có được thấy test fail hay không.",
+        "verify_bv": "Đây là phát hiện nhóm thấy thú vị nhất về cơ chế: bản sửa nhỏ ở dòng không có lỗi vẫn làm mọi test pass, giống "
+                     "hiện tượng bản vá hợp lý nhưng sai trong sửa lỗi tự động. Muốn test làm trọng tài cho vị trí lỗi thì bộ "
+                     "test phải chặt hơn nhiều.",
+        "that_bai_bv": f"Dòng đoán đúng ở {m('FailGuessRightN')} chương trình; điểm "
+                       f"thưởng làm sai ở {m('FailPriorHurtsN')} chương trình mà phổ đã đúng; phổ cứu được "
+                       f"{m('FailRescuedBySpectrumN')} chương trình đoán sai vào top 3. Khi đoán sai, dòng đoán thường "
+                       "chỉ lệch một dòng so với dòng lỗi.",
+        "cai_tien_2": f"Về chi phí, FailLoc tốn khoảng {m('CostLlmTestsTokensK')} nghìn token mỗi chương trình, SemLoc khoảng "
+                      f"{m('CostSemlocTokensK')} nghìn, tức rẻ hơn khoảng bảy lần, và chỉ một lượt gọi LLM. Vì vậy nhóm đề nghị mọi "
+                      "đánh giá định vị lỗi bằng LLM về sau phải có FailLoc làm mốc so sánh bắt buộc.",
+        "dong_gop_2": "Toàn bộ mã, dữ liệu, nhật ký gọi LLM và bộ đệm câu trả lời được công bố để người khác chạy lại; mọi con số "
+                      "trong báo cáo và slide được sinh tự động từ dữ liệu. Nhóm đang hoàn thiện bài báo tiếng Anh để đăng lên "
+                      "arXiv.",
+    }

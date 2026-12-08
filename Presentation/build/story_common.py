@@ -27,27 +27,27 @@ MAIN = ["sbfl_ochiai", "llm_direct", "semloc", "semloc_no_prior", "llm_tests"]
 PARTS = {1: "Cơ sở lý thuyết", 2: "Phương pháp giải quyết", 3: "Cải tiến", 4: "Thực nghiệm", 5: "Kết quả",
          6: "Đóng góp và kết luận"}  # 1-5: the teacher's five parts; 6 is unnumbered
 
-# The work of the whole study, each item with the talk it is presented at (1-3: progress talks, 4: the defence).
+# The work of the whole study, each item with the talk it is presented at (1-4: progress talks, 5: the defence).
 # Every progress deck shows this one table; its statuses follow from the talk the deck is (progress_rows).
 WORK = [("Tài liệu, bộ từ khóa, ba bài tiêu biểu (nội dung 1)", 1),
         ("Bốn câu hỏi nghiên cứu, thiết kế thực nghiệm (nội dung 2)", 1),
         ("Tái hiện SemLoc; phát hiện điểm thưởng và nhãn sai", 1),
-        ("Chuẩn hóa và rà soát nhãn, phương pháp FailLoc, so sánh chính", 2),
-        ("Độ bền (RQ4), ablation, các hướng bổ sung, chi phí", 3),
-        ("Đóng góp khoa học (nội dung 3)", 3),
-        ("Rà soát lại các phương pháp", 4, 3),
-        ("Bài báo arXiv (nội dung 4), phân tích thất bại, kiểm chứng bằng bản sửa", 4)]
+        ("Chuẩn hóa và rà soát nhãn; ý tưởng phương pháp FailLoc", 2),
+        ("So sánh chính, ablation, phân rã Shapley", 3),
+        ("Các hướng bổ sung, độ bền (RQ4), phân tích thất bại, chi phí", 4),
+        ("Đóng góp khoa học (nội dung 3)", 4),
+        ("Bài báo arXiv (nội dung 4)", 5)]
 # an optional third field: the first progress talk whose table lists the item (added to the plan at that talk)
-TALK = {1: "Lần 1", 2: "Lần 2", 3: "Lần 3", 4: "Bảo vệ"}
+TALK = {1: "Lần 1", 2: "Lần 2", 3: "Lần 3", 4: "Lần 4", 5: "Bảo vệ"}
 
 
 def progress_rows(k: int) -> list[tuple[str, str, str]]:
     """Rows of the progress table shown at progress talk k: done up to this talk, being finished for the next one,
-    not started after that; at talk 3 the paper already has a draft."""
+    not started after that; at talk 4 the paper already has a draft."""
     def status(task: str, at: int) -> str:
         if at <= k:
             return "Đã xong"
-        if k == 3 and "arXiv" in task:
+        if k == 4 and "arXiv" in task:
             return "Có bản nháp"
         return "Đang hoàn thiện" if at == k + 1 else "Chưa làm"
     return [(task, status(task, at), TALK[at]) for task, at, *since in WORK if not since or since[0] <= k]

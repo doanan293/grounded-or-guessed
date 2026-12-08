@@ -12,14 +12,14 @@ from slidekit import texts  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not build_deck.WS.exists(), reason="slide workspace (runs/slides) not present")
 FORBIDDEN = [r"\bCT\b", r"\bCI\b", r"\d k token", r"k token", r"\+thưởng", r"trượt", r"sửa nhãn", r"nhãn đã sửa", r"LLM hỏi thẳng"]
-DECK_NAMES = ["lan1", "lan2", "lan3", "baove"]
+DECK_NAMES = ["lan1", "lan2", "lan3", "lan4", "baove"]
 ORDER = {d: i for i, d in enumerate(DECK_NAMES)}
 # word -> first deck allowed to show it outside the progress table (None: never on a slide)
 LEAK = {
-    "FailLoc+Cov": "lan3", "BugsInPy": "lan3", "đổi tên": "lan3", "Ablation": "lan3", "CovGate": "lan3",
-    "FailLoc+Vote": "lan3", "Đóng góp": "lan3",
+    "FailLoc+Cov": "lan3", "BugsInPy": "lan3", "đổi tên": "lan4", "Ablation": "lan3", "CovGate": "lan4",
+    "FailLoc+Vote": "lan4", "Đóng góp": "lan4",
     "duyệt mù": "lan2", "rà soát": "lan2", "Nhãn đã chuẩn hóa": "lan2", "nhãn đã chuẩn hóa": "lan2",
-    "FailLoc+Verify": "baove", "phân loại thất bại": "baove", "Shapley": "lan3", "Chỉ FailLoc+Cov vào top 3": "baove",
+    "FailLoc+Verify": "lan4", "phân loại thất bại": "lan4", "Shapley": "lan3", "Chỉ FailLoc+Cov vào top 3": "lan4",
     "coverage_only_wins": None,
 }
 
@@ -36,7 +36,7 @@ def test_no_clipped_words(deck):
             assert not re.search(pat, t), (deck, stem, pat)
 
 
-@pytest.mark.parametrize("deck", ["lan1", "lan2", "lan3"])
+@pytest.mark.parametrize("deck", ["lan1", "lan2", "lan3", "lan4"])
 def test_decks_do_not_leak(deck):
     """Each progress talk shows the past week's work; later work appears only in its progress table and in the four
     research questions (cau_hoi), which are the plan of the whole study."""
@@ -52,16 +52,22 @@ def test_progress_decks_are_disjoint():
     import story_lan1
     import story_lan2
     import story_lan3
+    import story_lan4
     shared = {"slide_01.svg", "bai_toan.svg", "slide_30.svg"}  # every talk restates the problem (owner, 26/11)
-    a, b, c = ({n for n, _ in L} - shared for L in (story_lan1.LAN1, story_lan2.LAN2, story_lan3.LAN3))
-    assert not (a & b) and not (b & c) and not (a & c), (a & b, b & c, a & c)
+    sets = [{n for n, _ in L} - shared for L in (story_lan1.LAN1, story_lan2.LAN2, story_lan3.LAN3, story_lan4.LAN4)]
+    for i in range(4):
+        for j in range(i + 1, 4):
+            assert not (sets[i] & sets[j]), (i + 1, j + 1, sets[i] & sets[j])
 
 
-def test_progress_talks_have_18_to_20_pages():
-    """Owner (25/11): lần 2 and lần 3 hold 18–20 pages each."""
+def test_progress_talks_are_even():
+    """Owner (8/12): four progress talks with the content split evenly (14–18 pages each)."""
+    import story_lan1
     import story_lan2
     import story_lan3
-    assert 18 <= len(story_lan2.LAN2) <= 20 and 18 <= len(story_lan3.LAN3) <= 20
+    import story_lan4
+    for L in (story_lan1.LAN1, story_lan2.LAN2, story_lan3.LAN3, story_lan4.LAN4):
+        assert 14 <= len(L) <= 18, len(L)
 
 
 def test_every_talk_restates_the_problem():
@@ -70,7 +76,8 @@ def test_every_talk_restates_the_problem():
     import story_lan1
     import story_lan2
     import story_lan3
-    for L in (story_lan1.LAN1, story_lan2.LAN2, story_lan3.LAN3, story_baove.BAOVE):
+    import story_lan4
+    for L in (story_lan1.LAN1, story_lan2.LAN2, story_lan3.LAN3, story_lan4.LAN4, story_baove.BAOVE):
         assert [n for n, _ in L][2] == "bai_toan.svg"
 
 
@@ -88,7 +95,7 @@ def test_covers_carry_no_date():
         assert not re.search(r"\d{1,2}/\d{1,2}|/20\d\d|\d{1,2}–\d{1,2}", build_deck.OCCASION[d]), d
 
 
-@pytest.mark.parametrize("deck", ["lan1", "lan2", "lan3"])
+@pytest.mark.parametrize("deck", ["lan1", "lan2", "lan3", "lan4"])
 def test_progress_table_has_no_dates(deck):
     t = next(v for k, v in _pages(deck).items() if k.startswith("tien_do"))
     assert not re.search(r"\d{1,2}/\d{1,2}", t), deck
@@ -98,7 +105,7 @@ def test_progress_table_has_no_dates(deck):
 def test_bugsinpy_title_holds_on_the_metric_it_plots():
     """The BugsInPy slide says FailLoc is highest: true for every bar it draws, including FailLoc+Cov."""
     import story_lan2
-    t = _pages("lan3")["bugsinpy"]
+    t = _pages("lan4")["bugsinpy"]
     d = story_lan2.mf.rq3_data()["bugsinpy3"]
     assert "FailLoc+Cov" in t and "Acc@3" in t
     assert d["llm_tests"] == max(d.values())
@@ -118,11 +125,11 @@ def test_label_tree_counts_add_up():
     assert "Sửa nhỏ ngay tại nhãn" in t.split("Có test fail")[0]  # the first question is the fix at the label
 
 
-def test_baove_is_28_pages_and_ends_on_contributions():
-    """Defence: 28 pages (SemLoc step pages dropped 25/11); future research sits on the contributions page, no limitations, no separate conclusion (25/11)."""
+def test_baove_is_32_pages_and_ends_on_contributions():
+    """Defence: 32 pages, about 30 minutes (owner, 8/12); future research sits on the contributions page, no limitations, no separate conclusion (25/11)."""
     import story_baove
     names = [n for n, _ in story_baove.BAOVE]
-    assert len(names) == 28 and names[-2] == "dong_gop_2.svg"
+    assert len(names) == 32 and names[-2] == "dong_gop_2.svg"
     t = _pages("baove")["dong_gop_2"]
     assert "Hướng phát triển" in t and "Hạn chế" not in t
 
@@ -133,12 +140,12 @@ def test_flow_pages_state_the_real_ranks():
     import story_common
     va = story_common.examples()["votes_apportion"]
     cr = json.loads((ROOT / "data" / "fig_cov_example.json").read_text())
-    t2, t3 = _pages("lan2"), _pages("lan3")
+    t2, t3, t4 = _pages("lan2"), _pages("lan3"), _pages("lan4")
     f = t2["luong_failloc"]
     assert ", ".join(map(str, va["failloc_top5"])) in f and "LLM-Direct" in f
-    s = t2["luong_semloc_bonus"]
+    s = t3["luong_semloc_bonus"]
     assert "26" in s and "1,2" in s and "SemLoc−Bonus" in s and "29" in s
-    c = t3["luong_cov"]
+    c = t4["luong_cov"]
     lab = cr["label_lines"][0]
     assert f"f={cr['fp'][str(lab)][0]}/p=0" in c.replace(" ", "") and str(lab) in c
     assert ", ".join(map(str, cr["cov_top5"][0][:3])) in c and ", ".join(map(str, cr["failloc_top5"][0][:3])) in c
@@ -148,30 +155,33 @@ def test_flow_pages_are_in_the_right_decks():
     import story_baove
     import story_lan2
     import story_lan3
+    import story_lan4
     names = lambda L: [n for n, _ in L]
     l2 = names(story_lan2.LAN2)
     assert l2.index("failloc_vd.svg") == l2.index("luong_failloc.svg") + 1  # the real prompt right after the flow
     assert l2.index("luong_chuan_hoa.svg") == l2.index("chuan_hoa.svg") + 1
     l3 = names(story_lan3.LAN3)
     assert l3.index("shapley.svg") == l3.index("ablation_la_gi.svg") + 1
-    assert l3.index("luong_cov.svg") == l3.index("ba_prompt.svg") + 1
+    assert l3.index("phan_ra.svg") == l3.index("thong_tin_test.svg") + 1
+    l4 = names(story_lan4.LAN4)
+    assert l4.index("luong_cov.svg") == l4.index("bo_sung.svg") + 1
     b = names(story_baove.BAOVE)
-    assert {"luong_failloc.svg", "luong_semloc_bonus.svg", "luong_cov.svg"} <= set(b) and len(b) == 28
+    assert {"luong_failloc.svg", "luong_semloc_bonus.svg", "luong_cov.svg"} <= set(b) and len(b) == 32
     assert not {"failloc_vd.svg", "failloc_y_tuong.svg", "phuong_phap.svg"} & set(b)
 
 
 def test_cov_example_names_its_label_set():
     """calibrate_score: the coverage gain holds on the normalized label (67) only; the reviewed label is the if line 65,
     which FailLoc already ranks first. The page must say so, and must not call it 'ví dụ 2' (blend_orders)."""
-    for deck in ("lan3", "baove"):
+    for deck in ("lan4", "baove"):
         c = _pages(deck)["luong_cov"].lower()
         assert "nhãn đã chuẩn hóa" in c and "nhãn đã rà soát" in c and "65" in c, deck
         assert "ví dụ 2" not in c.lower(), deck
 
 
-def test_lan3_contributions_hold_no_defence_reasoning():
-    """'test đủ để gợi ý lỗi nhưng không đủ để chứng minh' rests on FailLoc+Verify, shown only at the defence."""
-    assert "chứng minh" not in _pages("lan3")["dong_gop_2"]
+def test_contributions_reason_on_verify_only_once_it_is_shown():
+    """'test đủ để gợi ý lỗi nhưng không đủ để chứng minh' rests on FailLoc+Verify, shown from lần 4 on."""
+    assert "chứng minh" in _pages("lan4")["dong_gop_2"]
     assert "chứng minh" in _pages("baove")["dong_gop_2"]
 
 

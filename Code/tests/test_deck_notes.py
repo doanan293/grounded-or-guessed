@@ -19,7 +19,7 @@ def _sentences(t: str) -> int:
     return len([s for s in re.split(r"(?<=[.?!])\s+", t.strip()) if s])
 
 
-@pytest.mark.parametrize("deck", ["lan1", "lan2", "baove"])
+@pytest.mark.parametrize("deck", ["lan1", "lan2", "lan3", "lan4", "baove"])
 def test_every_page_has_a_spoken_note(deck):
     build_deck.main(deck)
     plan = json.loads((build_deck.WS / "page_plan.json").read_text())["pages"]
@@ -32,7 +32,8 @@ def test_every_page_has_a_spoken_note(deck):
         assert not any(l.lstrip().startswith("#") for l in t.splitlines()), stem
         assert "[" not in t and "—" not in t and "–" not in t, stem
         n = _sentences(t)
-        assert (1 <= n <= 2) if stem in SHORT else (2 <= n <= 6), (stem, n)
+        hi = 12 if deck == "baove" else 6  # the defence runs about 30 minutes: a second paragraph per page (owner, 8/12)
+        assert (1 <= n <= hi // 4) if stem in SHORT else (2 <= n <= hi), (stem, n)
         page = " ".join(texts(build_deck.SVG / f"{stem}.svg"))
         for num in re.findall(r"\d+(?:,\d+)?", t):
             assert num in page, (stem, num)

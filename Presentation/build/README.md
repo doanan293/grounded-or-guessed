@@ -1,17 +1,19 @@
-# Building the decks (`slide-lan-1/2/3.pptx`, `slide-bao-ve.pptx`)
+# Building the decks (`slide-lan-1/2/3/4.pptx`, `slide-bao-ve.pptx`)
 
 The deck fills `Presentation/template-vi.pptx` (Slidesgo template — not redistributed here; download it from Slidesgo; the CREDITS line on the last page is removed from the exported deck by `strip_credits.py`)
-through ppt-master's Edit Native PPTX route. `make_decks.sh [lan1] [lan2] [lan3] [baove]` builds, checks and exports
-them. There are three progress talks before the defence, each telling the past week's work (no dates on the slides):
-lần 1 = studying the problem and reproducing SemLoc (background, SemLoc step by step, the four RQs, the bonus and the
-label problems); lần 2 = fixing the labels and proposing FailLoc (normalization, FailLoc and its flow on example 1,
-SemLoc−Bonus, design, main comparison, label review); lần 3 = robustness and contributions (ablation, additions and the
-FailLoc+Cov flow, RQ4, cost, contributions); bảo vệ = everything, 28 pages, no progress part.
+through ppt-master's Edit Native PPTX route. `make_decks.sh [lan1] [lan2] [lan3] [lan4] [baove]` builds, checks and
+exports them. There are four progress talks before the defence, each telling the past week's work (no dates on the
+slides): lần 1 = studying the problem and reproducing SemLoc (background, SemLoc step by step, the four RQs, the bonus
+and the label problems); lần 2 = fixing the labels and proposing FailLoc (normalization, label review, FailLoc and its
+flow on example 1); lần 3 = the main comparison and why FailLoc wins (ablation, Shapley, SemLoc−Bonus flow, design,
+results on three label sets, names vs. error lines); lần 4 = additions, robustness and contributions (FailLoc+Cov flow,
+CovGate, Vote, Verify, RQ4, failure analysis, contributions); bảo vệ = everything, 32 pages for about 30 minutes, with a
+second notes paragraph per page (`story_baove.extra_notes`), no progress part.
 
-Every deck builds the pages of every story module (`story_lan1/2/3.py`, `story_flow.py`, `story_baove.py`); the
-`LAN1/LAN2/LAN3/BAOVE` lists decide which pages a deck shows. Each page is one claim as the title and one native-SVG
+Every deck builds the pages of every story module (`story_lan1/2/3/4.py`, `story_flow.py`, `story_baove.py`); the
+`LAN1/LAN2/LAN3/LAN4/BAOVE` lists decide which pages a deck shows. Each page is one claim as the title and one native-SVG
 picture from `viz.py` as the evidence; the cover carries the Vietnamese title large and the English paper title small,
-never mixed. `Code/tests/test_deck_text.py` checks that no progress talk shows a later talk's work and that the three
+never mixed. `Code/tests/test_deck_text.py` checks that no progress talk shows a later talk's work and that the four
 progress decks share no content page.
 
 ```bash
