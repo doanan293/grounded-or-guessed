@@ -73,11 +73,18 @@ def collect() -> dict[str, bytes]:
     return files
 
 
+def scrub(data: bytes) -> bytes:
+    """Replace the run machine's home directory in raw test output (pytest echoes $PATH and checkout paths)."""
+    repo = str(ROOT.parent).encode()
+    home = str(Path.home()).encode()
+    return data.replace(repo, b"<repo>").replace(home, b"/home/user")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=ROOT / "dist")
     args = ap.parse_args()
-    files = collect()
+    files = {path: scrub(data) for path, data in collect().items()}
     leaks = {path: hits for path, data in files.items() if (hits := scan(data.decode("utf-8", "replace")))}
     if leaks:
         for path, hits in list(leaks.items())[:20]:
