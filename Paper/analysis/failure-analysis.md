@@ -10,12 +10,12 @@ Trên 190 [`\FailProgramsN`] chương trình test có ground truth đã sửa:
 |---|---|---|
 | `guess_right` | dòng LLM tự đoán (`fault_line`) là dòng ground truth | 103 [`\FailGuessRightN`] |
 | `coverage_only_wins` | SemLoc trượt top-3, LLM + độ phủ trúng top-3 | 34 [`\FailCoverageOnlyWinsN`] |
-| `rescued_by_spectrum` | đoán sai nhưng SemLoc vẫn có dòng lỗi trong top-3 | 25 [`\FailRescuedBySpectrumN`] |
-| `prior_hurts` | phổ ngữ nghĩa xếp dòng lỗi hạng 1, điểm thưởng đẩy dòng đoán sai lên trên | 20 [`\FailPriorHurtsN`] |
+| `rescued_by_spectrum` | đoán sai nhưng SemLoc vẫn có dòng lỗi trong top-3 | 27 [`\FailRescuedBySpectrumN`] |
+| `prior_hurts` | phổ ngữ nghĩa xếp dòng lỗi hạng 1, điểm thưởng đẩy dòng đoán sai lên trên | 18 [`\FailPriorHurtsN`] |
 | `gt_suspect` | ground truth chưa kiểm chứng được và mọi phương pháp trượt top-3 | 6 [`\FailGtSuspectN`] |
 | `all_miss` | còn lại: mọi phương pháp trượt | 2 [`\FailAllMissN`] |
 
-Khoảng một nửa số chương trình được giải quyết bởi chính dòng đoán; 25 [`\FailRescuedBySpectrumN`] chương trình là nơi bằng chứng thực thi thật sự "cứu" SemLoc — phiên bản theo chương trình của phân rã Shapley (`data/rq_decomposition.csv`).
+Khoảng một nửa số chương trình được giải quyết bởi chính dòng đoán; 27 [`\FailRescuedBySpectrumN`] chương trình là nơi bằng chứng thực thi thật sự "cứu" SemLoc — phiên bản theo chương trình của phân rã Shapley (`data/rq_decomposition.csv`).
 
 ## 2. Phát hiện chính: phần lớn "thất bại" là dòng kề cạnh
 

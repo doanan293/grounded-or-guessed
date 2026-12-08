@@ -7,8 +7,8 @@ Mọi con số dưới đây là một macro trong `docs/report/generated/number
 ## 1. Đóng góp
 
 ### C1. Hạng 1 của SemLoc là dòng LLM đoán
-- **Khẳng định.** Điểm thưởng cho dòng LLM đoán lớn hơn mọi điểm ràng buộc, nên dòng đầu của SemLoc luôn là dòng đoán. Acc@1 của SemLoc 53,9 [`\RqTwoRepairedAllSemlocAccOneMean`] (bộ đã sửa); riêng phổ vi phạm 43,2 [`\RqTwoRepairedAllSemlocNoPriorAccOneMean`]. Trên lỗi thật, Acc@1 của SemLoc bằng đúng của riêng dòng đoán: 46,2 [`\BipAllLlmGuessAccOneMean`]. Bước vá thử chiếm 42 [`\CostCfSharePct`]% lượt gọi LLM nhưng không đổi thứ hạng nào.
-- **Bác bỏ nếu** bỏ điểm thưởng mà Acc@1 không đi xuống. Ở đây: −10,7 [`\RqTwoRepairedAllSemlocNoPriorDAccOne`] điểm, CI [−18,3 [`\RqTwoRepairedAllSemlocNoPriorDAccOneLo`]; −3,8 [`\RqTwoRepairedAllSemlocNoPriorDAccOneHi`]] (bộ đã sửa); −26,2 [`\RqTwoReviewedAllSemlocNoPriorDAccOne`] (bộ đã rà soát).
+- **Khẳng định.** Điểm thưởng cho dòng LLM đoán lớn hơn mọi điểm ràng buộc, nên dòng đầu của SemLoc luôn là dòng đoán. Acc@1 của SemLoc 53,9 [`\RqTwoRepairedAllSemlocAccOneMean`] (bộ đã sửa); riêng phổ vi phạm 21,9 [`\RqTwoRepairedAllSemlocNoPriorAccOneMean`]. Trên lỗi thật, Acc@1 của SemLoc bằng đúng của riêng dòng đoán: 46,2 [`\BipAllLlmGuessAccOneMean`]. Bước vá thử chiếm 42 [`\CostCfSharePct`]% lượt gọi LLM nhưng không đổi thứ hạng nào.
+- **Bác bỏ nếu** bỏ điểm thưởng mà Acc@1 không đi xuống. Ở đây: −31,9 [`\RqTwoRepairedAllSemlocNoPriorDAccOne`] điểm, CI [−40,7 [`\RqTwoRepairedAllSemlocNoPriorDAccOneLo`]; −23,0 [`\RqTwoRepairedAllSemlocNoPriorDAccOneHi`]] (bộ đã sửa); −55,2 [`\RqTwoReviewedAllSemlocNoPriorDAccOne`] (bộ đã rà soát).
 - **Kèm theo (audit):** gỡ lỗi chia đôi 38,0 [`\RqOneDdAuthorAllAccOne`] theo mã chấm của tác giả, 0,0 [`\RqOneDdFairAllAccOne`] khi chấm công bằng; SBFL Acc@5 30,4 [`\RqOneSbflOchiaiAuthorAllAccFive`] so với 48,0 [`\RqOneSbflOchiaiFairAllAccFive`]; hai lỗi của bộ chạy BugsInPy.
 - **Bằng chứng.** `data/rq_decomposition.csv`, `data/rq1_audit.csv`, `data/rq1_cf_identity.json`, `data/rq3_bugsinpy.csv`.
 

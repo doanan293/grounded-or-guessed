@@ -36,3 +36,13 @@ def test_mean_reciprocal_rank_over_repeats_counts_misses_as_zero():
     reps = [{"a": 1.0, "b": None}, {"a": 2.0, "b": 4.0}]
     out = mean_rr(reps, ["a", "b", "c"])
     assert out == {"a": 0.75, "b": 0.125, "c": 0.0}
+
+
+def test_float_noise_does_not_break_a_tie():
+    # 1.2 added and subtracted again leaves ~1e-16 residue; the line must still tie with its true equals
+    noisy = 0.866 + 1.2 - 1.2
+    assert noisy != 0.866
+    scores = {10: noisy, 11: 0.866, 12: 0.5}
+    assert rank_of(scores, [10], "average") == 1.5
+    assert rank_of(scores, [10], "worst") == 2.0
+    assert rank_of(scores, [11], "first") == 1.0 or rank_of(scores, [11], "first") == 2.0

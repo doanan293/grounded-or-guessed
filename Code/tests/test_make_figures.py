@@ -100,13 +100,13 @@ def test_rq3_panels():
     d = mf.rq3_data()
     assert abs(d["bugsinpy"]["llm_tests"] - 69.89) < 1e-6
     assert len(d["families"]) == 6  # five other models plus DeepSeek V4.1 Flash
-    assert abs(d["renamed"]["semloc_no_prior"][1] - 55.91) < 1e-6  # Acc@3 after renaming, normalized labels
+    assert abs(d["renamed"]["semloc_no_prior"][1] - 56.26) < 1e-6  # Acc@3 after renaming, normalized labels (float ties fixed)
 
 
 def test_decomposition_and_improvement():
     d = mf.decomposition_data()
     r = next(x for x in d if x["gt"] == "repaired" and x["metric"] == "acc1")
-    assert abs(r["guess"] - 32.28) < 1e-6 and abs(r["spectrum"] - 21.58) < 1e-6
+    assert abs(r["guess"] - 42.89) < 1e-6 and abs(r["spectrum"] - 10.96) < 1e-6  # float ties fixed
     imp = {r["setting"]: r for r in mf.improvement_data()}
     assert abs(imp["Nhãn đã chuẩn hóa"]["failloc1"] - 64.2) < 0.05 and "BugsInPy (lỗi thật)" in imp
 

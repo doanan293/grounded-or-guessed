@@ -8,17 +8,18 @@ A program absent from `ranks`, or whose fault is unranked (None), is a miss.
 from typing import Literal, Mapping, Optional
 
 Ties = Literal["first", "average", "worst"]
+TIE_EPS = 1e-9  # scores come from float sums and from subtracting SemLoc's +1.2 prior; 1e-16 noise must not break a tie
 
 
 def _rank_one(scores: Mapping[int, float], line: int, ties: Ties) -> Optional[float]:
     if line not in scores:
         return None
     if ties == "first":
-        order = [ln for ln, _ in sorted(scores.items(), key=lambda kv: -kv[1])]
+        order = [ln for ln, _ in sorted(scores.items(), key=lambda kv: -round(kv[1] / TIE_EPS))]
         return float(order.index(line) + 1)
     s = scores[line]
-    higher = sum(1 for v in scores.values() if v > s)
-    equal = sum(1 for v in scores.values() if v == s)
+    higher = sum(1 for v in scores.values() if v > s + TIE_EPS)
+    equal = sum(1 for v in scores.values() if abs(v - s) <= TIE_EPS)
     return higher + (equal + 1) / 2 if ties == "average" else float(higher + equal)
 
 

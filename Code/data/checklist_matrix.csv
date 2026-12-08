@@ -30,10 +30,10 @@ SemLoc,scoring: author → fair,acc5,0.768,0.768,0.0,rq1_audit.csv:semloc_claude
 SemLoc,ground truth: original → repaired,acc1,0.3683,0.5386,0.1703,rq2_ours.csv:semloc
 SemLoc,ground truth: original → repaired,acc3,0.6033,0.7596,0.1563,rq2_ours.csv:semloc
 SemLoc,repeats (ours),n,,3.0,,rq2_ours.csv
-SemLoc,hidden component: remove fault-line prior,acc1,0.428,0.3,-0.128,rq1_audit.csv (published Claude T0.8)
-SemLoc,"hidden component: remove fault-line prior (ours, repaired)",acc1,0.5386,0.4316,-0.107,rq2_ours.csv
-SemLoc,hidden component: remove fault-line prior,acc3,0.656,0.556,-0.1,rq1_audit.csv (published Claude T0.8)
-SemLoc,"hidden component: remove fault-line prior (ours, repaired)",acc3,0.7596,0.714,-0.0456,rq2_ours.csv
+SemLoc,hidden component: remove fault-line prior,acc1,0.428,0.28,-0.148,rq1_audit.csv (published Claude T0.8)
+SemLoc,"hidden component: remove fault-line prior (ours, repaired)",acc1,0.5386,0.2193,-0.3193,rq2_ours.csv
+SemLoc,hidden component: remove fault-line prior,acc3,0.656,0.548,-0.108,rq1_audit.csv (published Claude T0.8)
+SemLoc,"hidden component: remove fault-line prior (ours, repaired)",acc3,0.7596,0.7123,-0.0473,rq2_ours.csv
 SemLoc,cost,LLM tokens / program,,14005.0,,llm_cost.csv
 CovGate (ours),ground truth: original → repaired,acc1,0.3683,0.5386,0.1703,rq2_ours.csv:covgate
 CovGate (ours),ground truth: original → repaired,acc3,0.6133,0.7965,0.1832,rq2_ours.csv:covgate

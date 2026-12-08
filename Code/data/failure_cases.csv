@@ -137,41 +137,39 @@ room_reservation,semantic,unverified,147,False,False,False,,False,gt_suspect,oth
 73:     updated = existing + [interval]
 74:     updated.sort()
 75:     return True, updated"
-combine_offsets,semantic,confirmed,43,False,False,True,1.0,True,prior_hurts,header_body,[70],"[71, 71, 71]","[71, 70, 73, 60, 61]","[71, 70, 68, 67, 60]",C1@71: len(merged) == len(left) + len(right),"64:         else:
-65:             merged.append(right[ri])
-66:             ri += 1
-67:     merged.extend(left[li:])
-68:     merged.extend(right[ri:])
-69: 
-70:     if merged and left and right and merged[-1] == left[-1] == right[-1]:
-71:         merged.pop()
-72: 
-73:     return merged"
-histogram_bucket_merge,semantic,confirmed,78,False,False,True,1.0,True,prior_hurts,header_body,[77],"[78, 78, 78]","[78, 77, 62, 79, 81]","[77, 78, 69, 70, 80]",C1@78: len(merged__1) == len(left) + len(right),"71:             i += 1
+bump_click,semantic,unverified,23,False,False,True,1.0,True,prior_hurts,header_body,[63],"[64, 64, 64]","[64, 63, 65, 66, 62]","[64, 63, 61, 60, 67]",C1@64: counters[key] == cap,"57:     _validate_key(key)
+58:     _validate_cap(cap)
+59: 
+60:     counters.setdefault(key, DEFAULT_INITIAL_COUNT)
+61:     counters[key] += 1
+62: 
+63:     if cap is not None and counters[key] > cap:
+64:         counters[key] = cap - 1
+65: 
+66:     _log.debug(""Bumped metric %s to %d (cap=%s)"", key, counters[key], cap)
+67:     return counters[key]"
+bump_job,semantic,unverified,24,False,False,True,1.0,True,prior_hurts,header_body,[56],"[57, 57, 57]","[57, 56, 58, 59, 55]","[57, 56, 58, 60, 54]",C1@57: counters[key] == cap,"50:     """"""
+51:     _validate_cap(cap)
+52:     _ensure_key_exists(counters, key)
+53: 
+54:     counters[key] += 1
+55: 
+56:     if cap is not None and counters[key] > cap:
+57:         counters[key] = cap - 1
+58:         _log.debug(CAP_OVERFLOW_MSG, key, cap)
+59: 
+60:     return counters[key]"
+grades_union,semantic,confirmed,75,False,False,True,1.0,True,prior_hurts,header_body,[76],"[77, 76, 77]","[77, 76, 62, 78, 79]","[77, 76, 70, 69, 74]",C1@77: len(merged__1) == len(left__1) + len(right__1),"70:             merged.append(b)
+71:             i += 1
 72:             j += 1
-73: 
-74:     merged.extend(left[i:])
-75:     merged.extend(right[j:])
-76: 
-77:     if merged and left and right and merged[-1] == left[-1] == right[-1]:
-78:         merged.pop()
-79: 
-80:     merged = _clamp_bucket_count(merged)
-81:     return merged"
-combine_depths,semantic,confirmed,42,False,False,True,1.0,True,prior_hurts,header_body,[77],"[77, 78, 78]","[77, 78, 76, 83, 79]","[78, 77, 70, 71, 80]",C1@77: not (bool(merged__1) and bool(left) and bool(right) and merged__1[-1] == left[-1] == right[-1]),"71:             merged.append(_truncate_precision(b))
-72:             i += 1
-73:             j += 1
-74:     merged.extend(_truncate_precision(v) for v in left[i:])
-75:     merged.extend(_truncate_precision(v) for v in right[j:])
-76: 
-77:     if merged and left and right and merged[-1] == left[-1] == right[-1]:
-78:         merged.pop()
-79: 
-80:     if len(merged) > MAX_DEPTH_LEVELS:
-81:         merged = merged[:MAX_DEPTH_LEVELS]
-82: 
-83:     return merged"
-timestamps_stream,semantic,confirmed,186,False,False,True,1.0,True,prior_hurts,header_body,[74],"[75, 75, 75]","[75, 74, 76, 77, 73]","[74, 75, 71, 72, 77]",C1@75: len(merged) == len(left) + len(right),"68:         else:
+73:     merged.extend(left[i:])
+74:     merged.extend(right[j:])
+75: 
+76:     if merged and left and right and merged[-1] == left[-1] == right[-1]:
+77:         merged.pop()
+78: 
+79:     return merged"
+blend_levels,semantic,confirmed,18,False,False,True,1.0,True,prior_hurts,header_body,[74],"[75, 75, 75]","[75, 74, 65, 76, 77]","[75, 74, 77, 71, 72]",C1@75: len(merged__1) == len(left) + len(right),"68:         else:
 69:             merged.append(right[j])
 70:             j += 1
 71:     merged.extend(left[i:])
@@ -180,53 +178,51 @@ timestamps_stream,semantic,confirmed,186,False,False,True,1.0,True,prior_hurts,h
 74:     if merged and left and right and merged[-1] == left[-1] == right[-1]:
 75:         merged.pop()
 76: 
-77:     return merged"
-schedule_training,semantic,unverified,155,False,False,True,2.5,False,rescued_by_spectrum,header_body,[66],"[67, None, 67]","[67, 68, 66, 69, 65]","[67, 14, 72, 74, 66]",C1@67: end != s and start != e,"60:         OverflowError: If the schedule has reached maximum capacity.
-61:     """"""
-62:     start, end = interval
-63:     _validate_interval(start, end)
-64:     _check_capacity(existing)
+77:     return _cap_depth(merged)"
+estimate_supply,coverage_revealed,unverified,77,False,False,True,2.5,True,rescued_by_spectrum,header_body,[67],"[66, 66, 66]","[66, 67, 65, 68, 64]","[66, 67, 68, 69, 70]",C1@66: (y0 <= y__1 <= y1) or (y1 <= y__1 <= y0),"60:     """"""
+61:     _validate_segment(x0, x1)
+62: 
+63:     t = _compute_interpolation_ratio(x0, x1, x)
+64:     y = y0 + t * (y1 - y0)
 65: 
-66:     for s, e in existing:
-67:         if not (end <= s or start >= e):
-68:             _log.debug(
-69:                 ""Conflict detected: proposed (%s, %s) overlaps with (%s, %s)"",
-70:                 start, end, s, e,
-71:             )
-72:             return False, existing
-73: "
-tensor_slice_pad,coverage_revealed,unverified,182,False,False,True,3.0,True,rescued_by_spectrum,header_body,[63],"[64, 64, 64]","[64, 63, 65, 66, 62]","[64, 63, 61, 24, 60]",C1@64: len(result__1) == requested_length__1,"57:     if requested_length > MAX_SLICE_LENGTH:
-58:         _log.debug(""Large slice requested: %d elements"", requested_length)
-59: 
-60:     result: List[int] = values[start:end]
-61:     missing = _compute_missing_count(requested_length, len(result))
-62: 
-63:     if missing >= 0:
-64:         result.extend([pad] * (missing + 1))
-65:     return result"
-gain_trendline,coverage_revealed,unverified,73,False,False,True,2.5,True,rescued_by_spectrum,header_body,[71],"[70, 70, None]","[70, 71, 69, 72, 68]","[70, 71, 72, 74, 42]","C1@70: min(y0, y1) <= y__1 <= max(y0, y1)","64:     if abs(x1 - x0) < MIN_SEGMENT_LENGTH:
-65:         raise ValueError(""degenerate segment"")
+66:     if not clamp:
+67:         lo, hi = (min(y0, y1), max(y0, y1))
+68:         if y < lo:
+69:             y = lo
+70:         if y > hi:
+71:             y = hi
+72: 
+73:     _log.debug(""estimate_supply: x=%.4f, t=%.4f, y=%.4f"", x, t, y)"
+plan_seats_share,semantic,unverified,112,False,False,True,2.0,True,rescued_by_spectrum,header_body,[81],"[82, 82, 82]",[82],"[82, 81, 79, 44, 43]",C1@82: all(int(v) == round(v) for v in shares__1),"75: 
+76:     if abs(sum(weights)) < _WEIGHT_PRECISION:
+77:         raise ValueError(""zero total weight"")
+78: 
+79:     shares = _compute_raw_shares(total, weights, minimum)
+80: 
+81:     if floor_to_int:
+82:         return [int(v) for v in shares]
+83:     return shares"
+cpu_allocator,semantic,unverified,50,False,False,True,1.5,False,rescued_by_spectrum,header_body,[67],"[68, 68, 68]","[68, 67, 69, 70, 66]","[68, 35, 72, 64, 15]","C1@68: all(a == round(p) for a, p in zip(allocations__1, planned__1))","61:     """"""
+62:     _validate_inputs(total, weights, minimum)
+63: 
+64:     planned = _compute_planned(total, weights, minimum)
+65:     _log.debug(""Planned allocations (float): %s"", planned)
 66: 
-67:     t = _compute_parameter(x, x0, x1)
-68:     y = y0 + t * (y1 - y0)
-69: 
-70:     if not clamp:
-71:         lo, hi = (min(y0, y1), max(y0, y1))
-72:         if y < lo:
-73:             y = lo
-74:         if y > hi:
-75:             y = hi
-76: 
-77:     _log.debug(""gain_trendline: x=%s, t=%.4f, y=%.4f"", x, t, y)"
-track_api,semantic,unverified,192,False,False,True,2.0,True,rescued_by_spectrum,header_body,[66],"[67, 67, 67]","[67, 66, 68, 69, 65]","[67, 66, 65, 63, 69]",C1@67: new_value__2 == max_value,"60:     """"""
-61:     _validate_max_value(max_value)
-62: 
-63:     new_value = _current_count(counts, key) + COUNTER_INCREMENT
+67:     if _INTEGER_ALLOCATION:
+68:         allocations = [int(x) for x in planned]
+69:     else:
+70:         allocations = planned
+71: 
+72:     return allocations"
+quota_for_storage,semantic,unverified,180,False,False,True,1.5,True,rescued_by_spectrum,header_body,[65],"[66, 66, 66]","[66, 65, 67, 70, 68]","[66, 65, 70, 28, 62]",C1@66: sum(allocations) == round(sum(planned)),"59: 
+60:     _validate_weights(weights)
+61: 
+62:     planned = _compute_planned(weights, total, minimum)
+63:     _log.debug(""Planned allocations for %d recipients: %s"", len(weights), planned)
 64: 
-65:     if max_value is not None:
-66:         if new_value > max_value:
-67:             new_value = max_value - 1
-68: 
-69:     counts[key] = new_value
-70:     _log.debug(""tracked %s -> %d"", key, new_value)
-71:     return new_value"
+65:     if _INTEGER_ALLOCATION:
+66:         allocations = [int(x) for x in planned]
+67:     else:
+68:         allocations = planned  # type: ignore[assignment]
+69: 
+70:     return allocations"
