@@ -26,7 +26,7 @@ bộ nhãn đã chuẩn hóa còn \GtRepairedN{} chương trình.
 \textbf{Bộ đã rà soát và duyệt mù.} Một LLM (Claude Fable 5.1) đọc chương trình, kiểm thử và nhãn gốc của cả 250
 chương trình và nhận định nhãn đúng, sai (kèm dòng đề xuất) hay lỗi hai dòng. \ReviewReviewersN{} thành viên nhóm duyệt
 \ReviewHumanN{} nhãn (các nhãn đã dời và mọi nhãn LLM cho là sai), đồng ý với LLM ở \ReviewAgreeN{}/\ReviewHumanN{} ca;
-trưởng nhóm sửa thêm \ReviewOverrideN{} ca có bằng chứng chạy kiểm thử; \LabaudAllExtended{} nhãn được thêm dòng thứ hai
+trưởng nhóm sửa \ReviewOverrideN{} ca có bằng chứng chạy kiểm thử (4 ca trong số đã duyệt và 1 nhãn ngoài vòng duyệt, nên 112 nhãn mang quyết định của người); \LabaudAllExtended{} nhãn được thêm dòng thứ hai
 chỉ theo LLM. Bộ \emph{đã rà soát} có đủ \LabaudAllN{} chương trình, \LabaudAllTwoLine{} nhãn hai dòng. Vòng \emph{duyệt
 mù} trên \BlindBlindAllPrograms{} chương trình ngẫu nhiên kiểm tra lại bộ này: hai thành viên chưa từng xem chương trình
 duyệt độc lập, dòng ứng viên được xáo và không kèm nhận định của LLM; \BlindAnswersExcluded{}/\BlindAnswersTotal{} câu
