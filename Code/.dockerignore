@@ -1,0 +1,9 @@
+.git
+.venv
+runs
+dist
+.superpowers
+.env
+infra/proxy/config.yaml
+**/__pycache__
+**/*.pyc
