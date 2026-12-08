@@ -44,3 +44,5 @@ skills-lock.json
 
 # Built decks (slide-*.pptx/.pdf) and report PDFs (bao-cao.pdf, paper.pdf) are committed so teammates can read them
 Presentation/*.tmp
+Paper/arxiv.tar.gz
+.scratch/

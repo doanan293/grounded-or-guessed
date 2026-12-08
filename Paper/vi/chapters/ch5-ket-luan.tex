@@ -115,7 +115,9 @@ bốn nhóm hạn chế sau có thể ảnh hưởng tới tính hợp lệ củ
 \item \textbf{Nhãn}: bộ phán định chấp nhận bản sửa bù trừ và có thể thiên về phương pháp dùng độ phủ; Acc@1 chặt phụ thuộc
   quy ước đầu khối/thân khối; nhãn đã rà soát do LLM đề xuất nên có nguy cơ vòng tròn (duyệt mù chỉ trên
   \BlindBlindAllPrograms{} chương trình, \BlindAnswersExcluded{} câu bị loại). Mọi kết quả chính vì vậy được báo cáo cả
-  trên bộ gốc và bộ đã chuẩn hóa.
+  trên bộ gốc và bộ đã chuẩn hóa. Bản trước của bộ chấm bỏ điểm thưởng của SemLoc bằng phép trừ số thực rồi so sánh
+  bằng nhau tuyệt đối, nên sai số làm tròn phá các nhóm hòa và thổi phồng Acc@1 của SemLoc$-$Bonus; nay điểm chênh dưới
+  $10^{-9}$ được coi là hòa, có test đơn vị giữ quy tắc này, và mọi bảng đã được sinh lại.
 \item \textbf{Prompt và tên kiểm thử}: prompt của FailLoc do nhóm viết, không tinh chỉnh; tên kiểm thử của SemFault-250
   ``nói hộ'' ý định; giấu tên kiểm thử khỏi FailLoc làm giảm ít nếu giữ dòng thông báo lỗi (Bảng~\ref{tab:inputs}), nhưng nhóm chưa giấu tên kiểm thử khỏi SemLoc.
 \item \textbf{Lỗi thật}: chỉ 31 lỗi của một dự án (youtube-dl), hàm đích lấy từ bản sửa nên định vị cấp hàm chưa được đánh giá.

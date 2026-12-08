@@ -72,7 +72,9 @@ still not fully independent of LLM judgment and may favor LLM-based methods; we 
 repaired labels, which involve no LLM judgment of location. Two-line labels (\LabaudAllTwoLine{} programs) make the reviewed
 Acc@$k$ slightly easier. Line-level Acc@1 depends on whether a guard or the guarded statement is labeled; we report tolerant
 variants. The single prompt is ours, fixed before seeing test results. The knobs of propose-and-verify were selected on the
-dev split and then applied unchanged to the test split.
+dev split and then applied unchanged to the test split. An earlier version of our scorer removed SemLoc's prior by
+floating-point subtraction and compared scores exactly, so rounding noise broke ties and inflated SemLoc$-$Bonus at Acc@1;
+ranks now treat scores within $10^{-9}$ as tied, a unit test pins this, and every table was regenerated.
 
 Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
 single prompt's advantage may shrink. Hiding the names from FailLoc (Table~\ref{tab:inputs}) costs little on SemFault-250

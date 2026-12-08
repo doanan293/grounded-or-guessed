@@ -46,7 +46,7 @@ Code/               everything that runs; run commands from this folder
 Paper/              the final report (bao-cao.pdf, LaTeX in vi/), the arXiv paper (paper.pdf, LaTeX in paper-en/),
                     generated tables and figures, references.bib, analysis notes (analysis/: contributions, failure analysis)
 Presentation/       the slides of the three progress talks and the defence (pptx + pdf); build scripts in build/
-docs/               course material (requirement/), group roles (phan-cong.md), spec and plans (superpowers/)
+docs/               course material (requirement/), group roles (phan-cong.md)
 ```
 
 ## Reproducing

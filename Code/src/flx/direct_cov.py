@@ -90,8 +90,10 @@ def failing_tests(src: str, prog: Path, test: Path, errors: bool = False) -> lis
         shutil.copy(test, Path(tmp) / "testcases" / Path(test).name)
         env = {**os.environ, "PYTHONPATH": str(SEMLOC_ROOT / "src")}
         xml = Path(tmp) / "junit.xml"
+        # --rootdir pins the JUnit test ids (module stem, no package prefix) wherever the repository lives
         p = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rf", "-p", "conftest", "--tb=no",
-                            "-p", "no:cacheprovider", *(["--junitxml", str(xml)] if errors else []),
+                            "-p", "no:cacheprovider", f"--rootdir={Path(tmp) / 'testcases'}",
+                            *(["--junitxml", str(xml)] if errors else []),
                             str(Path(tmp) / "testcases" / Path(test).name)],
                            cwd=SEMLOC_ROOT / "src", env=env, capture_output=True, text=True, timeout=120)
         msgs = junit_messages(xml) if errors else {}

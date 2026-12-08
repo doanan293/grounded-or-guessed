@@ -28,7 +28,10 @@ December used the renamed endpoint \texttt{gemini-3.8-flash-tiered}), Gemini~3.5
 (\texttt{deepseek/deepseek-v4.1-flash:free}) through free OpenAI-compatible endpoints. The gateway logged the served model
 of every call, and runs whose served model differed from the requested one were discarded. This route cannot be
 replayed by others and may conflict with some providers' terms; every reported number can instead be recomputed offline
-from the released response cache and logs.
+from the released response cache and logs. The whole study made \SpendTotalCalls{} fresh LLM calls (\SpendTotalInM{}M input
+and \SpendTotalOutM{}M output tokens, thinking included); at the providers' public API prices of December 2026 this is
+about \SpendTotalUsdLo--\SpendTotalUsdHi{} USD, \SpendGeminiThreeEightFlashShare\% of it for Gemini~3.8 Flash
+(\texttt{Code/data/llm\_spend.csv}).
 
 \section*{Author Contributions (CRediT)}
 Doãn Văn An: conceptualization, methodology, software, investigation, formal analysis, data curation, writing (original

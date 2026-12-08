@@ -18,6 +18,7 @@ for f in sorted(Path("runs").glob("direct*_r[0-9].json")):
         shutil.copy(f, Path("data/rankings") / f.name)
 PY
 $PY scripts/llm_cost.py > /dev/null
+$PY scripts/llm_spend.py > /dev/null
 $PY scripts/runs_table.py > /dev/null
 $PY scripts/build_reviewed_gt.py > /dev/null
 $PY scripts/label_audit.py > /dev/null

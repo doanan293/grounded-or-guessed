@@ -125,6 +125,39 @@ gọi lỗi 503/429; sau khi gọi lại thành công, SemLoc không hỏi lại
 $\Delta$ kèm khoảng tin cậy bootstrap theo cụm, McNemar và Wilcoxon (xem dưới). Chi phí đo bằng số lượt
 gọi, số token và thời gian mỗi chương trình.
 
+\textbf{Khối lượng tính toán.} Toàn bộ nghiên cứu gồm \SpendTotalCalls{} lượt gọi LLM thật (không tính lượt lấy từ bộ
+đệm và lượt lỗi), với \SpendTotalInM{} triệu token vào và \SpendTotalOutM{} triệu token ra; token ``suy nghĩ'' của mô hình
+được tính như token ra. Quy đổi theo giá API công khai của từng nhà cung cấp (tháng 12/2026), khối lượng này tương đương
+khoảng \SpendTotalUsdLo--\SpendTotalUsdHi{} USD (Bảng~\ref{tab:chi-phi-llm}). Gemini 3.8 Flash chiếm \SpendGeminiThreeEightFlashShare\%,
+vì đây là mô hình chính chạy ba lần cho mọi cấu hình và sinh nhiều token suy nghĩ. Theo phương pháp, FailLoc+Verify (sinh
+bản sửa thử rồi chạy kiểm thử) chiếm \SpendFaillocVerifyShare\%, SemLoc \SpendSemlocShare\%, FailLoc cùng các biến thể
+\SpendFaillocShare\% và bước kiểm chứng nhãn \SpendLabelCheckShare\%. Con số gồm cả các lần chạy thử và chọn tham số trên
+tập dev, nên gần với chi phí để chạy lại toàn bộ thực nghiệm qua API trả phí; bộ đệm câu trả lời đi kèm cho phép tính lại
+mọi kết quả mà không tốn chi phí này. Với GPT-6 luna, DeepSeek V4.1 Flash và gpt-oss-120b, các bảng giá công bố lệch nhau
+nên bảng ghi khoảng.
+
+\begin{table}[H]
+\centering
+\caption{Khối lượng gọi LLM của toàn bộ nghiên cứu và chi phí quy đổi theo giá API công khai (USD, tháng 12/2026)}
+\label{tab:chi-phi-llm}
+\begin{tabular}{lrrrr}
+\toprule
+Mô hình & Lượt gọi & Token vào (triệu) & Token ra (triệu) & Chi phí (USD) \\
+\midrule
+Gemini 3.8 Flash & \SpendGeminiThreeEightFlashCalls & \SpendGeminiThreeEightFlashInM & \SpendGeminiThreeEightFlashOutM & \SpendGeminiThreeEightFlashUsdLo \\
+Claude Sonnet 5.5 & \SpendClaudeSonnetFiveFiveCalls & \SpendClaudeSonnetFiveFiveInM & \SpendClaudeSonnetFiveFiveOutM & \SpendClaudeSonnetFiveFiveUsdLo \\
+Claude Opus 5.5 & \SpendClaudeOpusFiveFiveCalls & \SpendClaudeOpusFiveFiveInM & \SpendClaudeOpusFiveFiveOutM & \SpendClaudeOpusFiveFiveUsdLo \\
+GPT-6 luna & \SpendGptSixLunaCalls & \SpendGptSixLunaInM & \SpendGptSixLunaOutM & \SpendGptSixLunaUsdLo--\SpendGptSixLunaUsdHi \\
+DeepSeek V4.1 Flash & \SpendDeepseekVFourOneFlashCalls & \SpendDeepseekVFourOneFlashInM & \SpendDeepseekVFourOneFlashOutM & \SpendDeepseekVFourOneFlashUsdLo--\SpendDeepseekVFourOneFlashUsdHi \\
+Claude Sonnet 4.6 & \SpendClaudeSonnetFourSixCalls & \SpendClaudeSonnetFourSixInM & \SpendClaudeSonnetFourSixOutM & \SpendClaudeSonnetFourSixUsdLo \\
+Gemini 3.5 Flash-Lite & \SpendGeminiThreeFiveFlashLiteCalls & \SpendGeminiThreeFiveFlashLiteInM & \SpendGeminiThreeFiveFlashLiteOutM & \SpendGeminiThreeFiveFlashLiteUsdLo \\
+gpt-oss-120b & \SpendGptOssOneTwoZeroBCalls & \SpendGptOssOneTwoZeroBInM & \SpendGptOssOneTwoZeroBOutM & \SpendGptOssOneTwoZeroBUsdLo \\
+\midrule
+\textbf{Tổng} & \textbf{\SpendTotalCalls} & \textbf{\SpendTotalInM} & \textbf{\SpendTotalOutM} & \textbf{\SpendTotalUsdLo--\SpendTotalUsdHi} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \label{sec:thong-ke}%
 Mọi so sánh giữa hai phương pháp là so sánh \emph{cặp} trên cùng các chương trình: McNemar (bản chính xác khi số ca
 bất đồng nhỏ) cho trúng/trượt top-$k$, Wilcoxon dấu hạng cho hạng nghịch đảo kèm hệ số tương quan hạng hai chuỗi

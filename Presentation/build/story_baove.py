@@ -19,7 +19,7 @@ BAOVE = [("slide_01.svg", 1), ("muc_luc_bv.svg", 22),
          # 3. cải tiến
          ("luong_failloc.svg", 22), ("luong_semloc_bonus.svg", 22), ("bo_sung.svg", 22), ("luong_cov.svg", 22),
          # 4. thực nghiệm
-         ("thiet_ke_tn.svg", 22),
+         ("thiet_ke_bv.svg", 22),
          # 5. kết quả
          ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("phan_ra.svg", 22), ("ket_qua.svg", 22), ("ba_bo_nhan.svg", 22),
          ("ablation_kq.svg", 22), ("thong_tin_test.svg", 22),
@@ -84,6 +84,37 @@ def pages(bd) -> None:
         f"AnyFix: kiểm 3 dòng đầu, nhận bản sửa bất kỳ; giảm {_p(abs(100 * float(w['d_acc1'])))} điểm."],
         size=12, gid="kq-verify-chu", w=566))
 
+    # design + what the study cost (defence only; lần 3 keeps thiet_ke_tn)
+    from story_common import MAIN, name
+    _title(bd, "thiet_ke_bv.svg", "Thiết kế thực nghiệm: cùng chương trình, cùng mô hình, ba bộ nhãn")
+    band(bd, "thiet_ke_bv.svg", 4)
+    cols = [("Dữ liệu", ["SemFault-250", "dev: 50 chương trình", "test: 200 chương trình"], GREY),
+            ("Phương pháp", [name(mm) for mm in MAIN], NAVY),
+            ("Bộ nhãn", ["Nhãn gốc", "Nhãn đã chuẩn hóa", "Nhãn đã rà soát"], ORANGE),
+            ("Lặp, chỉ số", ["3 lần chạy", "Acc@1, Acc@3", "khoảng tin cậy 95%"], GREY)]
+    body = []
+    for k, (head, its, c) in enumerate(cols):
+        x = 40 + k * 222
+        body.append(_r(x, 100, 196, 158, "#FFFFFF", stroke=c, rx=12, sw=2))
+        body.append(_t(x + 98, 126, head, size=17, fill=c if c != GREY else INK, weight="bold", anchor="middle"))
+        body += [_t(x + 98, 152 + 23 * i, it, size=14, anchor="middle", weight="bold" if it == name("llm_tests") else "normal",
+                    fill=ORANGE if it == name("llm_tests") else INK) for i, it in enumerate(its)]
+        if k:
+            body.append(_t(x - 13, 186, "×", size=26, fill=MUTED, anchor="middle"))
+    bd.A("thiet_ke_bv.svg", viz._g("luoi-thiet-ke-bv", 40, 100, 862, 158, body))
+    spend = {r["method"]: float(r["usd_lo"]) for r in _csv(ROOT / "data" / "llm_spend_methods.csv")}
+    ser = [("FailLoc+Verify", spend["failloc_verify"], NAVY), ("SemLoc", spend["semloc"], NAVY),
+           ("FailLoc, biến thể", spend["failloc"], ORANGE), ("Kiểm chứng nhãn", spend["label_check"], GREY)]
+    bd.A("thiet_ke_bv.svg", viz._g("chi-phi-nhan", 40, 272, 560, 24, [
+        _t(40, 290, "Chi phí gọi LLM theo phương pháp (USD, quy đổi giá API 12/2026)", size=15, fill=INK, weight="bold")]))
+    bd.A("thiet_ke_bv.svg", viz.bars("chi-phi-pp", 40, 302, 560, 176, ser, vmax=max(t[1] for t in ser) * 1.25,
+                                     unit=" USD", label_w=190, nd=0))
+    bd.A("thiet_ke_bv.svg", viz.big_number("chi-phi-tong", 630, 280, f"≈ {m('SpendTotalUsdLo')} USD",
+                                         f"cho {m('SpendTotalCalls')} lượt gọi LLM,\n"
+                                         f"{m('SpendTotalInM')} + {m('SpendTotalOutM')} triệu token vào + ra;\n"
+                                         f"Gemini 3.8 Flash chiếm {m('SpendGeminiThreeEightFlashShare')}%",
+                                         color=ORANGE, size=36, w=300))
+
     # failure analysis
     rows = mf.failure_data()
     _title(bd, "that_bai_bv.svg", "Phương pháp SemLoc sai ở đâu và vì sao")
@@ -123,6 +154,11 @@ def notes(bd) -> dict:
                         f"đổi dòng đứng đầu nào nên kết quả bằng đúng FailLoc, còn FailLoc+AnyFix, nhận bản sửa bất kỳ, làm Acc@1 giảm "
                         f"{_p(abs(100 * float(_pav_worst()['d_acc1'])))} điểm. Test đủ để gợi ý lỗi ở đâu nhưng quá yếu để "
                         "chứng minh lỗi ở đâu.")
+    out["thiet_ke_bv"] = ("Để so sánh công bằng, mọi phương pháp chạy trên cùng các chương trình của tập test với Gemini 3.8 "
+                          "Flash, ba lần, trên ba bộ nhãn. Phía dưới là khối lượng tính toán: quy đổi theo giá API công khai, "
+                          f"toàn bộ nghiên cứu tương đương khoảng {m('SpendTotalUsdLo')} USD cho {m('SpendTotalCalls')} lượt gọi "
+                          "LLM. FailLoc+Verify và SemLoc tốn nhiều nhất vì gọi LLM nhiều lần cho mỗi chương trình và sinh nhiều "
+                          "token suy nghĩ.")
     out["that_bai_bv"] = ("Nhóm xếp từng chương trình vào một nhóm kết quả. Nhóm lớn nhất là chương trình mà dòng LLM đoán đã "
                           "đúng; thanh cam là chương trình mà phổ vi phạm đúng nhưng điểm thưởng làm sai. Đọc từng ca, nhóm "
                           "tìm ra năm nguyên nhân sai, liệt kê bên phải.")
@@ -181,7 +217,7 @@ def extra_notes(bd) -> dict:
                    "và dùng công cụ phân tích tĩnh. Nhóm chọn tham số trên tập dev rồi áp dụng nguyên vẹn lên tập test.",
         "luong_cov": "Ví dụ này được chọn để thầy thấy độ phủ có thể giúp ở một chương trình cụ thể. Nhưng tính trên toàn tập test "
                      "thì không giúp; nhóm cho rằng phần lớn thông tin độ phủ mang lại đã nằm sẵn trong tên test và thông báo lỗi.",
-        "thiet_ke_tn": "Tập dev gồm 50 chương trình chỉ dùng để chọn tham số; mọi kết quả trên trang sau là trên tập test. Khoảng "
+        "thiet_ke_bv": "Tập dev gồm 50 chương trình chỉ dùng để chọn tham số; mọi kết quả trên trang sau là trên tập test. Khoảng "
                        "tin cậy lấy mẫu theo cụm chương trình gần giống nhau, vì bộ dữ liệu có nhiều chương trình sinh từ cùng một "
                        "khuôn, coi chúng là độc lập sẽ làm khoảng tin cậy hẹp quá mức.",
         "shapley": "Giá trị Shapley vốn dùng trong lý thuyết trò chơi để chia công cho từng người chơi. Ở đây hai người chơi là "

@@ -3,8 +3,8 @@
     python scripts/export_artifact.py --out dist/
 Writes dist/grounded-or-guessed-runs-<YYYYMMDD>.tar.gz with, for every healthy run listed in data/runs.csv:
   runs/<semloc run>/{scores,refined_base_cf,constraints,results_cf_base}/, runs/bip_semloc/<run>/,
-  runs/<single-prompt run>.json, runs/llm_log.jsonl (those run ids only), runs/llm_cache/<key>.json (keys of
-  successful calls in that log), and MANIFEST.json (sha256 per file). With the cache in place and FLX_LLM_OFFLINE=1,
+  runs/<single-prompt run>.json, runs/pav_*_gemini_r<k>.json, the whole runs/llm_log.jsonl, runs/llm_cache/<key>.json
+  (keys of the kept runs' successful calls), and MANIFEST.json (sha256 per file). With the cache in place and FLX_LLM_OFFLINE=1,
   every LLM call of these runs replays without network access. Refuses to write the archive if any file matches
   flx.secrets_scan.
 """
@@ -45,17 +45,27 @@ def collect() -> dict[str, bytes]:
             p = ROOT / "runs" / f"{rid}.json"
             if p.exists():
                 files[str(p.relative_to(ROOT))] = p.read_bytes()
-    keep, keys = [], set()
-    for line in (ROOT / "runs" / "llm_log.jsonl").read_text().splitlines():
+    # SemLoc re-executed with the authors' published constraints (scripts/rq1_rerun_gap.py --build; no LLM call)
+    for part in ("scores", "violations"):
+        for p in sorted((ROOT / "runs" / "replay_pubconstraints_dev" / part).rglob("*")):
+            if p.is_file():
+                files[str(p.relative_to(ROOT))] = p.read_bytes()
+    # FailLoc+Verify outputs are read by scripts/pav_eval.py but are not listed in data/runs.csv
+    for p in sorted((ROOT / "runs").glob("pav_*_gemini_r[0-9].json")):
+        files[str(p.relative_to(ROOT))] = p.read_bytes()
+        ids.add(p.stem)
+    # the whole call log (token counts, cache keys, errors; no prompt text): data/llm_cost.csv and data/llm_spend.csv
+    # count every call, including pilots and label checks; the cache holds the answers of the runs kept above
+    log = (ROOT / "runs" / "llm_log.jsonl").read_text()
+    keys = set()
+    for line in log.splitlines():
         try:
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if rec.get("run_id") in ids:
-            keep.append(line)
-            if not rec.get("error"):
-                keys.add(rec["key"])
-    files["runs/llm_log.jsonl"] = ("\n".join(keep) + "\n").encode()
+        if rec.get("run_id") in ids and not rec.get("error"):
+            keys.add(rec["key"])
+    files["runs/llm_log.jsonl"] = log.encode()
     for k in sorted(keys):
         c = ROOT / "runs" / "llm_cache" / f"{k}.json"
         if c.exists():
