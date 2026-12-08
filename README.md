@@ -1,5 +1,7 @@
 # Grounded or Guessed
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24969420.svg)](https://doi.org/10.5281/zenodo.24969420)
+
 **Replication package for _"Grounded or Guessed: A Reproducibility Study of LLM-Based Semantic Fault Localization"_** (work in progress, Hanoi University of Science and Technology, course IT5440, 2026).
 
 When tests fail, developers increasingly hand the failure to an LLM and ask where the bug is. Research tools propose far more elaborate pipelines that claim to ground the model's reasoning in execution. We test that claim on SemLoc (Yang et al., arXiv:2603.29109) and compare it with the everyday practice:
@@ -51,7 +53,7 @@ docs/               course material (requirement/), group roles (phan-cong.md)
 
 ## Reproducing
 
-Full instructions, four reproduction levels and a result-to-script map: **[Code/REPRODUCE.md](Code/REPRODUCE.md)**. Run outputs, the LLM call log and the replayable LLM response cache are released as an archive attached to the GitHub release (`Code/scripts/export_artifact.py`); `docker build -t grounded-or-guessed Code` gives an offline environment in which `Code/scripts/regenerate_all.sh` rebuilds every CSV and table byte-identically.
+Full instructions, four reproduction levels and a result-to-script map: **[Code/REPRODUCE.md](Code/REPRODUCE.md)**. Run outputs, the LLM call log and the replayable LLM response cache are archived on Zenodo, [doi:10.5281/zenodo.24969420](https://doi.org/10.5281/zenodo.24969420) (built by `Code/scripts/export_artifact.py`); `docker build -t grounded-or-guessed Code` gives an offline environment in which `Code/scripts/regenerate_all.sh` rebuilds every CSV and table byte-identically.
 
 ### Quick start
 

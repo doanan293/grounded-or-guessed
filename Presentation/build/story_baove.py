@@ -172,7 +172,7 @@ def notes(bd) -> dict:
                          "một phiên bản benchmark cũ hơn. C2: nhóm công bố hai bộ nhãn mới. C3: phép phân rã tách phần đoán "
                          "khỏi phần bằng chứng. C4: FailLoc, chỉ một prompt có test fail, thắng SemLoc và rẻ hơn nhiều. C5: "
                          "test không đủ làm trọng tài, nên các cách bổ sung không giúp, và kết luận vẫn giữ trên lỗi thật. "
-                         "C6: bảng kiểm tra và gói tái hiện.")
+                         "C6: bảng kiểm tra và gói tái hiện, đã lưu trên Zenodo với DOI riêng.")
     out["dong_gop_2"] += (" Hướng phát triển là tìm thêm nhiều bộ dữ liệu, nhất là lỗi thật từ nhiều dự án, "
                           "để chạy các phương pháp trên quy mô lớn hơn. Nhóm chưa chạy thêm được vì chi phí gọi LLM lớn: "
                           f"thực nghiệm hiện tại đã tương đương khoảng {bd._m('SpendTotalUsdLo')} USD theo giá API.")
