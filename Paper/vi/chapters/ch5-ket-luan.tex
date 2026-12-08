@@ -121,7 +121,10 @@ bốn nhóm hạn chế sau có thể ảnh hưởng tới tính hợp lệ củ
 \item \textbf{Prompt và tên kiểm thử}: prompt của FailLoc do nhóm viết, không tinh chỉnh; tên kiểm thử của SemFault-250
   ``nói hộ'' ý định; giấu tên kiểm thử khỏi FailLoc làm giảm ít nếu giữ dòng thông báo lỗi (Bảng~\ref{tab:inputs}), và so khớp chữ giữa tên kiểm thử với dòng mã chỉ đạt Acc@3 \LeakRepairedAccThree\%, nên tên không
   ``lộ'' dòng lỗi theo nghĩa đen; nhóm chưa giấu tên kiểm thử khỏi SemLoc.
-\item \textbf{Lỗi thật}: chỉ 31 lỗi của một dự án (youtube-dl), hàm đích lấy từ bản sửa nên định vị cấp hàm chưa được đánh giá.
+\item \textbf{Lỗi thật và số bộ dữ liệu}: chỉ 31 lỗi của một dự án (youtube-dl), hàm đích lấy từ bản sửa nên định vị cấp hàm chưa được đánh giá.
+  Nhóm chưa chạy thêm bộ dữ liệu hay dự án khác vì chi phí lớn: quy theo giá API công khai, thực nghiệm hiện tại đã tương
+  đương khoảng \SpendTotalUsdLo{} USD cho \SpendTotalCalls{} lượt gọi LLM (Bảng~\ref{tab:chi-phi-llm}), và mỗi bộ dữ liệu
+  thêm cần chạy lại mọi phương pháp ba lần, vượt kinh phí của nhóm.
 \item \textbf{Mô hình}: một mô hình chính; nghiên cứu sáu mô hình chạy trên một tập con 48--50 chương trình nên khoảng tin cậy
   rộng, và FailLoc trên GPT-6 luna gọi qua OpenAI API.
 \end{itemize}

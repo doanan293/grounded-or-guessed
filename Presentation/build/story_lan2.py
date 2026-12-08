@@ -430,13 +430,15 @@ def pages(bd) -> None:
                           "FailLoc+Vote, CovGate, phân tích tĩnh không giúp; kết luận giữ trên lỗi thật, mã đổi tên, sáu họ mô hình."),
             ("C6", "", "Bảng kiểm tra bảy mục và gói tái hiện: Docker, bộ đệm câu trả lời LLM, mọi con số sinh từ dữ liệu."),
         ]
-        bd.A("dong_gop_2.svg", contributions(items, top=96, bottom=452, FS=14))
+        bd.A("dong_gop_2.svg", contributions(items, top=96, bottom=436, FS=14))
     else:
         bd.A("dong_gop_2.svg", contributions(items, bottom=440 if bv else 470))
     if bv:
-        bd.A("dong_gop_2.svg", _note(30, 474, ["Hướng phát triển: tìm thêm nhiều bộ dữ liệu lỗi, nhất là lỗi thật từ nhiều dự "
-                                               "án và ngôn ngữ khác."], size=15, fill=NAVY, weight="bold", gid="huong-phat-trien",
-                                     w=900))
+        bd.A("dong_gop_2.svg", _note(30, 466 if bd.DECK == "baove" else 474, ["Hướng phát triển: tìm thêm nhiều bộ dữ liệu lỗi, nhất là lỗi thật từ nhiều dự án "
+                                               "và ngôn ngữ khác."]
+                                     + ([f"Chưa chạy được vì chi phí gọi LLM lớn: thực nghiệm hiện tại đã tương đương "
+                                         f"≈ {m('SpendTotalUsdLo')} USD theo giá API."] if bd.DECK == "baove" else []),
+                                     size=15, fill=NAVY, weight="bold", gid="huong-phat-trien", w=900))
 
     # 22. progress
     _title(bd, "tien_do_2.svg", "Tiến độ")

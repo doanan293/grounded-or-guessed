@@ -174,7 +174,8 @@ def notes(bd) -> dict:
                          "test không đủ làm trọng tài, nên các cách bổ sung không giúp, và kết luận vẫn giữ trên lỗi thật. "
                          "C6: bảng kiểm tra và gói tái hiện.")
     out["dong_gop_2"] += (" Hướng phát triển là tìm thêm nhiều bộ dữ liệu, nhất là lỗi thật từ nhiều dự án, "
-                                             "để chạy các phương pháp trên quy mô lớn hơn.")
+                          "để chạy các phương pháp trên quy mô lớn hơn. Nhóm chưa chạy thêm được vì chi phí gọi LLM lớn: "
+                          f"thực nghiệm hiện tại đã tương đương khoảng {bd._m('SpendTotalUsdLo')} USD theo giá API.")
     return out if bd.DECK == "baove" else {k: out[k] for k in ("verify_bv", "that_bai_bv")}
 
 
