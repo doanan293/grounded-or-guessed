@@ -17,3 +17,28 @@ projects and languages other than Python, with the failing-tests prompt as the b
 Code, derived data, run outputs, LLM call logs, a replayable LLM response cache, every reviewer's answers and an offline
 Docker image are at \url{https://github.com/doanan293/grounded-or-guessed}; \texttt{Code/REPRODUCE.md} maps every table to its
 script.
+
+\textbf{Model access.} The LLM runs were made between 8 November and 3 December 2026 through a self-hosted
+OpenAI-compatible gateway (CLIProxyAPI) backed by consumer subscription accounts, not through the providers' paid APIs:
+Gemini~3.8 Flash (requested \texttt{gemini-3.8-flash-high}, served \texttt{gemini-3.8-flash-n}; the last calls on 2
+December used the renamed endpoint \texttt{gemini-3.8-flash-tiered}), Gemini~3.5 Flash-Lite
+(\texttt{gemini-3.5-flash-lite}) and gpt-oss-120b (\texttt{gpt-oss-120b-medium}) through Google Antigravity; Claude Sonnet~5.5
+(\texttt{claude-sonnet-5-5}) and Claude Sonnet~4.6 (\texttt{claude-sonnet-4-6}) through a Claude subscription; GPT-6 luna
+(\texttt{gpt-6-luna}) through ChatGPT Codex and, for its FailLoc runs, the OpenAI API; DeepSeek V4.1 Flash
+(\texttt{deepseek/deepseek-v4.1-flash:free}) through free OpenAI-compatible endpoints. The gateway logged the served model
+of every call, and runs whose served model differed from the requested one were discarded. This route cannot be
+replayed by others and may conflict with some providers' terms; every reported number can instead be recomputed offline
+from the released response cache and logs.
+
+\section*{Author Contributions (CRediT)}
+Doãn Văn An: conceptualization, methodology, software, investigation, formal analysis, data curation, writing (original
+draft, review and editing), visualization, project administration. Tạ Công Nam: data curation (label normalization and
+review, blind review), validation, formal analysis. Nguyễn Hoàng Hải: investigation (literature review and keywords),
+writing (review and editing). Đỗ Xuân Tráng: investigation (BugsInPy real bugs), software. Hoàng Trung Kiên: investigation
+(renamed programs, model families), software. Mai Văn Tùng: visualization (slides), writing (review and editing).
+Nguyễn Đức Tùng: software (static-analysis baselines), validation (number checks). All authors took part in the label
+review.
+
+\section*{Use of AI Tools}
+LLMs are the object of study. The authors also used Claude Code (Anthropic) as a coding and writing assistant; all
+code, numbers and text were checked by the authors, and every number in the paper is generated from the released data.

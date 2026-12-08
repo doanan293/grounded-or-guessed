@@ -63,6 +63,12 @@ def cov_example() -> dict:
     return json.loads((ROOT / "data" / "fig_cov_example.json").read_text())
 
 
+# The defence uses the five research questions of the final report; progress talks keep the four they presented.
+def rqs(bd, talk: str | None, final: str) -> str | None:
+    """The RQ label a page shows: `final` (five-RQ numbering) in the defence, `talk` in the progress talks."""
+    return final if bd.DECK == "baove" else talk
+
+
 def band(bd, page: str, part: int, content: int | None = None, rq: str | None = None) -> None:
     """The top-right band: part of the talk, the research question a result page answers, the required content."""
     bd.A(page, viz.section_band(f"phan-{part}", part if part <= 5 else None, PARTS[part], content=content, rq=rq))

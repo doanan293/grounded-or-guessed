@@ -25,42 +25,51 @@ chứng. Bài báo quy độ chính xác (Acc@1 \RqOneSemlocClaudeTZeroEightAuth
 \section{Câu hỏi nghiên cứu và đóng góp}
 \label{sec:cau-hoi}
 
-Tiểu luận hỏi ``grounded hay guessed?'' qua bốn câu hỏi nghiên cứu.
-\textbf{RQ1 (tái hiện):} kết quả công bố của SemLoc có tái hiện được không, và còn đứng vững khi chấm công bằng, khi bỏ
-điểm thưởng mà phần phương pháp không mô tả và khi kiểm tra lại nhãn (dòng lỗi chuẩn) bằng thực thi không?
-\textbf{RQ2 (so sánh):} một prompt duy nhất có kiểm thử thất bại có định vị đúng ít nhất bằng SemLoc không, với chi phí
-bao nhiêu?
-\textbf{RQ3 (vì sao):} tín hiệu nào tạo ra khác biệt (kiểm thử thất bại hay độ phủ), và các cách bổ sung (CovGate, kiểm
-chứng bằng bản sửa, biểu quyết, phân tích tĩnh) có thêm được gì không?
-\textbf{RQ4 (độ bền):} kết luận có còn đúng trên lỗi thật (BugsInPy~\cite{widyasari2020}), trên mã đã đổi tên định danh,
-với sáu họ mô hình và trên cả ba bộ nhãn (gốc, đã chuẩn hóa, đã rà soát) không?
+Tiểu luận hỏi ``grounded hay guessed?'' qua năm câu hỏi nghiên cứu.
+\textbf{RQ1 (tái hiện và minh bạch):} kết quả công bố của SemLoc có tính lại được từ artifact không, và những lựa chọn
+cài đặt nào chưa được mô tả đầy đủ quyết định các con số đó (điểm thưởng, phá hòa, mẫu số, cách chấm gỡ lỗi chia đôi)?
+\textbf{RQ2 (tính hợp lệ của nhãn):} nhãn dòng lỗi của SemFault-250 đáng tin đến đâu, và nhãn sai làm thay đổi thứ hạng
+các phương pháp ra sao?
+\textbf{RQ3 (bằng chứng hay phỏng đoán):} ở mỗi $k$, bao nhiêu phần độ chính xác của SemLoc đến từ bằng chứng thực thi và
+bao nhiêu từ dòng LLM tự đoán?
+\textbf{RQ4 (mốc đơn giản và tín hiệu):} một prompt có kiểm thử thất bại có định vị đúng ít nhất bằng SemLoc không, với
+chi phí bao nhiêu, và tín hiệu nào (kiểm thử thất bại, tên kiểm thử, thông báo lỗi, độ phủ) tạo ra khác biệt?
+\textbf{RQ5 (kiểm thử làm trọng tài và độ bền):} bản sửa qua kiểm thử có xác nhận được vị trí lỗi không, và các kết luận
+có giữ trên lỗi thật (BugsInPy~\cite{widyasari2020}), mã đã đổi tên định danh và sáu họ mô hình không?
 \label{sec:rq}%
-Câu hỏi chung, thứ hạng của SemLoc đến từ bằng chứng thực thi hay dòng LLM tự đoán, được kiểm qua giả thuyết H1.
+Ba giả thuyết được viết trước khi chạy trên tập test.
 
-\textbf{H1:} ở hạng 1, độ chính xác của SemLoc đến từ dòng LLM tự đoán, bằng chứng thực thi chỉ góp ở top-3 (bác bỏ nếu
-riêng phổ vi phạm đạt Acc@1 không thấp hơn SemLoc). \textbf{H2:} prompt có kiểm thử thất bại không kém SemLoc (bác bỏ nếu
-khoảng tin cậy của chênh lệch Acc@1 hoặc Acc@3 nằm hẳn dưới 0). \textbf{H3:} thêm độ phủ từng dòng vào prompt cải thiện
-kết quả (bác bỏ nếu khoảng tin cậy không nằm hẳn trên 0).
+\textbf{H1 (RQ3):} ở hạng 1, độ chính xác của SemLoc đến từ dòng LLM tự đoán, bằng chứng thực thi chỉ góp ở top-3 (bác bỏ
+nếu riêng phổ vi phạm đạt Acc@1 không thấp hơn SemLoc). \textbf{H2 (RQ4):} prompt có kiểm thử thất bại không kém SemLoc
+(bác bỏ nếu khoảng tin cậy của chênh lệch Acc@1 hoặc Acc@3 nằm hẳn dưới 0). \textbf{H3 (RQ4):} thêm độ phủ từng dòng vào
+prompt cải thiện kết quả (bác bỏ nếu khoảng tin cậy không nằm hẳn trên 0).
 
-Tiểu luận có bốn đóng góp, mỗi đóng góp trả lời một câu hỏi nghiên cứu (số liệu sinh tự động từ mã nguồn công khai):
+Tiểu luận có sáu đóng góp; năm đóng góp đầu trả lời năm câu hỏi nghiên cứu (số liệu sinh tự động từ mã nguồn công khai):
 \begin{itemize}
-\item \textbf{C1 (RQ1). Kiểm tra lại SemLoc:} mã nguồn cộng cho dòng LLM tự đoán một điểm thưởng lớn hơn mọi điểm ràng
-buộc mà phần phương pháp của bài báo không mô tả, nên hạng 1 của SemLoc là dòng LLM đoán; bỏ điểm thưởng, Acc@1 đổi
-\RqTwoRepairedAllSemlocNoPriorDAccOne{} điểm (nhãn đã chuẩn hóa), và bài báo diễn giải nguồn gốc độ chính xác vượt
-bằng chứng (Mục~\ref{sec:overclaim}). Rà soát nhãn cho thấy \LabaudAllMoved{}/\LabaudAllN{} nhãn gốc không trỏ đúng dòng
-lỗi; nhóm công bố hai bộ nhãn mới.
-\item \textbf{C2 (RQ2). Phương pháp FailLoc:} một lượt gọi LLM với mã nguồn, tên kiểm thử thất bại và thông báo lỗi hơn
-SemLoc ở Acc@1 trên cả ba bộ nhãn với chi phí thấp hơn nhiều (Bảng~\ref{tab:cai-tien}).
-\item \textbf{C3 (RQ3). Vì sao FailLoc thắng:} kiểm thử thất bại là tín hiệu chính (Acc@3
-\AblRepairedAllTestsEffectDAccThree{} điểm so với LLM-Direct), còn thêm độ phủ, CovGate, biểu quyết, kiểm chứng bằng bản sửa
-hay phân tích tĩnh đều không thu hẹp được khoảng cách: kiểm thử đủ để gợi ý lỗi nhưng quá yếu để \emph{làm trọng tài},
-vì bản sửa nhỏ làm mọi kiểm thử đạt ở \PavmechReviewedOtherLineFixable\% lần thử tại dòng không có lỗi (tập dev, nhãn đã
-rà soát).
-\item \textbf{C4 (RQ4). Kiểm chứng độ bền:} FailLoc vẫn thắng SemLoc trên lỗi thật BugsInPy (Acc@3
-\BipAllLlmTestsAccThreeMean\% so với \BipAllSemlocPriorAccThreeMean\%), gần như không đổi khi mã bị đổi tên định danh
-(Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và ở Acc@1 hơn SemLoc rõ trên bốn trong sáu họ mô hình, ngang trên hai họ còn lại.
+\item \textbf{C1 (RQ1). Kiểm toán tái hiện SemLoc:} cả 13 cấu hình công bố tính lại khớp từ nhật ký; ở hạng 1, SemLoc là
+dòng LLM tự đoán theo cấu tạo, vì điểm thưởng \ConstPriorWeight{} lớn hơn mọi điểm phổ (bài báo chỉ nêu nó trong bảng
+ablation); bước vá thử chiếm \CostCfSharePct\% lượt gọi LLM mà không đổi thứ hạng nào; cách phá hòa của mã trái với cách bài
+báo tuyên bố; và chạy lại không khớp nhật ký một phần vì nhật ký được tạo trên một phiên bản benchmark cũ hơn.
+\item \textbf{C2 (RQ2). Tài nguyên nhãn:} rà soát cho thấy \LabaudAllMoved{}/\LabaudAllN{} nhãn gốc không trỏ đúng dòng
+lỗi (nhãn trên dòng trống, lệch một dòng, cặp điều kiện và câu lệnh); nhóm công bố bộ nhãn đã chuẩn hóa (kiểm thử quyết
+định) và bộ nhãn đã rà soát (có vòng duyệt mù).
+\item \textbf{C3 (RQ3). Phân rã ``bằng chứng hay phỏng đoán'':} phép phân rã Shapley theo từng chương trình, có khoảng tin
+cậy theo cụm, cho thấy ở Acc@1 phần lớn độ chính xác của SemLoc là của dòng đoán (bỏ điểm thưởng, Acc@1 đổi
+\RqTwoRepairedAllSemlocNoPriorDAccOne{} điểm trên nhãn đã chuẩn hóa, và giảm ở cả sáu họ mô hình), còn ở Acc@3 phần lớn là
+của bằng chứng thực thi; phép phân rã dùng lại được cho mọi hệ ``LLM đề xuất, bằng chứng thực thi xếp hạng''.
+\item \textbf{C4 (RQ4). Phương pháp FailLoc làm mốc bắt buộc:} một lượt gọi LLM với mã nguồn, tên kiểm thử thất bại và
+thông báo lỗi hơn SemLoc ở Acc@1 trên cả ba bộ nhãn với chi phí thấp hơn nhiều (Bảng~\ref{tab:cai-tien}); kiểm thử thất bại
+là tín hiệu chính (Acc@3 \AblRepairedAllTestsEffectDAccThree{} điểm so với LLM-Direct), trên lỗi thật thông báo lỗi là phần
+quan trọng nhất, còn độ phủ thì không giúp.
+\item \textbf{C5 (RQ5). Kết quả âm tính có cơ chế và độ bền:} kiểm thử đủ để gợi ý lỗi nhưng quá yếu để \emph{làm trọng
+tài}, vì bản sửa nhỏ làm mọi kiểm thử đạt ở \PavmechReviewedOtherLineFixable\% lần thử tại dòng không có lỗi (tập dev, nhãn
+đã rà soát), nên FailLoc+Verify, FailLoc+Vote, CovGate và phân tích tĩnh không thu hẹp được khoảng cách; FailLoc vẫn thắng
+SemLoc trên lỗi thật BugsInPy (Acc@3 \BipAllLlmTestsAccThreeMean\% so với \BipAllSemlocPriorAccThreeMean\%), gần như không
+đổi khi mã bị đổi tên (Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và ở Acc@1 hơn SemLoc rõ trên bốn trong sáu họ mô hình,
+ngang trên hai họ còn lại.
+\item \textbf{C6. Bảng kiểm tra và gói tái hiện:} bảng kiểm tra bảy mục cho đánh giá định vị lỗi bằng LLM, cùng gói tái
+hiện (Docker chạy không cần mạng, bộ đệm lượt gọi LLM, mọi câu trả lời duyệt nhãn, macro sinh tự động cho mọi con số).
 \end{itemize}
-Kèm theo là bảng kiểm tra bảy mục cho đánh giá định vị lỗi bằng LLM và gói tái hiện (Docker, bộ đệm lượt gọi LLM).
 
 \begin{table}[H]
 \centering

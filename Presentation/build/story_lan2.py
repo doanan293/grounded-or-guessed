@@ -3,7 +3,7 @@ normalization, the two-step label review and its result, FailLoc (idea, flow on 
 Pages for lần 3 and lần 4 (comparison, ablation, additions, RQ4, contributions) and the defence are built here too; the LAN*/BAOVE lists decide which deck shows them.
 Numbers come from the same data functions as the report figures (scripts/make_figures.py) or from the macros."""
 import viz
-from story_common import (MAIN, ROOT, _csv, _note, _title, _unbold, band, cite, examples, name, progress_rows)  # noqa: F401
+from story_common import (rqs, MAIN, ROOT, _csv, _note, _title, _unbold, band, cite, examples, name, progress_rows)  # noqa: F401
 from viz import GREY, INK, LAVENDER, MUTED, NAVY, ORANGE, RED, _p, _r, _t
 
 import make_figures as mf  # noqa: E402  (scripts/ is on sys.path via story_common)
@@ -16,10 +16,10 @@ GT_VI = {"original": "Nhãn gốc", "repaired": "Nhãn đã chuẩn hóa", "revi
 GT_COL = {"original": GREY, "repaired": ORANGE, "reviewed": NAVY}
 
 
-def contributions(items: list[tuple], top: float = 100, bottom: float = 470) -> str:
-    """The closing page: one card per contribution (C1–C4, one per research question, in order), full width; cards are
-    stretched so the last one ends at `bottom`."""
-    FS, LH, TAG, gap = 15, 21, 78, 10
+def contributions(items: list[tuple], top: float = 100, bottom: float = 470, FS: float = 15) -> str:
+    """The closing page: one card per contribution (C1–C4 in the talks, C1–C6 in the defence, in order), full width;
+    cards are stretched so the last one ends at `bottom`."""
+    LH, TAG, gap = round(FS * 1.4), 78, 10
     texts = [viz.wrap(t, 900 - TAG - 30, FS) for _, _, t in items]
     need = [18 + LH * len(t) for t in texts]
     free = (bottom - top - gap * (len(items) - 1) - sum(need)) / len(items)
@@ -148,8 +148,8 @@ def pages(bd) -> None:
     ], size=15))
 
     # 9. RQ3 design
-    _title(bd, "rq3_thiet_ke.svg", "RQ4 thử độ bền theo ba cách")
-    band(bd, "rq3_thiet_ke.svg", 4, rq="RQ4")
+    _title(bd, "rq3_thiet_ke.svg", f"{rqs(bd, 'RQ4', 'RQ5')} thử độ bền theo ba cách")
+    band(bd, "rq3_thiet_ke.svg", 4, rq=rqs(bd, "RQ4", "RQ5"))
     vcode = {c["no"]: c["text"] for c in va["code_lines"]}
     src = (ROOT / "third_party" / "semloc" / "benchmark" / "programs" / "votes_apportion.py").read_text().splitlines()
     renamed = (ROOT / "data" / "semfault_renamed" / "programs" / "votes_apportion.py").read_text().splitlines()
@@ -212,7 +212,7 @@ def pages(bd) -> None:
     # 12. where the original labels went + blind review result
     lf = mf.label_flow_data()
     _title(bd, "nhan_di_dau.svg", f"Sau rà soát, {m('LabaudAllMoved')} trên {m('LabaudAllN')} nhãn gốc bị dời")
-    band(bd, "nhan_di_dau.svg", 5, rq="RQ1")
+    band(bd, "nhan_di_dau.svg", 5, rq=rqs(bd, "RQ1", "RQ2"))
     cols = [GREY, "#C9C9C3", RED, "#E8956F", NAVY, "#8FB6EA"]
     x, body = 40.0, []
     for (lab, v), c in zip(lf["parts"], cols):
@@ -233,7 +233,7 @@ def pages(bd) -> None:
 
     # 13. results on three label sets
     _title(bd, "ba_bo_nhan.svg", ("Năm" if bd.DECK in ("lan2", "lan3") else "Sáu") + " phương pháp trên ba bộ nhãn: FailLoc luôn cao nhất ở Acc@1")
-    band(bd, "ba_bo_nhan.svg", 5, rq="RQ2")
+    band(bd, "ba_bo_nhan.svg", 5, rq=rqs(bd, "RQ2", "RQ4"))
     short = {"original": "Gốc", "repaired": "Chuẩn hóa", "reviewed": "Rà soát"}
     sets = ("original", "repaired", "reviewed")
     # lần 2 has not shown the additions (CovGate, FailLoc+Cov) yet: its table holds the five methods of the main comparison
@@ -252,7 +252,7 @@ def pages(bd) -> None:
     # 14. BugsInPy
     r3 = mf.rq3_data()
     _title(bd, "bugsinpy.svg", "Trên lỗi thật BugsInPy, phương pháp FailLoc cao nhất ở Acc@3")
-    band(bd, "bugsinpy.svg", 5, rq="RQ4")
+    band(bd, "bugsinpy.svg", 5, rq=rqs(bd, "RQ4", "RQ5"))
     meths = [("sbfl_ochiai", cite("sbfl_ochiai"), GREY), ("semloc_spectrum", "SemLoc−Bonus", GREY), ("llm_guess", "Chỉ dòng LLM đoán", GREY),
              ("semloc_prior", cite("semloc"), NAVY), ("llm_coverage", "FailLoc+Cov", GREY), ("llm_tests", "FailLoc", ORANGE)]
     bd.A("bugsinpy.svg", viz.bars("bip", 30, 104, 560, 320, [(l, r3["bugsinpy3"][k], c) for k, l, c in meths], vmax=100, label_w=250))
@@ -267,7 +267,7 @@ def pages(bd) -> None:
     rp = lambda mm, c: f"{_p(100 * float(ren[mm][c]))}%"
     sg = lambda v: f"{'+' if v >= 0 else '−'}{_p(abs(v))}"
     _title(bd, "doi_ten.svg", "Đổi tên định danh: SemLoc giảm, FailLoc gần như không đổi")
-    band(bd, "doi_ten.svg", 5, rq="RQ4")
+    band(bd, "doi_ten.svg", 5, rq=rqs(bd, "RQ4", "RQ5"))
     rv = lambda mm, c: 100 * float(ren[mm][c])
     groups = []
     for mm, lab in (("semloc", cite("semloc")), ("semloc_no_prior", "SemLoc−Bonus"), ("llm_guess", "Chỉ dòng LLM đoán"),
@@ -292,7 +292,7 @@ def pages(bd) -> None:
     clear = {f: v for f, v in with_fl.items() if v["llm_tests"] - v["semloc"] >= 5}
     close = [f for f in with_fl if f not in clear]
     _title(bd, "ho_mo_hinh.svg", "Sáu họ mô hình: SemLoc dựa vào dòng đoán, FailLoc không thua")
-    band(bd, "ho_mo_hinh.svg", 5, rq="RQ4")
+    band(bd, "ho_mo_hinh.svg", 5, rq=rqs(bd, "RQ4", "RQ5"))
     groups = []
     for fam, v in fams.items():
         bars_ = [("SemLoc−Bonus", v["semloc_no_prior"], None, "#C9C8F4"), (cite("semloc"), v["semloc"], None, NAVY)]
@@ -309,7 +309,7 @@ def pages(bd) -> None:
     # 17. ablation results
     ab = {(x["gt"], x["contrast"]): x for x in mf.ablation_data()}
     _title(bd, "ablation_kq.svg", "Phương pháp FailLoc thắng nhờ thông tin của test fail")
-    band(bd, "ablation_kq.svg", 5, rq="RQ3")
+    band(bd, "ablation_kq.svg", 5, rq=rqs(bd, "RQ3", "RQ4"))
     trio = (("llm_direct", cite("llm_direct"), GREY), ("llm_tests", "FailLoc (+ test fail)", ORANGE),
             ("llm_coverage", "FailLoc+Cov (+ độ phủ)", GREY))
     bd.A("ablation_kq.svg", viz.small_multiples("ablation", 30, 92, [(lab, mm == "llm_tests") for mm, lab, _ in trio],
@@ -329,7 +329,7 @@ def pages(bd) -> None:
     vp = lambda c: f"{_p(100 * float(vote[c]))}%"
     ap = lambda mm, k: f"{_p(acc('repaired', mm, k))}%"
     _title(bd, "bo_sung_kq.svg", "Thêm phức tạp không thu hẹp được khoảng cách")
-    band(bd, "bo_sung_kq.svg", 5, rq="RQ3")
+    band(bd, "bo_sung_kq.svg", 5, rq=rqs(bd, "RQ3", "RQ5"))
     vv = lambda c: 100 * float(vote[c])
     sgn = lambda v: f"{'+' if v >= 0 else '−'}{_p(abs(v))}"
     groups = [("CovGate", [(cite("semloc"), acc("repaired", "semloc", 1), acc("repaired", "semloc", 3), GREY),
@@ -363,7 +363,7 @@ def pages(bd) -> None:
     # 19. decomposition
     dec = [r for r in mf.decomposition_data() if r["gt"] == "repaired"]
     _title(bd, "phan_ra.svg", "Ở hạng 1, phần lớn độ chính xác của SemLoc đến từ dòng đoán")
-    band(bd, "phan_ra.svg", 5)
+    band(bd, "phan_ra.svg", 5, rq=rqs(bd, None, "RQ3"))
     body = []
     for i, r in enumerate(sorted(dec, key=lambda r: r["metric"])):
         y = 130 + i * 90
@@ -391,13 +391,14 @@ def pages(bd) -> None:
     ratio = float(m("CostSemlocTokensK").replace(",", ".")) / float(m("CostLlmTestsTokensK").replace(",", "."))
     rows.append(("Token mỗi chương trình", f"{m('CostSemlocTokensK')} nghìn", f"{m('CostLlmTestsTokensK')} nghìn", f"ít hơn {_p(ratio, 0)} lần"))
     _title(bd, "cai_tien_2.svg", "Cải tiến giữ được trên ba bộ nhãn và trên lỗi thật")
-    band(bd, "cai_tien_2.svg", 5, rq="RQ2")
+    band(bd, "cai_tien_2.svg", 5, rq=rqs(bd, "RQ2", "RQ4"))
     bd.A("cai_tien_2.svg", viz.before_after("truoc-sau-2", 30, 98, 900, rows, row_h=56))
     bd.A("cai_tien_2.svg", _note(30, 438, ["Cùng chương trình, cùng Gemini 3.8 Flash, trung bình 3 lần chạy; BugsInPy là lỗi thật, mẫu nhỏ (31 lỗi, một dự án)."],
                                  size=13, gid="dieu-kien-2", w=900))
 
     # 21. conclusion: an answer per research question, then the contributions (content 3)
-    _title(bd, "dong_gop_2.svg", "Đóng góp của nhóm: trả lời bốn câu hỏi nghiên cứu")
+    _title(bd, "dong_gop_2.svg", "Sáu đóng góp: một cho mỗi câu hỏi nghiên cứu, cùng gói tái hiện" if bd.DECK == "baove"
+           else "Đóng góp của nhóm: trả lời bốn câu hỏi nghiên cứu")
     band(bd, "dong_gop_2.svg", 6, content=3)
     items = [
         ("C1", "RQ1", f"Kiểm tra lại SemLoc: hạng 1 của SemLoc luôn là dòng LLM tự đoán nhờ điểm thưởng {m('ConstPriorWeight')} "
@@ -414,7 +415,24 @@ def pages(bd) -> None:
                       f"khi mã bị đổi tên định danh ({sg(rv('llm_tests', 'd_acc3'))} điểm Acc@3), và ở Acc@1 hơn "
                       f"hoặc ngang SemLoc ở cả {len(with_fl)} họ mô hình."),
     ]
-    bd.A("dong_gop_2.svg", contributions(items, bottom=440 if bv else 470))
+    if bd.DECK == "baove":  # the final report's six contributions, one per research question plus the artifact
+        items = [
+            ("C1", "RQ1", f"Kiểm toán tái hiện SemLoc: hạng 1 luôn là dòng LLM đoán nhờ điểm thưởng {m('ConstPriorWeight')} mà phương "
+                          "pháp không mô tả; bước vá thử không đổi thứ hạng nào; nhật ký có "
+                          f"{m('GapExtraFailuresAllFailingTests')} test fail mà benchmark đã công bố không tạo lại được."),
+            ("C2", "RQ2", f"Tài nguyên nhãn: {m('LabaudAllMoved')}/{m('LabaudAllN')} nhãn gốc lệch; nhóm công bố hai bộ nhãn mới, có "
+                          "vòng duyệt mù."),
+            ("C3", "RQ3", "Phân rã bằng chứng hay đoán (Shapley): ở Acc@1 phần lớn là dòng đoán, ở Acc@3 phần lớn là bằng "
+                          "chứng thực thi; dùng lại được cho mọi hệ kiểu LLM đề xuất, bằng chứng xếp hạng."),
+            ("C4", "RQ4", f"FailLoc làm mốc: hơn SemLoc ở Acc@1 trên ba bộ nhãn ({m('RqTwoRepairedAllLlmTestsDAccOne')} điểm), "
+                          f"ít token hơn khoảng {_p(ratio, 0)} lần."),
+            ("C5", "RQ5", "Kết quả âm tính có cơ chế: test đủ gợi ý nhưng không đủ chứng minh dòng lỗi, nên FailLoc+Verify, "
+                          "FailLoc+Vote, CovGate, phân tích tĩnh không giúp; kết luận giữ trên lỗi thật, mã đổi tên, sáu họ mô hình."),
+            ("C6", "", "Bảng kiểm tra bảy mục và gói tái hiện: Docker, bộ đệm câu trả lời LLM, mọi con số sinh từ dữ liệu."),
+        ]
+        bd.A("dong_gop_2.svg", contributions(items, top=96, bottom=452, FS=14))
+    else:
+        bd.A("dong_gop_2.svg", contributions(items, bottom=440 if bv else 470))
     if bv:
         bd.A("dong_gop_2.svg", _note(30, 474, ["Hướng phát triển: tìm thêm nhiều bộ dữ liệu lỗi, nhất là lỗi thật từ nhiều dự "
                                                "án và ngôn ngữ khác."], size=15, fill=NAVY, weight="bold", gid="huong-phat-trien",

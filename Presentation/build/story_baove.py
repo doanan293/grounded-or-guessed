@@ -21,8 +21,8 @@ BAOVE = [("slide_01.svg", 1), ("muc_luc_bv.svg", 22),
          # 4. thực nghiệm
          ("thiet_ke_tn.svg", 22),
          # 5. kết quả
-         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("ket_qua.svg", 22), ("ba_bo_nhan.svg", 22),
-         ("ablation_kq.svg", 22), ("thong_tin_test.svg", 22), ("phan_ra.svg", 22),
+         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("phan_ra.svg", 22), ("ket_qua.svg", 22), ("ba_bo_nhan.svg", 22),
+         ("ablation_kq.svg", 22), ("thong_tin_test.svg", 22),
          ("bugsinpy.svg", 22), ("doi_ten.svg", 22), ("ho_mo_hinh.svg", 22),
          ("bo_sung_kq.svg", 22), ("verify_bv.svg", 22), ("that_bai_bv.svg", 22), ("cai_tien_2.svg", 22),
          # đóng góp và kết luận
@@ -38,11 +38,11 @@ def pages(bd) -> None:
     # agenda, no progress part
     _title(bd, "muc_luc_bv.svg", "Nội dung trình bày")
     items = [("1", "Cơ sở lý thuyết", "Bài toán, SBFL, nghiên cứu liên quan, SemLoc, Shapley"),
-             ("2", "Phương pháp giải quyết", "Bốn câu hỏi nghiên cứu; chuẩn hóa nhãn bằng thực thi"),
+             ("2", "Phương pháp giải quyết", "Năm câu hỏi nghiên cứu; chuẩn hóa nhãn bằng thực thi"),
              ("3", "Cải tiến", "Phương pháp FailLoc; các hướng bổ sung"),
              ("4", "Thực nghiệm", "Năm phương pháp, thiết kế thực nghiệm"),
-             ("5", "Kết quả", "Ba bộ nhãn, vì sao FailLoc thắng, độ bền, phân tích thất bại"),
-             ("", "Đóng góp", "Bốn đóng góp trả lời bốn RQ; hướng phát triển")]
+             ("5", "Kết quả", "Theo thứ tự RQ1–RQ5; phân tích thất bại"),
+             ("", "Đóng góp", "Sáu đóng góp C1–C6; hướng phát triển")]
     body = []
     for i, (k, head, desc) in enumerate(items):
         y = 112 + i * 62
@@ -54,7 +54,7 @@ def pages(bd) -> None:
 
     # FailLoc+Verify and why tests are too weak to be the arbiter
     _title(bd, "verify_bv.svg", "Để test làm trọng tài (FailLoc+Verify) cũng không giúp")
-    band(bd, "verify_bv.svg", 5, rq="RQ3")
+    band(bd, "verify_bv.svg", 5, rq="RQ5")
     bd.A("verify_bv.svg", viz.pipeline("verify", 30, 104, ["FailLoc đề xuất\n5 dòng nghi", "LLM viết bản\nsửa nhỏ mỗi dòng",
                                                             "Chạy bộ test\ntrên bản đã vá", "Dòng có bản sửa\npass lên trước"],
                                        accent=0, box_w=200, gap=30, box_h=74))
@@ -111,7 +111,6 @@ def notes(bd) -> dict:
     if bd.DECK not in ("lan4", "baove"):  # FailLoc+Verify and the failure analysis are shown from lần 4 on
         return {}
     m = bd._m
-    n2 = story_lan2.notes(bd)
     out = {}
     out["slide_01"] = ("Chào thầy và các bạn, nhóm M9 xin trình bày đề tài bằng chứng hay phỏng đoán: tái hiện và đánh giá "
                        "việc định vị lỗi ngữ nghĩa trong mã nguồn bằng mô hình ngôn ngữ lớn.")
@@ -127,7 +126,18 @@ def notes(bd) -> dict:
     out["that_bai_bv"] = ("Nhóm xếp từng chương trình vào một nhóm kết quả. Nhóm lớn nhất là chương trình mà dòng LLM đoán đã "
                           "đúng; thanh cam là chương trình mà phổ vi phạm đúng nhưng điểm thưởng làm sai. Đọc từng ca, nhóm "
                           "tìm ra năm nguyên nhân sai, liệt kê bên phải.")
-    out["dong_gop_2"] = n2["dong_gop_2"] + (" Hướng phát triển là tìm thêm nhiều bộ dữ liệu, nhất là lỗi thật từ nhiều dự án, "
+    out["cau_hoi"] = ("Câu hỏi lớn của đề tài là thứ hạng của SemLoc đến từ bằng chứng thực thi hay từ LLM tự đoán. Nhóm tách "
+                      "nó thành năm câu hỏi nghiên cứu. RQ1 kiểm tra kết quả của SemLoc có tính lại được không và lựa chọn "
+                      "cài đặt nào quyết định con số. RQ2 hỏi nhãn dòng lỗi đáng tin đến đâu. RQ3 tách phần bằng chứng khỏi "
+                      "phần đoán. RQ4 so SemLoc với một prompt có test fail, phương pháp FailLoc. RQ5 hỏi test có làm trọng "
+                      "tài được không, và kết luận có giữ trên lỗi thật, mã đổi tên, mô hình khác.")
+    out["dong_gop_2"] = ("Đây là nội dung 3: sáu đóng góp, năm đóng góp đầu trả lời năm câu hỏi nghiên cứu. C1: hạng 1 của "
+                         "SemLoc là dòng LLM đoán nhờ điểm thưởng mà phương pháp không mô tả, và nhật ký công bố được tạo trên "
+                         "một phiên bản benchmark cũ hơn. C2: nhóm công bố hai bộ nhãn mới. C3: phép phân rã tách phần đoán "
+                         "khỏi phần bằng chứng. C4: FailLoc, chỉ một prompt có test fail, thắng SemLoc và rẻ hơn nhiều. C5: "
+                         "test không đủ làm trọng tài, nên các cách bổ sung không giúp, và kết luận vẫn giữ trên lỗi thật. "
+                         "C6: bảng kiểm tra và gói tái hiện.")
+    out["dong_gop_2"] += (" Hướng phát triển là tìm thêm nhiều bộ dữ liệu, nhất là lỗi thật từ nhiều dự án, "
                                              "để chạy các phương pháp trên quy mô lớn hơn.")
     return out if bd.DECK == "baove" else {k: out[k] for k in ("verify_bv", "that_bai_bv")}
 
@@ -138,9 +148,9 @@ def extra_notes(bd) -> dict:
     m = bd._m
     return {
         "slide_01": "Đề tài thuộc chương phát hiện và định vị lỗi, theo hướng nghiên cứu khoa học. Bài trình bày khoảng ba mươi phút, sau đó nhóm xin nhận câu hỏi.",
-        "muc_luc_bv": "Phần một giới thiệu bài toán và phương pháp SemLoc của bài gốc. Phần hai nêu bốn câu hỏi nghiên cứu và "
+        "muc_luc_bv": "Phần một giới thiệu bài toán và phương pháp SemLoc của bài gốc. Phần hai nêu năm câu hỏi nghiên cứu và "
                       "cách nhóm làm sạch nhãn. Phần ba là cải tiến của nhóm, phương pháp FailLoc, cùng các hướng bổ sung. Phần "
-                      "bốn và năm là thiết kế thực nghiệm và kết quả, theo thứ tự bốn câu hỏi. Cuối cùng là bốn đóng góp.",
+                      "bốn và năm là thiết kế thực nghiệm và kết quả, theo thứ tự năm câu hỏi. Cuối cùng là sáu đóng góp.",
         "bai_toan": "Nhóm chọn Acc@1 và Acc@3 vì lập trình viên thường chỉ đọc vài dòng đầu của danh sách. Khi nhiều dòng hòa "
                     "điểm, nhóm lấy hạng trung bình của cả nhóm hòa, để phương pháp không được lợi nhờ thứ tự dòng trong tệp.",
         "vi_du": "Ví dụ này được dùng xuyên suốt bài: cùng một chương trình, nhóm cho chạy phương pháp SBFL, SemLoc và FailLoc "
@@ -154,9 +164,8 @@ def extra_notes(bd) -> dict:
         "semloc_tong_quan": f"Con số {m('RqOneSemlocClaudeTZeroEightAuthorAllAccOne')}% là của Claude Sonnet 4.6 trên cả 250 "
                             "chương trình. Điểm then chốt của bài gốc là lời khẳng định: thứ hạng được neo vào bằng chứng thực "
                             "thi chứ không phải LLM tự đoán. Toàn bộ đề tài của nhóm kiểm tra lời khẳng định đó.",
-        "cau_hoi": "Mỗi câu hỏi có giả thuyết và điều kiện bác bỏ viết trước khi chạy. Câu hỏi một kiểm tra bài gốc, câu hai so "
-                   "sánh với một mốc đơn giản, câu ba tìm nguyên nhân, câu bốn kiểm tra độ bền. Các trang kết quả phía sau đều "
-                   "ghi rõ trang đó trả lời câu hỏi nào.",
+        "cau_hoi": "Ba giả thuyết kèm điều kiện bác bỏ được viết trước khi chạy trên tập test. Các trang kết quả phía sau "
+                   "đi theo thứ tự RQ1 đến RQ5 và đều ghi rõ trang đó trả lời câu hỏi nào.",
         "nhan_sai": "Nhãn là dòng lỗi chuẩn dùng để chấm điểm. Nếu nhãn nằm trên dòng trống thì không phương pháp nào có thể xếp "
                     "đúng, và mọi so sánh giữa các phương pháp đều bị nhiễu. Vì vậy trước khi so sánh, nhóm phải kiểm tra lại "
                     "nhãn.",

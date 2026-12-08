@@ -110,9 +110,16 @@ khi có cảnh báo đúng dòng lỗi chuẩn, và số trúng được so vớ
 \section{Thiết lập thực nghiệm và kiểm định thống kê}
 \label{sec:thiet-lap}\label{sec:audit-phan-ra}
 
-Mô hình chính là Gemini 3.8 Flash; RQ4 thêm GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b, Gemini 3.5 Flash-Lite và DeepSeek V4.1 Flash trên
+Mô hình chính là Gemini 3.8 Flash; RQ5 thêm GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b, Gemini 3.5 Flash-Lite và DeepSeek V4.1 Flash trên
 một tập con cố định 50 chương trình của tập test (\ParetoSemlocGeminiThreeEightFlashN{} trên nhãn đã chuẩn hóa). SemLoc chạy ở $T = \ConstTemperature$ như bài báo; mọi lượt gọi LLM được ghi nhật ký
-và lưu đệm nên phát lại được. Mỗi cấu hình có LLM chạy 3 lần, chỉ dùng lượt qua kiểm tra sức khỏe: mọi lượt gọi LLM trong lần
+và lưu đệm nên phát lại được. Các lượt gọi diễn ra từ 08/11 đến 03/12/2026 qua một cổng tương thích OpenAI tự dựng
+(CLIProxyAPI) dùng tài khoản đăng ký, không qua API trả phí của nhà cung cấp: Gemini 3.8 Flash (mã yêu cầu
+\texttt{gemini-3.8-flash-high}, mã phục vụ \texttt{gemini-3.8-flash-n}; các lượt cuối ngày 02/12 dùng tên mới
+\texttt{gemini-3.8-flash-tiered}), Gemini 3.5 Flash-Lite và gpt-oss-120b qua Google Antigravity; Claude Sonnet 5.5 và Claude Sonnet 4.6 qua
+tài khoản Claude; GPT-6 luna qua ChatGPT Codex và, với FailLoc, qua OpenAI API; DeepSeek V4.1 Flash qua các cổng miễn phí
+tương thích OpenAI. Cổng ghi lại mô hình thực sự phục vụ từng lượt gọi, lượt chạy nào bị phục vụ bằng mô hình khác thì bị
+loại. Người khác không gọi lại được theo cùng đường này, và đường này có thể trái điều khoản của một số nhà cung cấp; thay
+vào đó, mọi con số đều tính lại được không cần mạng từ bộ đệm câu trả lời và nhật ký đã công bố. Mỗi cấu hình có LLM chạy 3 lần, chỉ dùng lượt qua kiểm tra sức khỏe: mọi lượt gọi LLM trong lần
 chạy cuối của quy trình đều thành công và không có lỗi ở bước kiểm chứng phản thực tế. Với DeepSeek miễn phí, một số lượt
 gọi lỗi 503/429; sau khi gọi lại thành công, SemLoc không hỏi lại các câu nằm trên nhánh lỗi nên các lượt đó không bị tính. Kết quả là trung bình $\pm$ độ lệch chuẩn qua 3 lần; so sánh cặp dùng
 $\Delta$ kèm khoảng tin cậy bootstrap theo cụm, McNemar và Wilcoxon (xem dưới). Chi phí đo bằng số lượt

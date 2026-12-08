@@ -31,6 +31,7 @@ $PY scripts/pav_eval.py select > /dev/null
 $PY scripts/pav_eval.py apply test > /dev/null
 $PY scripts/rq3_families.py > /dev/null
 PYTHONPATH=scripts $PY scripts/rq3_families_ci.py > /dev/null
+PYTHONPATH=scripts $PY scripts/rq1_rerun_gap.py > /dev/null   # needs runs/replay_pubconstraints_dev (build once: --build)
 $PY scripts/rq3_renamed.py > /dev/null
 $PY -W ignore scripts/rq3_bugsinpy.py > /dev/null
 $PY scripts/decompose.py --published --out data/rq_decomposition_published.csv > /dev/null

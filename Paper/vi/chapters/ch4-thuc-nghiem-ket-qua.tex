@@ -5,12 +5,18 @@ Mọi con số trong chương là phần trăm (Acc@$k$) hoặc điểm phần t
 ngoặc vuông là khoảng tin cậy \ConstCiLevel\% bootstrap theo cụm khuôn mẫu, không hiệu chỉnh đa so sánh. Trừ khi ghi
 khác, kết quả là của Gemini 3.8 Flash, ba lần chạy, trên tập test.
 
-\section{RQ1 -- Tái hiện và kiểm tra cách đánh giá}
+\section{Kiểm toán SemLoc và bộ nhãn (RQ1, RQ2)}
 \label{sec:rq1}
 
 \textbf{Tái hiện và cách chấm.} Tính lại từ nhật ký công bố khớp cả 13 cấu hình của SemLoc; \emph{chạy lại} với Claude
 Sonnet 4.6 trên tập dev thì không (Acc@1 \RepClaudeDevRerunAccOne\% so với \RepClaudeDevPublishedAccOne\%, Acc@3
-\RepClaudeDevRerunAccThree\% so với \RepClaudeDevPublishedAccThree\%). Mã chấm điểm công bố cho gỡ lỗi chia đôi \RqOneDdAuthorAllAccOne\% (bài báo ghi 0, chấm công bằng
+\RepClaudeDevRerunAccThree\% so với \RepClaudeDevPublishedAccThree\%). Chạy lại chính các ràng buộc tác giả đã công bố trên
+benchmark đã công bố, không gọi LLM, tách được khoảng cách Acc@3: chỉ riêng bước này đã đưa Acc@3 xuống
+\GapReplaySemlocAccThree\%, phần còn lại do LLM sinh ràng buộc khác. Nhật ký ghi \GapPublishedSemlocFailingTests{} kiểm thử
+thất bại trên các chương trình này, benchmark đã công bố chỉ có \GapReplaySemlocFailingTests: \GapExtraFailuresAllFailingTests{}
+kiểm thử ở \GapExtraFailuresAllN{} chương trình thất bại trong nhật ký nhưng đạt trên mã đã công bố
+(\GapExtraFailuresDidNotRaiseFailingTests{} trong số đó do một bước kiểm tra đầu vào không ném lỗi), nên nhiều khả năng nhật
+ký được tạo trên một phiên bản chương trình cũ hơn; ít kiểm thử thất bại hơn thì phổ vi phạm có ít thông tin hơn. Mã chấm điểm công bố cho gỡ lỗi chia đôi \RqOneDdAuthorAllAccOne\% (bài báo ghi 0, chấm công bằng
 cho \RqOneDdFairAllAccOne\%) và đánh giá thấp SBFL (Ochiai) ở top-5 (\RqOneSbflOchiaiAuthorAllAccFive\% so với
 \RqOneSbflOchiaiFairAllAccFive\% khi dùng hạng trung bình). SemLoc gần như không đổi khi chấm công bằng, nhưng bỏ
 \emph{điểm thưởng cho dòng LLM tự đoán} (bài báo chỉ nêu trong bảng ablation, không mô tả trong phương pháp) làm Acc@1 đi từ
@@ -20,24 +26,6 @@ cho \RqOneDdFairAllAccOne\%) và đánh giá thấp SBFL (Ochiai) ở top-5 (\Rq
 \textbf{Kiểm chứng phản thực tế và lỗi gói mã.} Kết quả vá thử được tính nhưng \emph{không dùng để xếp hạng}: thứ hạng có
 và không có bước này trùng nhau ở cả 250 chương trình, dù nó chiếm \CostCfSharePct\% lượt gọi LLM của SemLoc. Bộ chạy
 BugsInPy công bố báo hạng của chính dòng LLM đoán và để lại \texttt{.pyc} của bản đã vá; nhóm đã khắc phục cả hai.
-
-\textbf{Chất lượng nhãn.} Hình~\ref{fig:nhan-goc} cho thấy trên \LabaudAllN{} chương trình chỉ \LabaudAllSame{} nhãn
-giữ nguyên, \LabaudAllExtended{} nhãn được thêm một dòng và \LabaudAllMoved{} nhãn bị dời (dòng trống \LabaudAllBlank,
-dòng không phải mã \LabaudAllNonCode, lệch một dòng \LabaudAllOffByOne, xa hơn \LabaudAllFarther). Duyệt mù ủng hộ các
-lần dời: trong \BlindBlindAllNReviewed{} câu trả lời mù, \BlindBlindAllMatchReviewed{} trùng nhãn đã rà soát và chỉ
-\BlindBlindAllMatchOriginal{} trùng nhãn gốc. Chỗ khó nhất là lỗi thiếu câu lệnh (\BlindBlindKeptMatchReviewed{}/\BlindBlindKeptNReviewed{} ở nhóm nhãn giữ
-nguyên), nơi nhãn cấp dòng vốn mơ hồ.
-
-\begin{figure}[H]
-\centering
-\includegraphics{../generated/vi/fig_label_flow.pdf}
-\caption{Nhãn gốc của 250 chương trình so với nhãn đã rà soát: giữ nguyên, thêm dòng thứ hai (lỗi trải hai dòng), hoặc bị dời (dòng trống, dòng không phải mã, lệch một dòng, lệch từ hai dòng trở lên)}
-\label{fig:nhan-goc}
-\end{figure}
-
-Nhãn lệch có thể đã có lợi cho SemLoc, vốn xếp nhiều dòng liền nhau: hơn LLM-Direct ở Acc@3 trên nhãn gốc
-(\RqTwoOriginalAllSemlocAccThreeMean\% so với \RqTwoOriginalAllLlmDirectAccThreeMean\%) nhưng ngang trên nhãn đã rà soát
-($\Delta$ \RqTwoReviewedAllLlmDirectDAccThree{} [\RqTwoReviewedAllLlmDirectDAccThreeLo; \RqTwoReviewedAllLlmDirectDAccThreeHi]).
 
 \label{sec:overclaim}%
 Bài báo SemLoc có những chỗ \emph{diễn giải vượt bằng chứng}: khẳng định mạnh hơn mức dữ liệu của chính nó cho phép.
@@ -68,8 +56,48 @@ Kết quả báo cáo từ một lần chạy &
 \end{tabularx}}
 \end{table}
 
-\section{RQ2 -- Một prompt có kiểm thử thất bại so với quy trình nhiều bước}
+\subsection{RQ2 -- Tính hợp lệ của nhãn}
 \label{sec:rq2}
+
+Hình~\ref{fig:nhan-goc} cho thấy trên \LabaudAllN{} chương trình chỉ \LabaudAllSame{} nhãn
+giữ nguyên, \LabaudAllExtended{} nhãn được thêm một dòng và \LabaudAllMoved{} nhãn bị dời (dòng trống \LabaudAllBlank,
+dòng không phải mã \LabaudAllNonCode, lệch một dòng \LabaudAllOffByOne, xa hơn \LabaudAllFarther). Duyệt mù ủng hộ các
+lần dời: trong \BlindBlindAllNReviewed{} câu trả lời mù, \BlindBlindAllMatchReviewed{} trùng nhãn đã rà soát và chỉ
+\BlindBlindAllMatchOriginal{} trùng nhãn gốc. Chỗ khó nhất là lỗi thiếu câu lệnh (\BlindBlindKeptMatchReviewed{}/\BlindBlindKeptNReviewed{} ở nhóm nhãn giữ
+nguyên), nơi nhãn cấp dòng vốn mơ hồ.
+
+\begin{figure}[H]
+\centering
+\includegraphics{../generated/vi/fig_label_flow.pdf}
+\caption{Nhãn gốc của 250 chương trình so với nhãn đã rà soát: giữ nguyên, thêm dòng thứ hai (lỗi trải hai dòng), hoặc bị dời (dòng trống, dòng không phải mã, lệch một dòng, lệch từ hai dòng trở lên)}
+\label{fig:nhan-goc}
+\end{figure}
+
+Nhãn lệch có thể đã có lợi cho SemLoc, vốn xếp nhiều dòng liền nhau: hơn LLM-Direct ở Acc@3 trên nhãn gốc
+(\RqTwoOriginalAllSemlocAccThreeMean\% so với \RqTwoOriginalAllLlmDirectAccThreeMean\%) nhưng ngang trên nhãn đã rà soát
+($\Delta$ \RqTwoReviewedAllLlmDirectDAccThree{} [\RqTwoReviewedAllLlmDirectDAccThreeLo; \RqTwoReviewedAllLlmDirectDAccThreeHi]).
+
+\section{Bằng chứng, mốc đơn giản và tín hiệu (RQ3, RQ4)}
+\label{sec:rq3}
+
+\subsection{RQ3 -- Bằng chứng hay phỏng đoán}
+
+\label{sec:phan-ra}%
+Phân rã Shapley theo từng chương trình tách tín hiệu dòng đoán khỏi phổ vi phạm để kiểm giả thuyết H1. Vì điểm thưởng lớn hơn mọi điểm ràng buộc, \textbf{hạng 1 của SemLoc là ``guessed'' theo thiết kế}
+(Hình~\ref{fig:phan-ra}): riêng dòng đoán và SemLoc cùng đạt Acc@1 \RqTwoRepairedAllSemlocAccOneMean\% trên bộ đã chuẩn
+hóa, riêng phổ đạt \RqTwoRepairedAllSemlocNoPriorAccOneMean\%. Ở top-3 phổ có tác dụng thật (riêng phổ
+\RqTwoRepairedAllSemlocNoPriorAccThreeMean\%, cả hai \RqTwoRepairedAllSemlocAccThreeMean\%), nhưng FailLoc đạt top-3 cao
+hơn mà không cần phổ. Riêng phổ đạt Acc@1 thấp hơn SemLoc, nên giả thuyết H1 không bị bác bỏ.
+
+\begin{figure}[H]
+\centering
+\includegraphics{../generated/vi/fig_decomposition.pdf}
+\caption{Phân rã Shapley độ chính xác của SemLoc (tập test, ba lần chạy Gemini 3.8 Flash) thành phần do dòng LLM đoán và phần do phổ vi phạm}
+\label{fig:phan-ra}
+\end{figure}
+
+\subsection{RQ4 -- Một prompt có kiểm thử thất bại làm mốc}
+\label{sec:rq4}
 \label{sec:failloc-vs-semloc}
 
 \textbf{FailLoc} thắng SemLoc ở Acc@1 trên cả ba bộ nhãn (Bảng~\ref{tab:ket-qua-chinh}, Hình~\ref{fig:ket-qua-chinh}):
@@ -123,11 +151,6 @@ phụ \emph{Acc@1 nới lỏng} (đặt ra sau khi thấy kết quả) chấp nh
 kết luận không đổi: FailLoc vẫn hơn SemLoc \RqtolRepairedLlmTestsDAccOneTol{} [\RqtolRepairedLlmTestsDAccOneTolLo;
 \RqtolRepairedLlmTestsDAccOneTolHi] điểm.
 
-\section{RQ3 -- FailLoc thắng nhờ đâu?}
-\label{sec:rq3}
-
-\subsection{Tín hiệu nào tạo ra khác biệt}
-
 \textbf{Kiểm thử thất bại} là tín hiệu chính (Hình~\ref{fig:ablation}): so với LLM-Direct nó thay đổi Acc@3
 \AblRepairedAllTestsEffectDAccThree{} [\AblRepairedAllTestsEffectDAccThreeLo; \AblRepairedAllTestsEffectDAccThreeHi]
 điểm trên bộ đã chuẩn hóa. \textbf{Độ phủ từng dòng} không giúp: FailLoc+Cov thay đổi Acc@3
@@ -155,23 +178,10 @@ BugsInPy, nơi tên kiểm thử chung chung, dòng thông báo lỗi mới là 
 \input{../generated/vi/rq_inputs}
 \end{table}
 
-\label{sec:phan-ra}%
-Ở phía SemLoc, phân rã Shapley tách tín hiệu dòng đoán khỏi phổ vi phạm để kiểm giả thuyết H1. Vì điểm thưởng lớn hơn mọi điểm ràng buộc, \textbf{hạng 1 của SemLoc là ``guessed'' theo thiết kế}
-(Hình~\ref{fig:phan-ra}): riêng dòng đoán và SemLoc cùng đạt Acc@1 \RqTwoRepairedAllSemlocAccOneMean\% trên bộ đã chuẩn
-hóa, riêng phổ đạt \RqTwoRepairedAllSemlocNoPriorAccOneMean\%. Ở top-3 phổ có tác dụng thật (riêng phổ
-\RqTwoRepairedAllSemlocNoPriorAccThreeMean\%, cả hai \RqTwoRepairedAllSemlocAccThreeMean\%), nhưng FailLoc đạt top-3 cao
-hơn mà không cần phổ. Riêng phổ đạt Acc@1 thấp hơn SemLoc, nên giả thuyết H1 không bị bác bỏ.
+\section{Kiểm thử làm trọng tài và độ bền (RQ5)}
+\label{sec:rq5}
 
-\begin{figure}[H]
-\centering
-\includegraphics{../generated/vi/fig_decomposition.pdf}
-\caption{Phân rã Shapley độ chính xác của SemLoc (tập test, ba lần chạy Gemini 3.8 Flash) thành phần do dòng LLM đoán và phần do phổ vi phạm}
-\label{fig:phan-ra}
-\end{figure}
-
-\subsection{Các cách bổ sung không thu hẹp được khoảng cách với FailLoc}
-
-Hình~\ref{fig:bo-sung} đặt các cách bổ sung cạnh nhau. CovGate (phá hòa bằng Ochiai) thay đổi Acc@3 của SemLoc
+\textbf{Kiểm thử làm trọng tài.} Hình~\ref{fig:bo-sung} đặt các cách bổ sung cạnh nhau. CovGate (phá hòa bằng Ochiai) thay đổi Acc@3 của SemLoc
 \RqTwoRepairedAllCovgateDAccThree{} [\RqTwoRepairedAllCovgateDAccThreeLo; \RqTwoRepairedAllCovgateDAccThreeHi] điểm và không
 đổi Acc@1. FailLoc+Verify được báo qua hai cấu hình:
 \emph{FailLoc+MinFix} kiểm hai dòng đầu và chỉ nhận bản sửa một token (cấu hình có Acc@1 cao nhất trên tập dev),
@@ -196,10 +206,7 @@ gần như không chỉ ra dòng lỗi: Ruff (mọi luật) trúng \StatReviewed
 \label{fig:bo-sung}
 \end{figure}
 
-\section{RQ4 -- Độ bền}
-\label{sec:rq4}
-
-Hình~\ref{fig:rq3} tóm tắt ba thí nghiệm. \textbf{(a) Lỗi thật BugsInPy} (31 lỗi youtube-dl): Acc@1 của SemLoc chính là
+\textbf{Độ bền.} Hình~\ref{fig:rq3} tóm tắt ba thí nghiệm. \textbf{(a) Lỗi thật BugsInPy} (31 lỗi youtube-dl): Acc@1 của SemLoc chính là
 của dòng đoán (\BipAllLlmGuessAccOneMean\%), riêng phổ chỉ \BipAllSemlocSpectrumAccOneMean\%, gần SBFL (Ochiai,
 \BipAllSbflOchiaiAccOneMean\%); FailLoc cũng thắng SemLoc trên lỗi thật: Acc@1 \BipAllLlmTestsAccOneMean\% so với
 \BipAllSemlocPriorAccOneMean\% ($\Delta$ \BipAllLlmTestsDAccOne{} điểm, khoảng tin cậy [\BipAllLlmTestsDAccOneLo;
@@ -292,7 +299,7 @@ thân khối hoặc khối lỗi nhiều dòng. Điều còn thiếu là cách �
 
 \textbf{Kiểm thử đủ để gợi ý lỗi nhưng quá yếu để làm trọng tài.} Bằng chứng thực thi có ích ở top-3
 (\FailRescuedBySpectrumN{} chương trình được phổ cứu, \FailCoverageOnlyWinsN{} chương trình SemLoc trượt nhưng FailLoc+Cov trúng), và
-phần có ích là kiểm thử thất bại chứ không phải độ phủ (mục~\ref{sec:rq3}). Nhưng ba hiện tượng có chung một tiêu chí: bước vá thử của SemLoc
+phần có ích là kiểm thử thất bại chứ không phải độ phủ (mục~\ref{sec:rq4}). Nhưng ba hiện tượng có chung một tiêu chí: bước vá thử của SemLoc
 không đổi thứ hạng nào, bộ phán định dời \ReviewCorrectedOverturnedN{} nhãn tới dòng bị vòng rà soát bác, và FailLoc+Verify
 không cải thiện bước đề xuất. Tiêu chí đó là \emph{một bản sửa nhỏ tại dòng này làm mọi kiểm thử đạt}. Với
 khoảng mười kiểm thử mỗi chương trình, tiêu chí này thỏa ở \PavmechReviewedOtherLineFixable\% lần thử tại các dòng ứng
@@ -302,4 +309,4 @@ viên không có lỗi (tập dev, nhãn đã rà soát), thường bằng cách
 để \emph{gợi ý} lỗi ở đâu nhưng quá yếu để \emph{chứng minh} lỗi ở đâu.
 
 \textbf{Bộ dữ liệu bão hòa.} Trên nhãn đã rà soát, FailLoc đạt Acc@3 \RqTwoReviewedAllLlmTestsAccThreeMean\%: hàm ngắn,
-lỗi nhỏ, tên kiểm thử nói gần như thẳng ý định bị vi phạm; trên 31 lỗi thật (mục~\ref{sec:rq4}) một prompt đã đạt Acc@3 \BipAllLlmTestsAccThreeMean\%, nên lỗi thật cũng chưa cho thấy cần pipeline phức tạp hơn.
+lỗi nhỏ, tên kiểm thử nói gần như thẳng ý định bị vi phạm; trên 31 lỗi thật (mục~\ref{sec:rq5}) một prompt đã đạt Acc@3 \BipAllLlmTestsAccThreeMean\%, nên lỗi thật cũng chưa cho thấy cần pipeline phức tạp hơn.

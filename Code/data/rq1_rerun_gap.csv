@@ -1,0 +1,11 @@
+source,method,n,failing_tests,acc1,acc3,acc5
+published,semloc,50,219,0.36,0.68,0.78
+published,semloc_no_prior,50,219,0.26,0.6,0.72
+replay,semloc,50,175,0.36,0.54,0.66
+replay,semloc_no_prior,50,175,0.14,0.42,0.56
+rerun,semloc,50,175,0.32,0.44,0.58
+rerun,semloc_no_prior,50,175,0.1,0.32,0.46
+extra_failures,all,28,44,,,
+extra_failures,did_not_raise,21,24,,,
+extra_failures,assertion,7,12,,,
+extra_failures,error,3,8,,,

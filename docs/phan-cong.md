@@ -1,21 +1,21 @@
 # Thành viên và phân công công việc (nhóm M9)
 
 Đề tài 02-KH: phát hiện lỗi và định vị lỗi, hướng nghiên cứu khoa học.
-Nhóm trưởng: **Doãn Văn An** (20252778M), đầu mối liên hệ với giảng viên và người giữ kho mã của nhóm.
+Nhóm trưởng: **Doãn Văn An**, đầu mối liên hệ với giảng viên và người giữ kho mã của nhóm.
 
 Đây là nguồn duy nhất về thành viên và phân công; từ 18/11/2026 báo cáo và slide không chép lại phần này.
 
 ## Thành viên
 
-| STT | Họ và tên | MSHV | Vai trò chính |
-|---|---|---|---|
-| 1 | Doãn Văn An | 20252778M | Nhóm trưởng; điều phối, hạ tầng thực nghiệm, phương pháp và viết bài |
-| 2 | Tạ Công Nam | 20252640M | Bộ nhãn và duyệt nhãn; phân tích kết quả |
-| 3 | Nguyễn Hoàng Hải | 20252583M | Tổng quan tài liệu và bộ từ khóa |
-| 4 | Đỗ Xuân Tráng | 20252774M | Lỗi thật BugsInPy (RQ4) |
-| 5 | Hoàng Trung Kiên | 20251333M | Biến thể đổi tên và các họ mô hình (RQ4) |
-| 6 | Mai Văn Tùng | 20252788M | Slide |
-| 7 | Nguyễn Đức Tùng | 20252772M | Công cụ phân tích tĩnh; kiểm tra số liệu |
+| STT | Họ và tên | Vai trò chính |
+|---|---|---|
+| 1 | Doãn Văn An | Nhóm trưởng; điều phối, hạ tầng thực nghiệm, phương pháp và viết bài |
+| 2 | Tạ Công Nam | Bộ nhãn và duyệt nhãn; phân tích kết quả |
+| 3 | Nguyễn Hoàng Hải | Tổng quan tài liệu và bộ từ khóa |
+| 4 | Đỗ Xuân Tráng | Lỗi thật BugsInPy (RQ4) |
+| 5 | Hoàng Trung Kiên | Biến thể đổi tên và các họ mô hình (RQ4) |
+| 6 | Mai Văn Tùng | Slide |
+| 7 | Nguyễn Đức Tùng | Công cụ phân tích tĩnh; kiểm tra số liệu |
 
 ## Phân công theo mảng việc
 

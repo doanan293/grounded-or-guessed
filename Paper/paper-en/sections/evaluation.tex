@@ -19,11 +19,17 @@ template clusters (\ConstBootstrapDraws{} draws) after averaging each program ov
 McNemar test and a matched-pairs rank-biserial effect size on reciprocal rank (artifact). We report about
 thirty such comparisons without multiplicity correction and read single intervals near zero with caution.
 
-\subsection{RQ1: Reproduction and evaluation audit}
+\subsection{RQ1: Reproduction and transparency}
+\label{sec:rq1}
 Recomputing from the released logs reproduces all 13 published configurations exactly. Re-executing SemLoc with the
 paper's own model on the dev split does not: Acc@1 \RepClaudeDevRerunAccOne\% and Acc@3 \RepClaudeDevRerunAccThree\%
-against \RepClaudeDevPublishedAccOne\% and \RepClaudeDevPublishedAccThree\% in the logs for the same programs; the
-re-executed constraints are violated in failing tests less often, which we could not trace to our infrastructure.
+against \RepClaudeDevPublishedAccOne\% and \RepClaudeDevPublishedAccThree\% in the logs for the same programs. Re-executing the
+authors' \emph{own} released constraints on the released benchmark, with no LLM call, splits the Acc@3 gap: it already falls
+to \GapReplaySemlocAccThree\%, and the new LLM sample accounts for the rest. The logs record \GapPublishedSemlocFailingTests{}
+failing tests on these programs, the released benchmark \GapReplaySemlocFailingTests: \GapExtraFailuresAllFailingTests{}
+tests in \GapExtraFailuresAllN{} programs fail in the logs but pass on the released code (\GapExtraFailuresDidNotRaiseFailingTests{}
+of them because an input check did not raise), so the logs were most likely produced on an earlier version of the
+programs. Fewer failing tests give the spectrum less to work with.
 
 Table~\ref{tab:rq1} shows how scoring matters. The released scoring script credits delta debugging with
 \RqOneDdAuthorAllAccOne\% (any hit counts as rank one), although the paper reports zero and fair scoring gives
@@ -45,6 +51,8 @@ its patch-and-restore step leaves stale bytecode that can hide the bug in the ne
 \resizebox{\columnwidth}{!}{\input{../generated/rq1_audit}}
 \end{table}
 
+\subsection{RQ2: Label validity}
+\label{sec:rq2}
 Table~\ref{tab:labaud} compares the original labels with the reviewed ones: only \LabaudAllSame{} are
 unchanged, \LabaudAllExtended{} keep the line and gain a second one, and \LabaudAllMoved{} move: \LabaudAllBlank{} from a
 blank line, \LabaudAllNonCode{} from a log call, \texttt{def} header or comment, \LabaudAllOffByOne{} by one line and
@@ -78,7 +86,28 @@ line off.
 \input{../generated/rq_label_audit}
 \end{table}
 
-\subsection{RQ2: Does the simple prompt beat the pipeline?}
+\subsection{RQ3: Grounded or guessed}
+\label{sec:rq3}
+Because the bonus exceeds any spectrum score, adding the spectrum to the guess cannot change
+the first line: guess only, and SemLoc, both reach \RqTwoRepairedAllSemlocAccOneMean\% Acc@1 (repaired), while spectrum only
+reaches \RqTwoRepairedAllSemlocNoPriorAccOneMean\%; on the reviewed labels the figures are
+\RqTwoReviewedAllSemlocAccOneMean\% and \RqTwoReviewedAllSemlocNoPriorAccOneMean\%. The Shapley value of the spectrum at
+Acc@1 (\DecSemlocRepairedAllAccOnePhiSpectrum, Table~\ref{tab:dec}) is credit for what the spectrum would achieve without
+the guess, not a contribution to SemLoc's top line. At Acc@3 the spectrum matters: the guess alone stays at
+\RqTwoRepairedAllSemlocAccOneMean\% and together they reach \RqTwoRepairedAllSemlocAccThreeMean\%, but the single prompt reaches
+higher without it. On the authors' logs (Claude) the split is \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOneFull{} =
+\PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiGuess{} + \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiSpectrum.
+
+\begin{table}[!t]
+\centering
+\caption{Shapley split of SemLoc's accuracy (our runs, three repeats; template-cluster CIs). Upper block: the game whose
+total is SemLoc as released; lower block: all four signals (a different system).}
+\label{tab:dec}
+\resizebox{\columnwidth}{!}{\input{../generated/rq_decomposition_ours}}
+\end{table}
+
+\subsection{RQ4: The simple baseline and its signals}
+\label{sec:rq4}
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{../generated/fig_rq2_main.pdf}
@@ -121,7 +150,6 @@ labeled line (header and first body line). This lifts Acc@1 on the repaired labe
 original labels), a narrower margin than under exact matching; LLM-Direct ties SemLoc
 (\RqtolRepairedLlmDirectDAccOneTol{} [\RqtolRepairedLlmDirectDAccOneTolLo, \RqtolRepairedLlmDirectDAccOneTolHi]).
 
-\subsection{RQ3: Why does it win?}
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{../generated/fig_ablation.pdf}
@@ -150,7 +178,21 @@ split, three runs).}
 \resizebox{\columnwidth}{!}{\input{../generated/rq_inputs}}
 \end{table}
 
-\textbf{More elaborate additions do not help} (Table~\ref{tab:addons}). CovGate, an Ochiai tie-breaker as selected,
+Fig.~\ref{fig:pareto} places six models on one subset using the single prompt with coverage,
+the variant run on every model: it costs less than SemLoc for all six, and has higher Acc@3 on five; on DeepSeek V4.1 Flash its
+Acc@3 is about two points lower at under half the tokens. These per-model comparisons have no CIs; at Acc@1 GPT-6 luna does not improve.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../generated/pareto.pdf}
+\caption{Cost vs.\ Acc@3 on the same subset (\ParetoSemlocGeminiThreeEightFlashN{} programs, repaired labels); lines join
+the two methods of one model.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{RQ5: Tests as arbiter, and robustness}
+\label{sec:rq5}
+\textbf{Tests as arbiter: more elaborate additions do not help} (Table~\ref{tab:addons}). CovGate, an Ochiai tie-breaker as selected,
 changes SemLoc's Acc@3 by \RqTwoRepairedAllCovgateDAccThree{} [\RqTwoRepairedAllCovgateDAccThreeLo,
 \RqTwoRepairedAllCovgateDAccThreeHi] and leaves Acc@1 unchanged; its other components lower Acc@1 (grounded bonus
 \RqTwoRepairedAllGroundedPriorOnlyDAccOne, counterfactual re-ranking \RqTwoRepairedAllCfRerankDAccOne). We report
@@ -192,37 +234,6 @@ how the code is written, not what it is meant to do.
 \resizebox{\columnwidth}{!}{\input{../generated/rq_static}}
 \end{table}
 
-\textbf{Grounded or guessed.} Because the bonus exceeds any spectrum score, adding the spectrum to the guess cannot change
-the first line: guess only, and SemLoc, both reach \RqTwoRepairedAllSemlocAccOneMean\% Acc@1 (repaired), while spectrum only
-reaches \RqTwoRepairedAllSemlocNoPriorAccOneMean\%; on the reviewed labels the figures are
-\RqTwoReviewedAllSemlocAccOneMean\% and \RqTwoReviewedAllSemlocNoPriorAccOneMean\%. The Shapley value of the spectrum at
-Acc@1 (\DecSemlocRepairedAllAccOnePhiSpectrum, Table~\ref{tab:dec}) is credit for what the spectrum would achieve without
-the guess, not a contribution to SemLoc's top line. At Acc@3 the spectrum matters: the guess alone stays at
-\RqTwoRepairedAllSemlocAccOneMean\% and together they reach \RqTwoRepairedAllSemlocAccThreeMean\%, but the single prompt reaches
-higher without it. On the authors' logs (Claude) the split is \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOneFull{} =
-\PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiGuess{} + \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiSpectrum.
-
-\begin{table}[!t]
-\centering
-\caption{Shapley split of SemLoc's accuracy (our runs, three repeats; template-cluster CIs). Upper block: the game whose
-total is SemLoc as released; lower block: all four signals (a different system).}
-\label{tab:dec}
-\resizebox{\columnwidth}{!}{\input{../generated/rq_decomposition_ours}}
-\end{table}
-
-Fig.~\ref{fig:pareto} places six models on one subset using the single prompt with coverage,
-the variant run on every model: it costs less than SemLoc for all six, and has higher Acc@3 on five; on DeepSeek V4.1 Flash its
-Acc@3 is about two points lower at under half the tokens. These per-model comparisons have no CIs; at Acc@1 GPT-6 luna does not improve.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{../generated/pareto.pdf}
-\caption{Cost vs.\ Acc@3 on the same subset (\ParetoSemlocGeminiThreeEightFlashN{} programs, repaired labels); lines join
-the two methods of one model.}
-\label{fig:pareto}
-\end{figure}
-
-\subsection{RQ4: Robustness}
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{../generated/fig_improvement.pdf}
@@ -230,9 +241,9 @@ the two methods of one model.}
 \label{fig:improvement}
 \end{figure*}
 
-Fig.~\ref{fig:improvement} summarizes FailLoc against SemLoc across label sets and on real bugs.
+\textbf{Robustness.} Fig.~\ref{fig:improvement} summarizes FailLoc against SemLoc across label sets and on real bugs.
 
-On the 31 youtube-dl bugs (RQ4a, Table~\ref{tab:bip}), SemLoc's top-1 is the guess by construction, and the
+On the 31 youtube-dl bugs (RQ5a, Table~\ref{tab:bip}), SemLoc's top-1 is the guess by construction, and the
 guess's Acc@1 (\BipAllLlmGuessAccOneMean\%) is SemLoc's; the spectrum alone places \BipAllSemlocSpectrumAccOneMean\% first,
 close to SBFL (\BipAllSbflOchiaiAccOneMean\%). FailLoc beats SemLoc on real bugs as well: Acc@1
 \BipAllLlmTestsAccOneMean\% vs.\ \BipAllSemlocPriorAccOneMean\% ($\Delta$ \BipAllLlmTestsDAccOne{} points, CI
@@ -245,12 +256,12 @@ i.e., that of the LLM's guess.
 
 \begin{table*}[!t]
 \centering
-\caption{RQ4a: 31 youtube-dl bugs (BugsInPy), three repeats}
+\caption{RQ5a: 31 youtube-dl bugs (BugsInPy), three repeats}
 \label{tab:bip}
 \resizebox{0.8\textwidth}{!}{\input{../generated/rq3_bugsinpy}}
 \end{table*}
 
-Pairing each program with its renamed copy (RQ4b, Table~\ref{tab:ren}; Gemini 3.8 Flash only), the
+Pairing each program with its renamed copy (RQ5b, Table~\ref{tab:ren}; Gemini 3.8 Flash only), the
 guess shows no detectable change (Acc@1 $\Delta$ \RenRepairedLlmGuessDAccOne{} [\RenRepairedLlmGuessDAccOneLo,
 \RenRepairedLlmGuessDAccOneHi]), so we see no sign that the model guesses from memorized names. The constraint spectrum
 needs meaningful names: without the bonus, Acc@3 changes by \RenRepairedSemlocNoPriorDAccThree{} points. The single prompt
@@ -261,12 +272,12 @@ leaves test names intact, so they still state the intent.
 
 \begin{table*}[!t]
 \centering
-\caption{RQ4b: original vs.\ identifier-renamed programs (repaired labels, three paired repeats)}
+\caption{RQ5b: original vs.\ identifier-renamed programs (repaired labels, three paired repeats)}
 \label{tab:ren}
 \resizebox{0.8\textwidth}{!}{\input{../generated/rq3_renamed}}
 \end{table*}
 
-Across model families on the subset (RQ4c, Table~\ref{tab:fam}; paired differences with template-cluster bootstrap CIs over the subset's programs), every model leans on the guess: without the bonus,
+Across model families on the subset (RQ5c, Table~\ref{tab:fam}; paired differences with template-cluster bootstrap CIs over the subset's programs), every model leans on the guess: without the bonus,
 SemLoc's Acc@1 falls on all six, by 21 to 35 points (Gemini 3.8 Flash from
 \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% to \FamRepairedGeminiThreeEightFlashSemlocNoPriorAccOneMean\%, GPT-6
 luna from \FamRepairedGptSixLunaSemlocAccOneMean\% to \FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%): with any of the six models, SemLoc's first line comes from the guess. FailLoc clearly beats SemLoc at Acc@1 on four of six models (e.g.\ Claude
@@ -288,12 +299,12 @@ FailLoc+Cov run through the same API returned full lists and matched the Codex r
 
 \begin{table}[!t]
 \centering
-\caption{RQ4c: six models on the same subset (repaired labels, three repeats; CIs of the paired differences in the text)}
+\caption{RQ5c: six models on the same subset (repaired labels, three repeats; CIs of the paired differences in the text)}
 \label{tab:fam}
 \resizebox{\columnwidth}{!}{\input{../generated/rq3_families}}
 \end{table}
 
-On all three label sets (RQ4d) the single prompt beats SemLoc at Acc@1 (Table~\ref{tab:main}), adding
+On all three label sets (RQ2) the single prompt beats SemLoc at Acc@1 (Table~\ref{tab:main}), adding
 coverage does not help at Acc@3 and lowers Acc@1 (Fig.~\ref{fig:ablation}), and removing the bonus lowers SemLoc's Acc@1.
 At Acc@1 and Acc@3 the only comparison that flips with the labels is SemLoc vs.\ LLM-Direct at Acc@3, on the
 LLM-suggested reviewed labels; at Acc@5, SemLoc leads FailLoc on the original labels.

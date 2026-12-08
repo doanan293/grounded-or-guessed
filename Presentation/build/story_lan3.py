@@ -5,7 +5,7 @@ vs. error lines), the Shapley split and its result, and the progress table.
 Most pages are built in story_lan2; this module builds the agenda, the recap, the test-information page and the
 progress table."""
 import viz
-from story_common import ROOT, _csv, _note, _title, band, progress_rows
+from story_common import rqs, ROOT, _csv, _note, _title, band, progress_rows
 from viz import GREY, NAVY, ORANGE, RED, _p, _r
 
 LAN3 = [("slide_01.svg", 1), ("muc_luc_3.svg", 22), ("bai_toan.svg", 22), ("nhac_lai_3.svg", 22),
@@ -63,7 +63,7 @@ def pages(bd) -> None:
     # what the failing tests contribute: their names, their first error lines, or both
     d = inputs()
     _title(bd, "thong_tin_test.svg", "Tên test hay thông báo lỗi: lỗi thật cần thông báo lỗi")
-    band(bd, "thong_tin_test.svg", 5, rq="RQ3")
+    band(bd, "thong_tin_test.svg", 5, rq=rqs(bd, "RQ3", "RQ4"))
     panels = [("SemFault-250 (nhãn đã chuẩn hóa)", "semfault", "repaired"), ("BugsInPy (31 lỗi thật)", "bugsinpy", "all")]
     bd.A("thong_tin_test.svg", viz.small_multiples(
         "tin-test", 30, 92, [(lab, key == "err") for key, lab, _ in CELLS],

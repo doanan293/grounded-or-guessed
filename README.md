@@ -4,10 +4,11 @@
 
 When tests fail, developers increasingly hand the failure to an LLM and ask where the bug is. Research tools propose far more elaborate pipelines that claim to ground the model's reasoning in execution. We test that claim on SemLoc (Yang et al., arXiv:2603.29109) and compare it with the everyday practice:
 
-- **Reproduction and evaluation audit (RQ1).** We recompute every published configuration from the authors' logs, score it the authors' way and a fair way, ablate details found only in the code, and check the benchmark's labels (by execution, then by an LLM pre-review and a team review).
-- **Comparison (RQ2).** One prompt with the failing tests vs. the pipeline, and what each costs.
-- **Why the simple prompt wins (RQ3).** An ablation separating failing tests from per-line coverage; more elaborate additions (CovGate on SemLoc, propose-and-verify with test-passing patches, voting); static analysis (ruff, pyrefly).
-- **Robustness (RQ4).** Real bugs (BugsInPy), identifier-renamed programs, six model families, and three label sets (original, execution-repaired, reviewed).
+- **Reproduction and transparency (RQ1).** We recompute every published configuration from the authors' logs, score it the authors' way and a fair way, ablate details found only in the code, and trace why a re-execution does not match the logs.
+- **Label validity (RQ2).** We check the benchmark's labels by execution, then by an LLM pre-review, a team review and a blind round, and release two label sets.
+- **Grounded or guessed (RQ3).** A per-program Shapley decomposition splits SemLoc's accuracy into the LLM's guess and the execution evidence.
+- **Simple baseline and signals (RQ4).** One prompt with the failing tests vs. the pipeline, what each costs, and which signal matters (failing tests, test names, error messages, per-line coverage).
+- **Tests as arbiter, and robustness (RQ5).** Propose-and-verify with test-passing patches, voting, CovGate, static analysis; real bugs (BugsInPy), identifier-renamed programs, six model families.
 
 ## Findings
 

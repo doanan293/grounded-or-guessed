@@ -9,7 +9,7 @@ blend_orders (example 2) runs through SemLoc's steps (on votes_apportion no cons
 import json
 
 import viz
-from story_common import (MAIN, ROOT, _bonus_rows, _card, _csv, _guess_rank1_share, _note, _title, _unbold, band,
+from story_common import (rqs, MAIN, ROOT, _bonus_rows, _card, _csv, _guess_rank1_share, _note, _title, _unbold, band,
                           examples, name, progress_rows)
 from viz import GREY, INK, LAVENDER, MUTED, NAVY, ORANGE, RED, _p, _r, _t
 
@@ -276,6 +276,25 @@ def pages(bd) -> None:
     ])
     _unbold(bd, "cau_hoi.svg", "Một prompt có test fail")
     band(bd, "cau_hoi.svg", 2, content=2)
+    if bd.DECK == "baove":  # the final report asks five questions: redraw the page as five rows
+        bd.E("cau_hoi.svg", {"Bốn câu hỏi nghiên cứu: bằng chứng hay phỏng đoán?": "Năm câu hỏi nghiên cứu: bằng chứng hay phỏng đoán?"})
+        for k in range(2123, 2143):
+            bd.D("cau_hoi.svg", f"shape-{k}")
+        rows = [("RQ1", "Tái hiện, minh bạch", "Kết quả của SemLoc có tính lại được không, lựa chọn cài đặt nào quyết định con số?"),
+                ("RQ2", "Nhãn", "Nhãn dòng lỗi đáng tin đến đâu, nhãn sai đổi thứ hạng các phương pháp thế nào?"),
+                ("RQ3", "Bằng chứng hay đoán", "Độ chính xác của SemLoc đến từ bằng chứng thực thi hay dòng LLM tự đoán?"),
+                ("RQ4", "Mốc đơn giản", "Một prompt có test fail (FailLoc) có đúng ít nhất bằng SemLoc không, nhờ thông tin gì?"),
+                ("RQ5", "Trọng tài, độ bền", "Test có xác nhận được dòng lỗi không; kết luận có giữ trên lỗi thật, mã đổi tên, mô hình khác?")]
+        body = []
+        for i, (k, head, q) in enumerate(rows):
+            y = 104 + i * 76
+            body += [_r(30, y, 900, 64, "#FFFFFF", stroke=LAVENDER, rx=8), _r(30, y, 78, 64, viz.CREAM, stroke=ORANGE, rx=8),
+                     _t(69, y + 39, k, size=19, weight="bold", fill=NAVY, anchor="middle"),
+                     _t(124, y + 27, head, size=15, weight="bold", fill=NAVY)]
+            lines = viz.wrap(q, 790, 15)
+            assert len(lines) == 1, f"cau_hoi {k}: question wraps, shorten it"
+            body.append(_t(124, y + 50, lines[0], size=15))
+        bd.A("cau_hoi.svg", viz._g("nam-rq", 30, 104, 900, 4 * 76 + 64, body))
 
     # 13. the bonus decides rank 1, and the paper does not say so (overclaim)
     share, n_pairs = _guess_rank1_share()
@@ -440,7 +459,7 @@ def pages(bd) -> None:
 
     # 20. main results
     _title(bd, "ket_qua.svg", "Phương pháp FailLoc dẫn đầu Acc@1 và Acc@3 trên cả hai bộ nhãn")
-    band(bd, "ket_qua.svg", 5)
+    band(bd, "ket_qua.svg", 5, rq=rqs(bd, None, "RQ4"))
     widths, row_h, head_h = [180, 100, 100, 115, 115], 50, 56
     grid = [["Phương pháp", "Gốc\nAcc@1", "Gốc\nAcc@3", "Chuẩn hóa\nAcc@1", "Chuẩn hóa\nAcc@3"]]
     grid += [[name(mm)] + [f"{(a1 if k == 1 else a3)(g, mm)}%" for g in ("original", "repaired") for k in (1, 3)] for mm in MAIN]

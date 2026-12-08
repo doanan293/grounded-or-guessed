@@ -1,0 +1,51 @@
+{
+  "title": "Grounded or Guessed: A Reproducibility Study of LLM-Based Semantic Fault Localization (replication package)",
+  "upload_type": "software",
+  "description": "Code, derived data, run outputs, LLM call logs, a replayable LLM response cache, label sets (SemFault-250-repaired and SemFault-250-reviewed) with every reviewer's answer, and an offline Docker image for the study. Every number in the report and paper is generated from these files; Code/REPRODUCE.md maps each table to its script.",
+  "creators": [
+    {
+      "name": "Doãn, Văn An",
+      "affiliation": "Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Tạ, Công Nam",
+      "affiliation": "Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Nguyễn, Hoàng Hải",
+      "affiliation": "Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Đỗ, Xuân Tráng",
+      "affiliation": "Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Hoàng, Trung Kiên",
+      "affiliation": "Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Mai, Văn Tùng",
+      "affiliation": "Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Nguyễn, Đức Tùng",
+      "affiliation": "Hanoi University of Science and Technology"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "fault localization",
+    "large language model",
+    "reproducibility",
+    "SemLoc",
+    "SemFault-250",
+    "benchmark validity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2603.29109",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}

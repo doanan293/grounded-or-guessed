@@ -85,6 +85,9 @@ def all_specs() -> list[Spec]:
                           "renamed_acc3_mean": "pct", **diff, "n": "int"})
     specs += table_specs("fam", DATA / "rq3_families.csv", ["gt", "family", "method"],
                          {"acc1_mean": "pct", "acc3_mean": "pct"}, {"gt": ["repaired"]})
+    if (DATA / "rq1_rerun_gap.csv").exists():
+        specs += table_specs("gap", DATA / "rq1_rerun_gap.csv", ["source", "method"],
+                             {"acc1": "pct", "acc3": "pct", "acc5": "pct", "failing_tests": "int", "n": "int"})
     if (DATA / "rq3_families_ci.csv").exists():
         specs += table_specs("famci", DATA / "rq3_families_ci.csv", ["gt", "family", "a", "b"], diff, {"gt": ["repaired"]})
     specs += table_specs("dec", DATA / "rq_decomposition.csv", ["game", "gt", "subset", "metric"],
