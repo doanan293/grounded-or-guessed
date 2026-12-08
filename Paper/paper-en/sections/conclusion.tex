@@ -1,7 +1,7 @@
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
-SemLoc's published numbers recompute exactly from its logs, but its top-1 answer is, by an undocumented design choice,
+SemLoc's published numbers recompute exactly from its logs, but its top-1 answer is, by a design choice the paper's method section does not describe,
 the LLM's own guess, and nearly half of its benchmark's labels do not point at the faulty line.
 Handing the failing tests to the model in one prompt, close to what surveys suggest many developers do, is more accurate at Acc@1 on all three
 label sets (at Acc@5, SemLoc stays ahead on the original labels) and about seven times cheaper; the failing tests carry the signal, per-line coverage does not, and no more
@@ -9,7 +9,7 @@ elaborate addition we tried closes the gap (CovGate helps SemLoc only slightly; 
 but cannot prove it. These results come from one main model, single-function programs with intent-revealing tests, and
 31 real bugs from one project. We suggest that every evaluation of LLM-based fault localization apply the seven checks of
 Table~\ref{tab:checklist}, with the plain failing-tests prompt as a mandatory baseline. Future work includes
-project-level localization (narrowing a repository to a function before asking the model), a hidden-test-name ablation,
+project-level localization (narrowing a repository to a function before asking the model), hiding test names from SemLoc as well as from FailLoc,
 stronger test suites that make execution a usable arbiter of location, and more datasets, including real bugs from more
 projects and languages other than Python, with the failing-tests prompt as the baseline.
 

@@ -5,7 +5,7 @@
 From the authors' logs we recompute every published configuration under two scorings: the \emph{authors' scoring} as
 implemented in the released script (line-order tie breaking, any delta-debugging hit counted as rank one, programs that
 fail to run dropped from the denominator) and our \emph{fair scoring} (average-rank ties, fixed denominator). We then
-remove the undocumented guess bonus, check whether the counterfactual step changes any ranking, and re-execute SemLoc
+remove the guess bonus (listed in the paper's ablation, not described in its method), check whether the counterfactual step changes any ranking, and re-execute SemLoc
 with the paper's own model (Claude Sonnet~4.6) on the dev split.
 
 \subsection{Three label sets}

@@ -12,8 +12,9 @@ identifier with an opaque name and blanks comments while preserving line numbers
 programs). The main model is Gemini~3.8 Flash; the model-family study adds GPT-6 luna, Claude Sonnet~5.5, gpt-oss-120b,
 Gemini~3.5 Flash-Lite and DeepSeek V4.1 Flash on a fixed subset of the test split (\ParetoSemlocGeminiThreeEightFlashN{} programs with
 repaired labels). All models run at their provider-default reasoning level; SemLoc and the single-prompt methods run at
-$T=\ConstTemperature$. Every LLM configuration is repeated three times; a run is used only if it finished without
-unrecovered LLM errors. Differences are $\Delta$ (percentage points) with \ConstCiLevel\% bootstrap CIs that resample
+$T=\ConstTemperature$. Every LLM configuration is repeated three times; a run is used only if every LLM call made by its final
+pipeline pass succeeded and no counterfactual result is an error. (On the free DeepSeek endpoint some calls failed with
+HTTP 503/429; after a successful retry SemLoc no longer asks the prompts on the failed path, so those calls are not counted.) Differences are $\Delta$ (percentage points) with \ConstCiLevel\% bootstrap CIs that resample
 template clusters (\ConstBootstrapDraws{} draws) after averaging each program over repeats; we also report each repeat's
 McNemar test and a matched-pairs rank-biserial effect size on reciprocal rank (artifact). We report about
 thirty such comparisons without multiplicity correction and read single intervals near zero with caution.
@@ -28,7 +29,7 @@ Table~\ref{tab:rq1} shows how scoring matters. The released scoring script credi
 \RqOneDdAuthorAllAccOne\% (any hit counts as rank one), although the paper reports zero and fair scoring gives
 \RqOneDdFairAllAccOne\%, since it ranks no line; SBFL's Acc@5 rises from \RqOneSbflOchiaiAuthorAllAccFive\% to
 \RqOneSbflOchiaiFairAllAccFive\% under average-rank ties. SemLoc is stable under fair scoring, but without the
-undocumented guess bonus its Acc@1 falls from \RqOneSemlocClaudeTZeroEightFairAllAccOne\% to
+guess bonus its Acc@1 falls from \RqOneSemlocClaudeTZeroEightFairAllAccOne\% to
 \RqOneSemlocClaudeTZeroEightNoPriorFairAllAccOne\% (Claude) and from \RqOneSemlocGeminiTZeroEightFairAllAccOne\% to
 \RqOneSemlocGeminiTZeroEightNoPriorFairAllAccOne\% (Gemini). In the released code the counterfactual step never changes a
 ranking (0 of 250 programs in all five configurations with data). The paper's w/o-counterfactual figure comes from a

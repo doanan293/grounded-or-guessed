@@ -4,7 +4,7 @@ far more elaborate pipelines that claim to ground the model's reasoning in progr
 SemLoc, a recent localizer for semantic faults that turns LLM-inferred constraints into a violation spectrum, and
 compare it with the everyday practice. We recompute every published configuration from the authors' logs, audit the
 evaluation, check the benchmark's labels by execution and by review, rerun everything three times with a current model,
-and ablate each signal. Four findings stand out. First, SemLoc's top-1 answer is guessed by design: an undocumented bonus
+and ablate each signal. Four findings stand out. First, SemLoc's top-1 answer is guessed by design: a bonus that the paper lists only in an ablation
 always ranks the LLM's own guess first, and the counterfactual step never changes a ranking. Second,
 \LabaudAllMoved{} of the benchmark's \LabaudAllN{} fault labels move under review (\LabaudAllBlank{} sit on blank lines),
 and on the reviewed labels SemLoc's Acc@3 lead over direct prompting vanishes. Third, a single prompt with the failing tests beats the pipeline at Acc@1 on all

@@ -295,7 +295,7 @@ def pages(bd) -> None:
     with_fl = {f: v for f, v in fams.items() if "llm_tests" in v}
     clear = {f: v for f, v in with_fl.items() if v["llm_tests"] - v["semloc"] >= 5}
     close = [f for f in with_fl if f not in clear]
-    _title(bd, "ho_mo_hinh.svg", "Năm họ mô hình: SemLoc dựa vào dòng đoán, FailLoc không thua")
+    _title(bd, "ho_mo_hinh.svg", "Sáu họ mô hình: SemLoc dựa vào dòng đoán, FailLoc không thua ở Acc@1")
     band(bd, "ho_mo_hinh.svg", 5, rq="RQ4")
     groups = []
     for fam, v in fams.items():
@@ -415,8 +415,8 @@ def pages(bd) -> None:
                       "khoảng cách" + (", vì test đủ để gợi ý lỗi nhưng không đủ để chứng minh lỗi ở đâu." if bv else ".")),
         ("C4", "RQ4", f"Kiểm chứng độ bền: FailLoc vẫn thắng SemLoc trên {m('BipAllSemlocPriorN')} lỗi thật BugsInPy (Acc@3 "
                       f"{m('BipAllLlmTestsAccThreeMean')}% so với {m('BipAllSemlocPriorAccThreeMean')}%), gần như không đổi "
-                      f"khi mã bị đổi tên định danh ({sg(rv('llm_tests', 'd_acc3'))} điểm Acc@3), và không thua SemLoc ở "
-                      f"cả {len(with_fl)} họ mô hình."),
+                      f"khi mã bị đổi tên định danh ({sg(rv('llm_tests', 'd_acc3'))} điểm Acc@3), và ở Acc@1 hơn "
+                      f"hoặc ngang SemLoc ở cả {len(with_fl)} họ mô hình."),
     ]
     bd.A("dong_gop_2.svg", contributions(items, bottom=440 if bv else 470))
     if bv:
@@ -502,7 +502,7 @@ def notes(bd) -> dict:
                       "dòng LLM đoán nhờ điểm thưởng bài báo không mô tả, và gần một nửa nhãn gốc lệch nên nhóm công bố hai bộ "
                       "nhãn mới. C2: FailLoc, chỉ một prompt có test fail, thắng SemLoc trên cả ba bộ nhãn và rẻ hơn nhiều. "
                       "C3: FailLoc thắng nhờ thông tin của test fail, còn thêm phức tạp không giúp. C4: FailLoc vẫn thắng trên "
-                      "lỗi thật, gần như không đổi khi mã bị đổi tên, và không thua SemLoc ở cả sáu họ mô hình.",
+                      "lỗi thật, gần như không đổi khi mã bị đổi tên, và ở Acc@1 hơn SemLoc rõ trên bốn trong sáu họ mô hình, ngang trên hai họ còn lại.",
         "tien_do_2": "Về tiến độ, chuẩn hóa và rà soát nhãn, phương pháp FailLoc và so sánh chính đã xong. Lần 3 nhóm trình "
                      "bày độ bền, ablation, các hướng bổ sung, chi phí và đóng góp khoa học. Bài báo arXiv và phân tích thất "
                      "bại để dành cho buổi bảo vệ.",

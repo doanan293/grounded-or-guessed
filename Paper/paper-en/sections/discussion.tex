@@ -39,7 +39,7 @@ Check & Effect in this study \\
 Average-rank ties & SBFL Acc@5 \RqOneSbflOchiaiAuthorAllAccFive\% $\to$ \RqOneSbflOchiaiFairAllAccFive\% \\
 Fixed denominator, any-hit not rank one & delta debugging \RqOneDdAuthorAllAccOne\% $\to$ \RqOneDdFairAllAccOne\% in the released script \\
 Checked labels & \LabaudAllMoved{} of \LabaudAllN{} labels move; SemLoc's Acc@3 lead over LLM-Direct vanishes on reviewed labels \\
-Ablate every component, incl.\ undocumented & guess bonus: Acc@1 changes by \RqTwoRepairedAllSemlocNoPriorDAccOne{} without it \\
+Ablate every component, incl.\ those only in code & guess bonus: Acc@1 changes by \RqTwoRepairedAllSemlocNoPriorDAccOne{} without it \\
 Repeats with paired CIs & several single-repeat differences are not significant; pooled ones are \\
 Report cost & counterfactual step: \CostCfSharePct\% of calls, no ranking change \\
 Single prompt with failing tests & beats the pipeline at Acc@1 on all label sets (\RqTwoRepairedAllLlmTestsDAccOne{} repaired) \\
@@ -59,7 +59,8 @@ variants. The single prompt is ours, fixed before seeing test results. The knobs
 dev split and then applied unchanged to the test split.
 
 Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
-single prompt's advantage may shrink, and we did not run a hidden-test-name ablation. Every program is one function, and
+single prompt's advantage may shrink. Hiding the names from FailLoc (Table~\ref{tab:inputs}) costs little on SemFault-250
+when the error line is kept, but on BugsInPy the error line carries the signal; we did not hide names from SemLoc. Every program is one function, and
 for real bugs the target function is taken from the developer fix, so localizing the function within a project, the
 hard part on large code bases, is not evaluated. Real bugs come from one project (31 youtube-dl bugs). RQ2, RQ3, the
 decomposition and the renaming study use one model; the model-family subset has no CIs, and GPT-6 luna's FailLoc runs used the OpenAI API rather than Codex; models run at provider-default

@@ -17,7 +17,8 @@ each constraint gets an Ochiai score over the constraint-by-test violation matri
 the constraints attributed to it. Counterfactual verification drops constraints violated on passing tests, asks the
 LLM for a one-line patch at each remaining constraint's line, and re-runs the tests. The released code also adds
 \ConstPriorWeight{} to the line the LLM names as its own fault-line guess, more than the maximum constraint score of
-one, a component the paper does not describe.
+one. The paper's ablation table lists this ``fault-line prior'' (prior only: Acc@1 42.8\%, equal to the full system), but the method
+section does not describe it, give its weight, or say that it always ranks the guess first.
 
 \begin{figure}[t]
 \centering
@@ -34,6 +35,6 @@ one, a component the paper does not describe.
 \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
 \draw[arr, dashed, orange!80!black] (b) -- (b |- g.north); \draw[arr, dashed, orange!80!black] (g)--(f);
 \end{tikzpicture}
-\caption{SemLoc's pipeline~\cite{yang2026semloc}; the dashed box is the undocumented guess bonus found in the code.}
+\caption{SemLoc's pipeline~\cite{yang2026semloc}; the dashed box is the guess bonus, listed in the paper's ablation but not described in its method.}
 \label{fig:semloc}
 \end{figure}

@@ -112,8 +112,9 @@ khi có cảnh báo đúng dòng lỗi chuẩn, và số trúng được so vớ
 
 Mô hình chính là Gemini 3.8 Flash; RQ4 thêm GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b, Gemini 3.5 Flash-Lite và DeepSeek V4.1 Flash trên
 một tập con cố định 50 chương trình của tập test (\ParetoSemlocGeminiThreeEightFlashN{} trên nhãn đã chuẩn hóa). SemLoc chạy ở $T = \ConstTemperature$ như bài báo; mọi lượt gọi LLM được ghi nhật ký
-và lưu đệm nên phát lại được. Mỗi cấu hình có LLM chạy 3 lần, chỉ dùng lượt qua kiểm tra sức khỏe (không còn lỗi gọi
-LLM hay lỗi ở bước kiểm chứng phản thực tế). Kết quả là trung bình $\pm$ độ lệch chuẩn qua 3 lần; so sánh cặp dùng
+và lưu đệm nên phát lại được. Mỗi cấu hình có LLM chạy 3 lần, chỉ dùng lượt qua kiểm tra sức khỏe: mọi lượt gọi LLM trong lần
+chạy cuối của quy trình đều thành công và không có lỗi ở bước kiểm chứng phản thực tế. Với DeepSeek miễn phí, một số lượt
+gọi lỗi 503/429; sau khi gọi lại thành công, SemLoc không hỏi lại các câu nằm trên nhánh lỗi nên các lượt đó không bị tính. Kết quả là trung bình $\pm$ độ lệch chuẩn qua 3 lần; so sánh cặp dùng
 $\Delta$ kèm khoảng tin cậy bootstrap theo cụm, McNemar và Wilcoxon (xem dưới). Chi phí đo bằng số lượt
 gọi, số token và thời gian mỗi chương trình.
 
@@ -128,5 +129,5 @@ chỉ bật các tín hiệu trong $S$; vì Acc@$k$ là trung bình theo chươn
 
 Từ nhật ký công bố của tác giả, nhóm tính lại mọi cấu hình theo \emph{cách chấm của tác giả} (phá hòa theo thứ tự dòng,
 chương trình chạy lỗi bị loại khỏi mẫu số) và \emph{cách chấm công bằng} (công thức~\eqref{eq:acck}), rồi bỏ lần lượt
-các thành phần không được mô tả. Để phân rã ``grounded hay guessed'', giá trị Shapley~\eqref{eq:shapley} chia Acc@$k$
+các thành phần không được mô tả trong phần phương pháp. Để phân rã ``grounded hay guessed'', giá trị Shapley~\eqref{eq:shapley} chia Acc@$k$
 của SemLoc cho hai tín hiệu \{dòng đoán, phổ\} (bản mở rộng thêm Ochiai và kiểm chứng phản thực tế).

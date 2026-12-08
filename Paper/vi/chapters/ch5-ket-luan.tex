@@ -9,7 +9,7 @@ lập trình viên: chạy kiểm thử, đưa kết quả thất bại cho LLM.
 tra lại nhãn, lặp ba lần có kiểm định và tách đóng góp của từng tín hiệu. Câu trả lời cho bốn câu hỏi nghiên cứu như sau;
 Hình~\ref{fig:cai-tien} tóm tắt mức hơn của FailLoc so với SemLoc trên mọi bộ nhãn và trên lỗi thật.
 \begin{itemize}
-\item \textbf{RQ1}: tính lại từ nhật ký khớp, chạy lại thì không; điểm thưởng không được mô tả quyết định dòng đầu; kiểm
+\item \textbf{RQ1}: tính lại từ nhật ký khớp, chạy lại thì không; điểm thưởng (chỉ có trong bảng ablation của bài báo, không mô tả trong phương pháp) quyết định dòng đầu; kiểm
 chứng phản thực tế không đổi thứ hạng; mã chấm điểm lạc quan với gỡ lỗi chia đôi, bi quan với SBFL; gần một nửa nhãn bị
 dời khi rà soát (Mục~\ref{sec:overclaim}).
 \item \textbf{RQ2}: FailLoc thắng SemLoc ở Acc@1 trên cả ba bộ nhãn và rẻ hơn nhiều.
@@ -28,7 +28,7 @@ hưởng dòng đoán hay FailLoc+Cov; ở cả sáu mô hình, bỏ điểm th�
 
 Mỗi đóng góp có bằng chứng là tệp dữ liệu trong kho mã (\texttt{Code/data/}) và điều kiện bác bỏ đi kèm.
 \begin{itemize}
-\item \textbf{C1 (RQ1). Kiểm tra lại SemLoc.} Một điểm thưởng không được mô tả trong bài báo đặt dòng tự đoán lên hạng
+\item \textbf{C1 (RQ1). Kiểm tra lại SemLoc.} Một điểm thưởng mà bài báo chỉ nêu trong bảng ablation, không mô tả trong phương pháp, đặt dòng tự đoán lên hạng
   1; Acc@1 của SemLoc (\RqTwoRepairedAllSemlocAccOneMean\%) là của dòng đoán, SemLoc−Bonus đạt
   \RqTwoRepairedAllSemlocNoPriorAccOneMean\%, và bước vá thử chiếm \CostCfSharePct\% lượt gọi LLM mà không đổi thứ hạng nào.
   Điểm thưởng là lựa chọn thiết kế; tuyên bố quá mức (overclaim) là gọi thứ hạng đó là neo vào bằng chứng thực thi.
@@ -44,7 +44,7 @@ Mỗi đóng góp có bằng chứng là tệp dữ liệu trong kho mã (\textt
   \PavmechReviewedOtherLineFixable\% lần thử tại dòng không có lỗi (tập dev, nhãn đã rà soát; Mục~\ref{chap:that-bai}).
 \item \textbf{C4 (RQ4). Kiểm chứng độ bền}: FailLoc vẫn thắng SemLoc trên lỗi thật BugsInPy (Acc@3
   \BipAllLlmTestsAccThreeMean\% so với \BipAllSemlocPriorAccThreeMean\%), gần như không đổi khi mã bị đổi tên định danh
-  (Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và không thua SemLoc ở cả sáu họ mô hình.
+  (Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và ở Acc@1 hơn SemLoc rõ trên bốn trong sáu họ mô hình, ngang trên hai họ còn lại.
 \end{itemize}
 
 Kèm theo các đóng góp là bảng kiểm tra bảy mục (phá hòa, mẫu số, dòng lỗi kiểm chứng, loại bỏ thành phần ẩn, lặp và
@@ -76,13 +76,13 @@ bốn nhóm hạn chế sau có thể ảnh hưởng tới tính hợp lệ củ
   \BlindBlindAllPrograms{} chương trình, \BlindAnswersExcluded{} câu bị loại). Mọi kết quả chính vì vậy được báo cáo cả
   trên bộ gốc và bộ đã chuẩn hóa.
 \item \textbf{Prompt và tên kiểm thử}: prompt của FailLoc do nhóm viết, không tinh chỉnh; tên kiểm thử của SemFault-250
-  ``nói hộ'' ý định, nhóm chưa chạy thí nghiệm giấu tên kiểm thử.
+  ``nói hộ'' ý định; giấu tên kiểm thử khỏi FailLoc làm giảm ít nếu giữ dòng thông báo lỗi (Bảng~\ref{tab:inputs}), nhưng nhóm chưa giấu tên kiểm thử khỏi SemLoc.
 \item \textbf{Lỗi thật}: chỉ 31 lỗi của một dự án (youtube-dl), hàm đích lấy từ bản sửa nên định vị cấp hàm chưa được đánh giá.
 \item \textbf{Mô hình}: một mô hình chính; nghiên cứu sáu mô hình chạy trên một tập con, chưa có khoảng tin cậy, và
   FailLoc trên GPT-6 luna gọi qua OpenAI API thay vì Codex.
 \end{itemize}
 
-Các hướng phát triển đi ra từ chính những hạn chế này: (i) định vị lỗi cấp dự án: thu hẹp từ kho mã xuống một hàm trước khi hỏi LLM; (ii) thí nghiệm giấu tên kiểm thử để đo phần
-thông tin tên kiểm thử ``nói hộ''; (iii) bộ kiểm thử chặt hơn (sinh kiểm thử phân biệt các bản sửa) để kiểm chứng vị trí lỗi
+Các hướng phát triển đi ra từ chính những hạn chế này: (i) định vị lỗi cấp dự án: thu hẹp từ kho mã xuống một hàm trước khi hỏi LLM; (ii) giấu tên kiểm thử cả với SemLoc để so hai phương pháp khi
+tên kiểm thử không ``nói hộ''; (iii) bộ kiểm thử chặt hơn (sinh kiểm thử phân biệt các bản sửa) để kiểm chứng vị trí lỗi
 bằng thực thi có ý nghĩa; (iv) thêm nhiều bộ dữ liệu, gồm lỗi thật từ nhiều dự án và ngôn ngữ khác ngoài Python, để chạy các phương pháp trên quy mô
 lớn hơn, với FailLoc làm mốc.

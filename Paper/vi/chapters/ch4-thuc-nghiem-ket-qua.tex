@@ -13,7 +13,7 @@ Sonnet 4.6 trên tập dev thì không (Acc@1 \RepClaudeDevRerunAccOne\% so vớ
 \RepClaudeDevRerunAccThree\% so với \RepClaudeDevPublishedAccThree\%). Mã chấm điểm công bố cho gỡ lỗi chia đôi \RqOneDdAuthorAllAccOne\% (bài báo ghi 0, chấm công bằng
 cho \RqOneDdFairAllAccOne\%) và đánh giá thấp SBFL (Ochiai) ở top-5 (\RqOneSbflOchiaiAuthorAllAccFive\% so với
 \RqOneSbflOchiaiFairAllAccFive\% khi dùng hạng trung bình). SemLoc gần như không đổi khi chấm công bằng, nhưng bỏ
-\emph{điểm thưởng cho dòng LLM tự đoán} (thành phần không có trong bài báo) làm Acc@1 đi từ
+\emph{điểm thưởng cho dòng LLM tự đoán} (bài báo chỉ nêu trong bảng ablation, không mô tả trong phương pháp) làm Acc@1 đi từ
 \RqOneSemlocClaudeTZeroEightFairAllAccOne\% xuống \RqOneSemlocClaudeTZeroEightNoPriorFairAllAccOne\% (Claude) và từ
 \RqOneSemlocGeminiTZeroEightFairAllAccOne\% xuống \RqOneSemlocGeminiTZeroEightNoPriorFairAllAccOne\% (Gemini).
 
@@ -42,7 +42,7 @@ Nhãn lệch có thể đã có lợi cho SemLoc, vốn xếp nhiều dòng li�
 \label{sec:overclaim}%
 Bài báo SemLoc có những chỗ \emph{tuyên bố quá mức} (overclaim): khẳng định mạnh hơn mức bằng chứng của chính nó cho phép.
 Bản thân điểm thưởng cho dòng LLM đoán là một lựa chọn thiết kế; chỗ tuyên bố quá mức là bài báo quy độ chính xác cho bằng
-chứng thực thi trong khi không mô tả điểm thưởng quyết định hạng 1. Bảng~\ref{tab:overclaim} đặt từng khẳng định cạnh điều nhóm kiểm tra được.
+chứng thực thi trong khi phần phương pháp không mô tả điểm thưởng quyết định hạng 1 (bảng ablation của bài báo có dòng ``Fault-line prior only'' đạt Acc@1 42,8\%, bằng đúng hệ đầy đủ). Bảng~\ref{tab:overclaim} đặt từng khẳng định cạnh điều nhóm kiểm tra được.
 
 \begin{table}[H]
 \centering
@@ -54,7 +54,7 @@ chứng thực thi trong khi không mô tả điểm thưởng quyết định h
 Bài báo khẳng định & Nhóm kiểm tra thấy \\
 \midrule
 Độ chính xác đến từ việc neo lập luận của LLM vào bằng chứng thực thi &
-  Dòng LLM tự đoán luôn đứng hạng 1 nhờ điểm thưởng \ConstPriorWeight{} không được mô tả trong bài báo; bỏ điểm thưởng,
+  Dòng LLM tự đoán luôn đứng hạng 1 nhờ điểm thưởng \ConstPriorWeight{} không được mô tả trong phần phương pháp; bỏ điểm thưởng,
   Acc@1 (nhãn đã chuẩn hóa) đi từ \RqTwoRepairedAllSemlocAccOneMean\% xuống \RqTwoRepairedAllSemlocNoPriorAccOneMean\% \\
 Bước kiểm chứng phản thực tế (vá thử) xác nhận dòng lỗi &
   Kết quả vá thử không được dùng để xếp hạng: thứ hạng trùng nhau ở cả 250 chương trình, dù bước này chiếm

@@ -22,7 +22,7 @@ practice.} Answering requires more than rerunning the tool: one must check how r
 benchmark's labels point at the faults, how much each signal contributes, and whether conclusions survive real bugs,
 renamed code and other models. We therefore ask four research questions.
 \textbf{RQ1 (reproduction):} Do SemLoc's published results reproduce, and do they still hold under fair scoring, without
-the guess bonus that the paper does not describe, and on labels checked by execution?
+the guess bonus that the paper's method does not describe, and on labels checked by execution?
 \textbf{RQ2 (comparison):} Is a single prompt with the failing tests at least as accurate as SemLoc, and at what cost?
 \textbf{RQ3 (why):} Which signal drives the difference (failing tests or coverage), and do more elaborate additions help?
 \textbf{RQ4 (robustness):} Do the conclusions hold (a)~on real bugs (BugsInPy~\cite{widyasari2020}), (b)~on identifier-renamed
@@ -30,7 +30,7 @@ programs, (c)~across six models and (d)~on all three label sets? Every LLM confi
 
 \noindent\textbf{Contributions.}
 \begin{itemize}
-\item \textbf{C1 (RQ1), guessed by design and mislabeled:} SemLoc's top-1 line is, by an undocumented choice, the LLM's own
+\item \textbf{C1 (RQ1), guessed by design and mislabeled:} SemLoc's top-1 line is, by a design choice the method section does not describe, the LLM's own
 guess; its execution evidence acts below the first line; its counterfactual step (\CostCfSharePct\% of LLM calls) never
 changes a ranking. We also report a released scoring script that credits delta debugging with \RqOneDdAuthorAllAccOne\%
 where the paper reports zero, two bugs in the released BugsInPy runner, and a re-execution that falls short of the logs.
@@ -45,7 +45,7 @@ patches as arbiter), voting and static analysis do not improve on the simple pro
 tests at many non-faulty candidate lines.
 \item \textbf{C4 (RQ4), robustness:} the simple prompt still beats SemLoc on real BugsInPy bugs (Acc@3
 \BipAllLlmTestsAccThreeMean\% vs.\ \BipAllSemlocPriorAccThreeMean\%), barely moves on identifier-renamed programs (Acc@3
-\RenRepairedLlmTestsDAccThree{} points), and does not lose to SemLoc with any of six models.
+\RenRepairedLlmTestsDAccThree{} points), and at Acc@1 clearly beats SemLoc on four of six models and ties it on the other two.
 \end{itemize}
 Alongside, we provide a seven-item evaluation checklist and a fully replayable artifact, including every reviewer's
 answers. Code, data and LLM logs: \url{https://github.com/doanan293/grounded-or-guessed}.
