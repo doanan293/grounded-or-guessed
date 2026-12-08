@@ -4,31 +4,31 @@
   "description": "Code, derived data, run outputs, LLM call logs, a replayable LLM response cache, label sets (SemFault-250-repaired and SemFault-250-reviewed) with every reviewer's answer, and an offline Docker image for the study. Every number in the report and paper is generated from these files; Code/REPRODUCE.md maps each table to its script.",
   "creators": [
     {
-      "name": "Doãn, Văn An",
+      "name": "Doan, Van An",
       "affiliation": "Hanoi University of Science and Technology"
     },
     {
-      "name": "Tạ, Công Nam",
+      "name": "Ta, Cong Nam",
       "affiliation": "Hanoi University of Science and Technology"
     },
     {
-      "name": "Nguyễn, Hoàng Hải",
+      "name": "Nguyen, Hoang Hai",
       "affiliation": "Hanoi University of Science and Technology"
     },
     {
-      "name": "Đỗ, Xuân Tráng",
+      "name": "Do, Xuan Trang",
       "affiliation": "Hanoi University of Science and Technology"
     },
     {
-      "name": "Hoàng, Trung Kiên",
+      "name": "Hoang, Trung Kien",
       "affiliation": "Hanoi University of Science and Technology"
     },
     {
-      "name": "Mai, Văn Tùng",
+      "name": "Mai, Van Tung",
       "affiliation": "Hanoi University of Science and Technology"
     },
     {
-      "name": "Nguyễn, Đức Tùng",
+      "name": "Nguyen, Duc Tung",
       "affiliation": "Hanoi University of Science and Technology"
     }
   ],
