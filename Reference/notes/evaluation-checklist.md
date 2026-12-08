@@ -65,10 +65,10 @@ ground truth). "Before" and "after" are the two sides of each check.
 | SemLoc | ground truth: original → repaired | acc1 | 36.8 | 53.9 | +17.0 |
 | SemLoc | ground truth: original → repaired | acc3 | 60.3 | 76.0 | +15.6 |
 | SemLoc | repeats (ours) | n | – | 3 | – |
-| SemLoc | hidden component: remove fault-line prior | acc1 | 42.8 | 30.0 | -12.8 |
-| SemLoc | hidden component: remove fault-line prior (ours, repaired) | acc1 | 53.9 | 43.2 | -10.7 |
-| SemLoc | hidden component: remove fault-line prior | acc3 | 65.6 | 55.6 | -10.0 |
-| SemLoc | hidden component: remove fault-line prior (ours, repaired) | acc3 | 76.0 | 71.4 | -4.6 |
+| SemLoc | hidden component: remove fault-line prior | acc1 | 42.8 | 28.0 | -14.8 |
+| SemLoc | hidden component: remove fault-line prior (ours, repaired) | acc1 | 53.9 | 21.9 | -31.9 |
+| SemLoc | hidden component: remove fault-line prior | acc3 | 65.6 | 54.8 | -10.8 |
+| SemLoc | hidden component: remove fault-line prior (ours, repaired) | acc3 | 76.0 | 71.2 | -4.7 |
 | SemLoc | cost | LLM tokens / program | – | 14,005 | – |
 | CovGate (ours) | ground truth: original → repaired | acc1 | 36.8 | 53.9 | +17.0 |
 | CovGate (ours) | ground truth: original → repaired | acc3 | 61.3 | 79.7 | +18.3 |
