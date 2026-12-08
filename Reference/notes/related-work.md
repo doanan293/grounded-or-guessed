@@ -28,3 +28,21 @@ doi.org / arXiv on 2026-11-08.
 | sallou2024 | Threats of using LLMs in SE | 2023 | LLM validity | — | — | — | contamination / reproducibility threats we address |
 | ramos2024memorize | Are LLMs memorizing bug benchmarks? | 2024 | LLM validity | — | — | Defects4J, BugsInPy, … | evidence of benchmark memorization → our renamed variants (RQ3b) |
 | xu2024contam | Benchmark data contamination survey | 2024 | LLM validity | — | — | — | mitigation strategies (rewriting/renaming) |
+
+## Added 2026-12-08 (lecturer's evaluation; fields checked against arXiv, Crossref, ACL Anthology, NeurIPS proceedings)
+
+| Key | Work | Year | Group | Signal | Granularity | Benchmark | Difference from our study |
+|---|---|---|---|---|---|---|---|
+| widyasari2024fusefl | FuseFL (SANER 2024) | 2024 | LLM FL | SBFL results + test outcomes + code description | statement | Refactory student programs | closest to FailLoc+Cov; compares input combinations, but on student code and without a guess/evidence split |
+| yang2024llmao | LLMAO (ICSE 2024) | 2024 | LLM FL | code only (no tests), trained adapters | statement | Defects4J and others | test-free; our study is about what tests add |
+| haroon2026localizability | Code changes vs. fault localizability (ICST 2026) | 2026 | LLM FL validity | semantic-preserving mutations | statement | 1,300+ Java/Python programs | same risk as our renaming study (RQ4b), at larger scale |
+| xiao2026empirical | LLMs for FL: an empirical study (IJSEKE) | 2026 | LLM FL | code, bug reports, prompting styles | statement | Defects4J, HumanEval-Java | input-context study on Java; no execution-grounded method |
+| shi2025farloc | FaR-Loc (arXiv) | 2025 | LLM FL | failing test + stack trace → retrieval over covered methods | method | Defects4J | method level, retrieval; preprint |
+| zhang2024autocoderover | AutoCodeRover (ISSTA 2024) | 2024 | repo-level repair | AST search + SBFL | file/method | SWE-bench lite | repository-level; localization is a step of repair |
+| chen2025locagent | LocAgent (ACL 2025) | 2025 | repo-level localization | code graph + agent search | file/function | SWE-bench based | repository-level; future work for us |
+| aleithan2024swebenchplus | SWE-Bench+ (arXiv) | 2024 | benchmark validity | — | — | SWE-bench | solution leakage and weak tests inflate results |
+| yu2025utboost | UTBoost (ACL 2025) | 2025 | benchmark validity | generated tests | — | SWE-bench Lite/Verified | weak tests accept wrong patches; same cause as our "tests suggest, not prove" |
+| fu2017easy | Easy over Hard (ESEC/FSE 2017) | 2017 | methodology | — | — | — | simple baselines before expensive methods; basis of FailLoc as mandatory baseline |
+| reuel2024betterbench | BetterBench (NeurIPS 2024 D&B) | 2024 | benchmark methodology | — | — | 24 AI benchmarks | benchmark quality practices; most lack significance testing |
+| arcuri2011practical | Statistical tests for randomized algorithms in SE (ICSE 2011) | 2011 | methodology | — | — | — | guidance for repeats and tests |
+| popper1959logic, mayo2018statistical, shadish2002experimental, acm2020badging | Philosophy of science and terminology | — | methodology | — | — | — | stance of the report's philosophy section |

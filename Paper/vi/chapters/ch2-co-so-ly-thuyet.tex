@@ -69,7 +69,9 @@ lại và chạy lại kiểm thử.
 \textbf{Điểm thưởng cho dòng LLM tự đoán.} Mã nguồn công khai có một thành phần mà bài báo chỉ nêu trong bảng ablation (dòng ``Fault-line prior only'', Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%), không mô tả trong phần phương pháp: ngoài
 các ràng buộc, LLM còn trả về một dòng lỗi nó tự đoán (trường \texttt{fault\_line}), và dòng này được cộng thêm
 \ConstPriorWeight{} điểm, lớn hơn điểm tối đa 1 của một ràng buộc. Vì vậy dòng LLM tự đoán \emph{luôn} đứng hạng 1, bất
-kể phổ vi phạm ra sao (Hình~\ref{fig:diem-thuong}); đây là trọng tâm của câu hỏi ``grounded hay guessed''.
+kể phổ vi phạm ra sao (Hình~\ref{fig:diem-thuong}). Chú thích trong chính mã nguồn lại kỳ vọng khác (``một ràng buộc
+vi phạm rõ ở dòng khác vẫn thắng''), nhưng vì không ràng buộc nào có điểm quá 1 nên không dòng nào khác đạt được
+\ConstPriorWeight{} điểm của dòng đoán. Đây là trọng tâm của câu hỏi ``grounded hay guessed''.
 Hình~\ref{fig:semloc-blend} đi qua từng bước trên \texttt{blend\_orders}. Ở
 \texttt{votes\_apportion} (Hình~\ref{fig:sbfl-mu}), không ràng buộc nào LLM viết bị vi phạm, nên mọi điểm phổ bằng 0 và
 hạng 1 của SemLoc (dòng 26, không phải dòng lỗi) hoàn toàn do điểm thưởng.
@@ -94,7 +96,8 @@ hạng 1 của SemLoc (dòng 26, không phải dòng lỗi) hoàn toàn do đi�
 Điểm xuất phát là ba bài giảng viên giao cho chương~10 ``Phát hiện lỗi và định vị lỗi''.
 Nhóm lần ngược tài liệu được trích dẫn và tìm xuôi nghiên cứu mới trên arXiv, ACM DL, IEEE Xplore và Google Scholar,
 chọn các phương pháp SemLoc so sánh hay kế thừa, bộ dữ liệu lỗi Python, và các bài về cách đánh giá, rủi ro khi dùng LLM,
-nhãn sai và bản sửa ``lách'' kiểm thử. Bảng~\ref{tab:tu-khoa} là bộ từ khóa song ngữ dùng để tìm và thống nhất thuật ngữ.
+nhãn sai và bản sửa ``lách'' kiểm thử. Bảng~\ref{tab:tu-khoa} là bộ từ khóa song ngữ dùng để tìm và thống nhất thuật ngữ;
+chuỗi truy vấn, số kết quả, tiêu chí chọn và loại nằm ở đoạn ngay sau bảng.
 
 \begin{table}[H]
 \centering
@@ -121,8 +124,44 @@ test-driven development (TDD) & phát triển hướng kiểm thử \\
 plausible patch / test overfitting & bản sửa hợp lệ bề ngoài / quá khớp kiểm thử \\
 label error (benchmark) & nhãn sai trong bộ dữ liệu \\
 static / dynamic analysis & phân tích tĩnh / phân tích động \\
+fault-line prior / LLM guess & điểm thưởng cho dòng LLM tự đoán \\
+tie-breaking & phá hòa \\
+Shapley attribution / ablation & phân rã Shapley / loại bỏ thành phần \\
+construct validity & tính hợp lệ cấu trúc \\
+test adequacy / weak oracle & độ đầy đủ của kiểm thử / bộ phán định yếu \\
+project-level fault localization & định vị lỗi cấp dự án \\
+semantic-preserving transformation & biến đổi giữ nguyên ngữ nghĩa \\
 \bottomrule
 \end{tabular}
+\end{table}
+
+\label{sec:nhat-ky-tim}%
+\textbf{Nhật ký tìm kiếm.} Bảng~\ref{tab:truy-van} ghi chuỗi truy vấn và số kết quả trên arXiv (giao diện
+lập trình arXiv, tìm trong tóm tắt, chạy ngày 08/12/2026); số kết quả trên ba thư viện còn lại không được ghi lại trong
+các lần tìm trước đó nên không báo cáo. Bài được chọn nếu định vị lỗi cấp dòng, phương thức hoặc tệp bằng LLM hay bằng các
+họ phương pháp SemLoc so sánh, là bộ dữ liệu lỗi thật có kiểm thử, hoặc bàn về tính hợp lệ của cách đánh giá (phá hòa,
+nhãn sai, nhiễm dữ liệu, kiểm thử yếu, bản sửa lách kiểm thử). Bài bị loại nếu không có mã hoặc kiểm thử chạy được (ví dụ
+phát hiện bất thường trong nhật ký), chỉ dự đoán lỗi mà không định vị, không có đánh giá, hoặc là bản nháp của một bài đã
+xuất bản (khi đó trích bản xuất bản). Sàng lọc theo tiêu đề và tóm tắt, sau đó đọc toàn văn các bài giữ lại. Sau đánh
+giá của giảng viên, nhóm bổ sung các bài được nêu tên và nguồn về triết lý khoa học. Chi tiết nằm ở \texttt{Reference/notes/search-log.md} trong kho mã.
+
+\begin{table}[H]
+\centering
+\caption{Chuỗi truy vấn trên arXiv và số kết quả (08/12/2026)}
+\label{tab:truy-van}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+ & Truy vấn (trường tóm tắt) & Kết quả \\
+\midrule
+Q1 & \texttt{"fault localization"} & 359 \\
+Q2 & \texttt{"fault localization" AND ("large language model" OR LLM OR LLMs)} & 122 \\
+Q3 & \texttt{"bug localization" AND ("large language model" OR LLM OR LLMs)} & 34 \\
+Q4 & \texttt{"fault localization" AND (benchmark OR label OR reproducibility OR reproduction)} & 112 \\
+Q5 & \texttt{"fault localization" AND semantic} & 46 \\
+Q6 & \texttt{"plausible patch" OR "patch overfitting" OR "test overfitting"} & 54 \\
+\bottomrule
+\end{tabularx}
 \end{table}
 
 \label{sec:ba-bai-bao}%
@@ -143,15 +182,57 @@ bằng chứng đã khai thác vào prompt giúp LLM (ý tưởng của biến t
 
 \label{sec:khoang-trong}%
 Về định vị lỗi, Ochiai~\cite{abreu2009} là mốc SBFL chuẩn, với hai điểm yếu đánh giá đã biết là hòa điểm và lỗi thiếu
-mã~\cite{wong2016survey}; gỡ lỗi chia đôi~\cite{zeller2002tse} là nền cho bước kiểm chứng của SemLoc. Trong định vị lỗi
+mã~\cite{wong2016survey}; DStar~\cite{wong2014dstar} là công thức phổ mạnh hơn, còn Metallaxis~\cite{papadakis2015} và
+MUSE~\cite{moon2014} thay độ phủ bằng hành vi của đột biến. Gỡ lỗi chia đôi~\cite{zeller2002tse} và chuỗi nhân
+quả~\cite{zeller2002chains} là nền cho bước kiểm chứng phản thực tế của SemLoc; Daikon~\cite{ernst2007daikon} suy bất biến từ
+vết thực thi, còn SemLoc nhờ LLM viết chúng. AgentFL~\cite{qin2025agentfl} mở rộng định vị bằng LLM lên cấp dự án bằng
+nhiều tác tử. Defects4J~\cite{just2014}, BugsInPy~\cite{widyasari2020} và QuixBugs~\cite{lin2017quixbugs} là các bộ lỗi
+có kiểm thử kích hoạt; Sallou và cộng sự~\cite{sallou2024} nêu rủi ro tái hiện khi dùng LLM đóng trong kỹ nghệ phần mềm.
+Về thực tiễn, Parnin và Orso~\cite{parnin2011} chỉ ra giả định của gỡ lỗi tự động không khớp cách lập trình viên làm,
+Kochhar và cộng sự~\cite{kochhar2016} khảo sát kỳ vọng của người làm nghề với công cụ định vị lỗi, và khảo sát của
+JetBrains~\cite{jetbrains2025} cho thấy trợ lý AI đã phổ biến. Trong định vị lỗi
 bằng LLM, AutoFL~\cite{kang2024autofl} và FlexFL~\cite{xu2025flexfl} đưa bằng chứng thực thi vào prompt, Wu và cộng
 sự~\cite{wu2023llmfl} thấy nhật ký lỗi giúp LLM rõ rệt, còn Agentless~\cite{xia2024agentless} cho thấy quy trình đơn
-giản có thể thắng tác tử phức tạp. Về tính hợp lệ, cách chấm~\cite{pearson2017} và nhãn sai~\cite{northcutt2021labels}
+giản có thể thắng tác tử phức tạp. Gần nhất với biến thể có độ phủ của nhóm là FuseFL~\cite{widyasari2024fusefl}: đưa
+kết quả SBFL, kết quả kiểm thử và mô tả ý định của mã vào prompt, so các tổ hợp đầu vào trên chương trình của sinh viên.
+LLMAO~\cite{yang2024llmao} định vị không cần kiểm thử bằng cách huấn luyện thêm lớp trên LLM mã nguồn;
+FaR-Loc~\cite{shi2025farloc} biến kiểm thử thất bại và vết ngăn xếp thành mô tả chức năng rồi truy hồi phương thức; một
+nghiên cứu thực nghiệm trên bốn LLM~\cite{xiao2026empirical} thấy ngữ cảnh báo cáo lỗi giúp, còn prompt vài ví dụ và chuỗi
+suy luận không giúp ổn định. Haroon và cộng sự~\cite{haroon2026localizability} biến đổi chương trình giữ nguyên ngữ nghĩa
+và thấy LLM bỏ lỡ phần lớn lỗi đã định vị được trước đó, đúng rủi ro mà thí nghiệm đổi tên (RQ4) kiểm tra. Ở cấp dự án,
+AutoCodeRover~\cite{zhang2024autocoderover} tìm theo cấu trúc chương trình và dùng SBFL khi có kiểm thử,
+LocAgent~\cite{chen2025locagent} cho tác tử tìm trên đồ thị mã. Nguyên tắc thử cách đơn giản trước cách tốn kém đã được Fu
+và Menzies~\cite{fu2017easy} nêu trong kỹ nghệ phần mềm thực nghiệm. Về tính hợp lệ, cách chấm~\cite{pearson2017} và nhãn sai~\cite{northcutt2021labels}
 đều có thể đảo thứ hạng, bản sửa vượt kiểm thử thường không đúng~\cite{qi2015kali}, và LLM có thể đã ghi nhớ bộ dữ
-liệu~\cite{ramos2024memorize}. Bảng~\ref{tab:so-sanh-tai-lieu} đặt ba bài cạnh hướng của nhóm. Khoảng trống còn lại: chưa ai đo phần độ chính xác thật
+liệu~\cite{ramos2024memorize}. Trên SWE-bench, nhiều bản vá ``giải được'' chỉ qua vì báo cáo lỗi lộ lời giải hoặc kiểm thử
+yếu~\cite{aleithan2024swebenchplus}, và thêm kiểm thử sinh tự động làm đổi thứ hạng bảng xếp hạng~\cite{yu2025utboost};
+BetterBench~\cite{reuel2024betterbench} chấm các bộ đánh giá AI theo 46 tiêu chí và thấy phần lớn không báo ý nghĩa thống kê,
+còn Arcuri và Briand~\cite{arcuri2011practical} là hướng dẫn chuẩn về lặp và kiểm định cho thuật toán ngẫu nhiên.
+Bảng~\ref{tab:so-sanh-llm-fl} so các công trình định vị lỗi bằng LLM theo các trục mà đề tài quan tâm. Bảng~\ref{tab:so-sanh-tai-lieu} đặt ba bài cạnh hướng của nhóm. Khoảng trống còn lại: chưa ai đo phần độ chính xác thật
 sự đến từ bằng chứng thực thi; kết quả SemLoc đến từ một lần chạy với cách chấm lạc quan trên nhãn chưa kiểm tra; và
 chưa có so sánh với cách làm đơn giản mà lập trình viên vẫn dùng, tức một prompt có kiểm thử thất bại. Bốn câu hỏi nghiên
 cứu ở Chương~\ref{chap:mo-dau} lấp ba khoảng trống này.
+
+\begin{table}[H]
+\centering
+\caption{Các công trình định vị lỗi bằng LLM theo trục đơn vị, tín hiệu đầu vào và việc tách đóng góp của từng tín hiệu (---: nhóm chưa đối chiếu)}
+\label{tab:so-sanh-llm-fl}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+Công trình & Đơn vị & Tín hiệu đầu vào & Tách đóng góp tín hiệu \\
+\midrule
+AutoFL~\cite{kang2024autofl} & phương thức & kiểm thử thất bại, mã qua lời gọi công cụ & không \\
+FlexFL~\cite{xu2025flexfl} & phương thức & kết quả các kỹ thuật định vị lỗi khác, kiểm thử, báo cáo lỗi & --- \\
+FuseFL~\cite{widyasari2024fusefl} & dòng & kết quả SBFL, kết quả kiểm thử, mô tả mã & có (tổ hợp đầu vào) \\
+Wu và cộng sự~\cite{wu2023llmfl} & hàm, lớp & mã, nhật ký lỗi & có (có/không nhật ký lỗi) \\
+LLMAO~\cite{yang2024llmao} & dòng & chỉ mã, không kiểm thử & không áp dụng \\
+FaR-Loc~\cite{shi2025farloc} & phương thức & kiểm thử thất bại, vết ngăn xếp, phương thức được phủ & --- \\
+SemLoc~\cite{yang2026semloc} & dòng & ràng buộc do LLM sinh, chạy kiểm thử, dòng tự đoán & không tách dòng đoán \\
+Nhóm M9 & dòng & tên và thông báo lỗi của kiểm thử thất bại; độ phủ & có (ablation, Shapley) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{table}[H]
 \centering

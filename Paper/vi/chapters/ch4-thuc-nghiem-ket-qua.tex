@@ -40,8 +40,8 @@ Nhãn lệch có thể đã có lợi cho SemLoc, vốn xếp nhiều dòng li�
 ($\Delta$ \RqTwoReviewedAllLlmDirectDAccThree{} [\RqTwoReviewedAllLlmDirectDAccThreeLo; \RqTwoReviewedAllLlmDirectDAccThreeHi]).
 
 \label{sec:overclaim}%
-Bài báo SemLoc có những chỗ \emph{tuyên bố quá mức} (overclaim): khẳng định mạnh hơn mức bằng chứng của chính nó cho phép.
-Bản thân điểm thưởng cho dòng LLM đoán là một lựa chọn thiết kế; chỗ tuyên bố quá mức là bài báo quy độ chính xác cho bằng
+Bài báo SemLoc có những chỗ \emph{diễn giải vượt bằng chứng}: khẳng định mạnh hơn mức dữ liệu của chính nó cho phép.
+Bản thân điểm thưởng cho dòng LLM đoán là một lựa chọn thiết kế hợp lý; chỗ diễn giải vượt bằng chứng là bài báo quy độ chính xác cho bằng
 chứng thực thi trong khi phần phương pháp không mô tả điểm thưởng quyết định hạng 1 (bảng ablation của bài báo có dòng ``Fault-line prior only'' đạt Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%, bằng đúng hệ đầy đủ). Bảng~\ref{tab:overclaim} đặt từng khẳng định cạnh điều nhóm kiểm tra được.
 
 \begin{table}[H]
@@ -212,7 +212,7 @@ Thêm độ phủ cũng không giúp (Acc@1 \BipAllLlmCoverageAccOneMean\%, Acc@
 FailLoc+Cov không đổi đáng kể (Acc@3 $\Delta$ \RenRepairedLlmTestsDAccThree{} [\RenRepairedLlmTestsDAccThreeLo;
 \RenRepairedLlmTestsDAccThreeHi] và \RenRepairedLlmCoverageDAccThree{} [\RenRepairedLlmCoverageDAccThreeLo;
 \RenRepairedLlmCoverageDAccThreeHi]).
-\textbf{(c) Họ mô hình} (tập con \ParetoSemlocGeminiThreeEightFlashN{} chương trình, chưa có khoảng tin cậy): bỏ điểm
+\textbf{(c) Họ mô hình} (tập con \ParetoSemlocGeminiThreeEightFlashN{} chương trình, khoảng tin cậy bootstrap theo cụm cho chênh lệch ghép cặp): bỏ điểm
 thưởng làm Acc@1 của SemLoc giảm ở cả sáu mô hình, từ 21 đến 35 điểm:
 Gemini 3.8 Flash từ \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% xuống
 \FamRepairedGeminiThreeEightFlashSemlocNoPriorAccOneMean\%, GPT-6 luna từ \FamRepairedGptSixLunaSemlocAccOneMean\% xuống
@@ -221,9 +221,15 @@ Gemini 3.8 Flash từ \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% xuốn
 Flash-Lite \FamRepairedGeminiThreeFiveFlashLiteLlmTestsAccOneMean\% so với
 \FamRepairedGeminiThreeFiveFlashLiteSemlocAccOneMean\%) và ngang SemLoc trên GPT-6 luna
 (\FamRepairedGptSixLunaLlmTestsAccOneMean\% so với \FamRepairedGptSixLunaSemlocAccOneMean\%) và DeepSeek V4.1 Flash
-(\FamRepairedDeepseekVFourOneFlashLlmTestsAccOneMean\% so với \FamRepairedDeepseekVFourOneFlashSemlocAccOneMean\%). Với prompt FailLoc, luna
+(\FamRepairedDeepseekVFourOneFlashLlmTestsAccOneMean\% so với \FamRepairedDeepseekVFourOneFlashSemlocAccOneMean\%). Khoảng
+tin cậy xác nhận cả hai cách đọc: mức giảm Acc@1 khi bỏ điểm thưởng không chứa 0 ở \FamciBonusAccOneSigN{} trên
+\FamciBonusN{} mô hình; mức hơn Acc@1 của FailLoc không chứa 0 ở \FamciFaillocAccOneSigN{} trên \FamciFaillocN{} mô hình, còn
+với GPT-6 luna (\FamciRepairedGptSixLunaLlmTestsSemlocDAccOne{} [\FamciRepairedGptSixLunaLlmTestsSemlocDAccOneLo;
+\FamciRepairedGptSixLunaLlmTestsSemlocDAccOneHi]) và DeepSeek V4.1 Flash
+(\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOne{} [\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneLo;
+\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneHi]) hai phương pháp ngang nhau. Với prompt FailLoc, luna
 thường trả ít hơn năm dòng, nên Acc@3 của nó (\FamRepairedGptSixLunaLlmTestsAccThreeMean\%) thấp hơn SemLoc
-(\FamRepairedGptSixLunaSemlocAccThreeMean\%). FailLoc trên luna được gọi qua OpenAI API vì tài khoản Codex hết hạn mức; một
+(\FamRepairedGptSixLunaSemlocAccThreeMean\%). FailLoc trên luna được gọi qua OpenAI API; một
 lần chạy FailLoc+Cov qua cùng API trả đủ năm dòng và cho độ chính xác như khi qua Codex, nên đường gọi không phải nguyên nhân. \textbf{(d) Ba bộ nhãn}: FailLoc hơn SemLoc ở Acc@1 trên cả ba bộ; trên nhãn gốc, khoảng tin cậy ở
 Acc@3 chứa 0 và ở Acc@5 SemLoc cao hơn (Bảng~\ref{tab:ket-qua-chinh}).
 

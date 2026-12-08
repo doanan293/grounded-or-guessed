@@ -10,14 +10,25 @@ Daikon~\cite{ernst2007daikon} infers likely invariants from traces, whereas SemL
 
 \textbf{LLM-based localization.} AutoFL~\cite{kang2024autofl} lets an LLM navigate code with tool calls at method level;
 AgentFL~\cite{qin2025agentfl} scales this to projects with agents; FlexFL~\cite{xu2025flexfl} feeds SBFL output to
-open-source LLMs, the closest idea to our coverage baseline but at method level on Java. An industrial study of crash
+open-source LLMs, the closest idea to our coverage baseline but at method level on Java. FuseFL~\cite{widyasari2024fusefl}
+is closer still at statement level: it prompts an LLM with SBFL results, test outcomes and a description of the intended
+behavior, and compares combinations of these inputs on student programs. LLMAO~\cite{yang2024llmao} localizes without
+any test, training adapter layers on a code LLM; FaR-Loc~\cite{shi2025farloc} turns the failing test and stack trace into
+a functionality description and retrieves methods by similarity; and an empirical study of four LLMs on Defects4J and
+HumanEval-Java~\cite{xiao2026empirical} finds that bug-report context helps while few-shot and chain-of-thought prompts
+do not help consistently. Haroon et al.~\cite{haroon2026localizability} apply semantic-preserving mutations to programs
+whose fault an LLM had localized and find that the LLMs then miss most of those faults, the effect our renaming study
+(RQ4b) checks for FailLoc and SemLoc. An industrial study of crash
 reports~\cite{medeiros2026crash} finds that mined rankings in the prompt help LLMs localize, and EffiHolmes~\cite{yang2026effiholmes}
 contrasts two executions (normal vs.\ scaled workload) before LLM reasoning for performance faults. SemLoc~\cite{yang2026semloc}
 is the first to rank lines by violations of LLM-inferred executable constraints. Wu et al.~\cite{wu2023llmfl} find that
 error logs markedly improve ChatGPT's localization, which works at function level but degrades at class level. None of
 these works measures how much of the accuracy comes from execution evidence rather than from the model's own guess, or
-compares with the plain practice of handing the failing tests to the model. For repository-level repair,
-Agentless~\cite{xia2024agentless} shows that a simple two-phase process beats more elaborate agents at lower cost.
+compares with the plain practice of handing the failing tests to the model. Repository-level tools localize before they repair: AutoCodeRover~\cite{zhang2024autocoderover} searches the
+program's structure and uses SBFL when tests exist, LocAgent~\cite{chen2025locagent} lets an agent search a code graph,
+and Agentless~\cite{xia2024agentless} shows that a simple two-phase process beats more elaborate agents at lower cost.
+That simple baselines should be tried before expensive methods is an older lesson in empirical software
+engineering~\cite{fu2017easy}.
 
 Surveys report broad use of AI assistants by developers~\cite{stackoverflow2025,jetbrains2025} and
 DevGPT~\cite{xiao2024devgpt} collects real developer--ChatGPT conversations, debugging among them. Parnin and
@@ -28,8 +39,12 @@ Kochhar et al.~\cite{kochhar2016} surveyed practitioners' expectations of fault 
 provide faults with triggering tests. Pearson et al.~\cite{pearson2017} show that results on artificial faults do not
 transfer to real ones and that tie and omission handling can reorder techniques. For LLMs, threats include closed-model
 drift and benchmark contamination~\cite{sallou2024,ramos2024memorize,xu2024contam}, mitigated by rewriting or renaming.
-Label errors are common even in flagship benchmarks and can reorder models~\cite{northcutt2021labels}; Agentless also
-filters problematic SWE-bench tasks~\cite{xia2024agentless}.
+Label errors are common even in flagship benchmarks and can reorder models~\cite{northcutt2021labels}. In SWE-bench,
+many ``resolved'' patches pass only because the issue leaked the fix or the tests are weak~\cite{aleithan2024swebenchplus},
+and adding generated tests rejects hundreds of patches and changes leaderboard ranks~\cite{yu2025utboost}; Agentless also
+filters problematic tasks~\cite{xia2024agentless}. BetterBench~\cite{reuel2024betterbench} scores AI benchmarks against 46
+practices and finds most report no statistical significance; for randomized algorithms in software engineering, Arcuri
+and Briand~\cite{arcuri2011practical} give the standard guide to repeated runs and statistical tests.
 
 In program repair, a patch that passes all tests is only \emph{plausible}: most reported
 patches of early generate-and-validate systems were incorrect~\cite{qi2015kali}, and repair overfits weak test

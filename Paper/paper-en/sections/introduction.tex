@@ -47,7 +47,9 @@ tests at many non-faulty candidate lines.
 \BipAllLlmTestsAccThreeMean\% vs.\ \BipAllSemlocPriorAccThreeMean\%), barely moves on identifier-renamed programs (Acc@3
 \RenRepairedLlmTestsDAccThree{} points), and at Acc@1 clearly beats SemLoc on four of six models and ties it on the other two.
 \end{itemize}
-Alongside, we provide a seven-item evaluation checklist and a fully replayable artifact, including every reviewer's
+Alongside, we provide a seven-item evaluation checklist; a reusable per-program Shapley decomposition with
+cluster-bootstrap intervals that splits the accuracy of any ``LLM proposes, execution evidence ranks'' localizer into a
+guessed and a grounded share (	exttt{flx.decompose}); and a fully replayable artifact, including every reviewer's
 answers. Code, data and LLM logs: \url{https://github.com/doanan293/grounded-or-guessed}.
 
 Section~\ref{sec:related} reviews related work, Section~\ref{sec:background} introduces SBFL and SemLoc,

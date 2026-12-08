@@ -52,4 +52,4 @@ Mọi con số dưới đây là một macro trong `docs/report/generated/number
 - **Vòng tròn của bộ nhãn rà soát:** nhãn do LLM gợi ý, người duyệt xem gợi ý; kết quả chính báo trên bộ gốc và bộ đã sửa.
 - **Tên kiểm thử "nói hộ" lỗi** và **một hàm mỗi lần**: lợi thế của prompt đơn giản có thể nhỏ hơn trên dự án thật; định vị cấp dự án chưa được đánh giá.
 - **Lỗi thật ít:** 31 lỗi một dự án, khoảng tin cậy còn chứa 0.
-- **Một mô hình chính**; so sánh nhiều họ mô hình chỉ trên tập con, chưa có khoảng tin cậy.
+- **Một mô hình chính**; so sánh nhiều họ mô hình chỉ trên tập con 48–50 chương trình nên khoảng tin cậy rộng (`data/rq3_families_ci.csv`).

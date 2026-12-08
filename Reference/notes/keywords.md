@@ -14,3 +14,10 @@
 | reproducibility | tính tái hiện được |
 | data contamination / memorization | nhiễm dữ liệu huấn luyện / ghi nhớ |
 | omission fault | lỗi thiếu mã |
+| fault-line prior / LLM guess | điểm thưởng cho dòng LLM tự đoán |
+| tie-breaking | phá hòa |
+| Shapley attribution / ablation | phân rã Shapley / loại bỏ thành phần |
+| construct validity | tính hợp lệ cấu trúc |
+| test adequacy / weak oracle | độ đầy đủ của kiểm thử / bộ phán định yếu |
+| project-level fault localization | định vị lỗi cấp dự án |
+| semantic-preserving transformation | biến đổi giữ nguyên ngữ nghĩa |

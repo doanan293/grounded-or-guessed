@@ -18,7 +18,9 @@ the constraints attributed to it. Counterfactual verification drops constraints 
 LLM for a one-line patch at each remaining constraint's line, and re-runs the tests. The released code also adds
 \ConstPriorWeight{} to the line the LLM names as its own fault-line guess, more than the maximum constraint score of
 one. The paper's ablation table lists this ``fault-line prior'' (prior only: Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%, equal to the full system), but the method
-section does not describe it, give its weight, or say that it always ranks the guess first.
+section does not describe it, give its weight, or say that it always ranks the guess first. The code's own docstring
+expects otherwise (``a clearly-firing constraint at another line still wins''), but since no constraint scores above one,
+no other line can reach the guess's \ConstPriorWeight{}.
 
 \begin{figure}[t]
 \centering

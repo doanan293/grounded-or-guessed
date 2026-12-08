@@ -266,7 +266,7 @@ leaves test names intact, so they still state the intent.
 \resizebox{0.8\textwidth}{!}{\input{../generated/rq3_renamed}}
 \end{table*}
 
-Across model families on the subset (RQ4c, Table~\ref{tab:fam}; no CIs), every model leans on the guess: without the bonus,
+Across model families on the subset (RQ4c, Table~\ref{tab:fam}; paired differences with template-cluster bootstrap CIs over the subset's programs), every model leans on the guess: without the bonus,
 SemLoc's Acc@1 falls on all six, by 21 to 35 points (Gemini 3.8 Flash from
 \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% to \FamRepairedGeminiThreeEightFlashSemlocNoPriorAccOneMean\%, GPT-6
 luna from \FamRepairedGptSixLunaSemlocAccOneMean\% to \FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%): with any of the six models, SemLoc's first line comes from the guess. FailLoc clearly beats SemLoc at Acc@1 on four of six models (e.g.\ Claude
@@ -274,14 +274,21 @@ Sonnet 5.5, \FamRepairedClaudeSonnetFiveFiveLlmTestsAccOneMean\% vs.\ \FamRepair
 Gemini 3.5 Flash-Lite, \FamRepairedGeminiThreeFiveFlashLiteLlmTestsAccOneMean\% vs.\
 \FamRepairedGeminiThreeFiveFlashLiteSemlocAccOneMean\%) and ties it on GPT-6 luna
 (\FamRepairedGptSixLunaLlmTestsAccOneMean\% vs.\ \FamRepairedGptSixLunaSemlocAccOneMean\%) and DeepSeek V4.1 Flash
-(\FamRepairedDeepseekVFourOneFlashLlmTestsAccOneMean\% vs.\ \FamRepairedDeepseekVFourOneFlashSemlocAccOneMean\%). With the FailLoc prompt, luna often
+(\FamRepairedDeepseekVFourOneFlashLlmTestsAccOneMean\% vs.\ \FamRepairedDeepseekVFourOneFlashSemlocAccOneMean\%). The CIs
+confirm both readings: the bonus's Acc@1 effect excludes zero on \FamciBonusAccOneSigN{} of \FamciBonusN{} models
+(smallest lower bound, Gemini 3.5 Flash-Lite, \FamciRepairedGeminiThreeFiveFlashLiteSemlocSemlocNoPriorDAccOneLo{}), FailLoc's
+Acc@1 lead over SemLoc excludes zero on \FamciFaillocAccOneSigN{} of \FamciFaillocN{}, and on GPT-6 luna
+(\FamciRepairedGptSixLunaLlmTestsSemlocDAccOne{} [\FamciRepairedGptSixLunaLlmTestsSemlocDAccOneLo;
+\FamciRepairedGptSixLunaLlmTestsSemlocDAccOneHi]) and DeepSeek V4.1 Flash
+(\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOne{} [\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneLo;
+\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneHi]) the two tie. With the FailLoc prompt, luna often
 returns fewer than five lines, so its Acc@3 (\FamRepairedGptSixLunaLlmTestsAccThreeMean\%) falls below SemLoc's
 (\FamRepairedGptSixLunaSemlocAccThreeMean\%). Luna's FailLoc runs went through the OpenAI API after the Codex quota ran out; a
 FailLoc+Cov run through the same API returned full lists and matched the Codex runs, so the access route is not the cause.
 
 \begin{table}[!t]
 \centering
-\caption{RQ4c: six models on the same subset (repaired labels, three repeats, no CIs)}
+\caption{RQ4c: six models on the same subset (repaired labels, three repeats; CIs of the paired differences in the text)}
 \label{tab:fam}
 \resizebox{\columnwidth}{!}{\input{../generated/rq3_families}}
 \end{table}

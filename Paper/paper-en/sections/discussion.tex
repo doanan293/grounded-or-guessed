@@ -24,6 +24,22 @@ one prompt already reaches \BipAllLlmTestsAccThreeMean\% Acc@3 there. For practi
 test-driven development produces; and an AI agent that stops when the tests pass should have its patch reviewed, since
 about a quarter of fix attempts at plausible but non-faulty lines yield a test-passing patch on suites of this size.
 
+\textbf{What SemLoc gets right.} Its constraints are readable, so a flagged line comes with a reason, and its violation
+spectrum carries real signal beyond the first position (Table~\ref{tab:dec}): at Acc@3 most of SemLoc's accuracy is
+grounded. Our critique concerns how the top-1 number is read, not the design choice of a guess prior.
+
+\textbf{Methodological stance.} The study follows critical rationalism: every hypothesis (H1--H3) and contribution was
+written with a refutation condition before the test split was run~\cite{popper1959logic}, and refuted ones (coverage
+helps; verification, voting and static analysis close the gap) are reported as results. A headline accuracy is not a
+severe test of grounding, since it stays high when grounding is absent~\cite{mayo2018statistical}; ablation, per-program
+Shapley decomposition, renaming and execution-checked labels are tests that could have failed. A multi-step pipeline must
+beat the simplest practice that does the same job~\cite{fu2017easy}. Accuracy measures localization only if labels, the
+denominator and tie handling are valid~\cite{shadish2002experimental}, so we treat the benchmark itself as a hypothesis.
+In ACM's terms~\cite{acm2020badging}, RQ1 is a reproduction (a different team, the authors' own artifact and logs),
+RQ1--RQ3 keep the artifact but change the model and the labels, and RQ4 moves toward replication (real bugs, renamed
+code, six models); intervals
+resample programs by template cluster~\cite{arcuri2011practical}.
+
 Table~\ref{tab:checklist} collects seven checks for evaluating LLM-based fault localization; each changed at least one number in
 this study.
 
@@ -63,6 +79,6 @@ single prompt's advantage may shrink. Hiding the names from FailLoc (Table~\ref{
 when the error line is kept, but on BugsInPy the error line carries the signal; we did not hide names from SemLoc. Every program is one function, and
 for real bugs the target function is taken from the developer fix, so localizing the function within a project, the
 hard part on large code bases, is not evaluated. Real bugs come from one project (31 youtube-dl bugs). RQ2, RQ3, the
-decomposition and the renaming study use one model; the model-family subset has no CIs, and GPT-6 luna's FailLoc runs used the OpenAI API rather than Codex; models run at provider-default
+decomposition and the renaming study use one model; the model-family subset is small (48--50 programs), so its CIs are wide, and GPT-6 luna's FailLoc runs used the OpenAI API rather than Codex; models run at provider-default
 reasoning. Renaming changes identifiers and comments but not structure or test names, so memorization of templates is
 not fully excluded.

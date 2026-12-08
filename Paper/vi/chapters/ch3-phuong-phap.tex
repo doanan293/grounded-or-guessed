@@ -128,6 +128,8 @@ chỉ bật các tín hiệu trong $S$; vì Acc@$k$ là trung bình theo chươn
 \begin{equation} \phi_i = \sum_{S \subseteq N\setminus\{i\}} \frac{|S|!\,(|N|-|S|-1)!}{|N|!}\,\bigl(v(S\cup\{i\}) - v(S)\bigr). \label{eq:shapley} \end{equation}
 
 Từ nhật ký công bố của tác giả, nhóm tính lại mọi cấu hình theo \emph{cách chấm của tác giả} (phá hòa theo thứ tự dòng,
-chương trình chạy lỗi bị loại khỏi mẫu số) và \emph{cách chấm công bằng} (công thức~\eqref{eq:acck}), rồi bỏ lần lượt
+chương trình chạy lỗi bị loại khỏi mẫu số; cách phá hòa này trái với bài báo, vốn ghi dùng phá hòa xấu nhất, tức xếp
+dòng lỗi cuối nhóm hòa~\cite{yang2026semloc}, trong khi mã lấy vị trí trong danh sách sắp xếp ổn định nên dòng đứng trước
+thắng) và \emph{cách chấm công bằng} (công thức~\eqref{eq:acck}), rồi bỏ lần lượt
 các thành phần không được mô tả trong phần phương pháp. Để phân rã ``grounded hay guessed'', giá trị Shapley~\eqref{eq:shapley} chia Acc@$k$
 của SemLoc cho hai tín hiệu \{dòng đoán, phổ\} (bản mở rộng thêm Ochiai và kiểm chứng phản thực tế).

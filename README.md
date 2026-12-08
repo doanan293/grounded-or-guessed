@@ -22,7 +22,7 @@ Acc@k (%) on SemFault-250's test split, 3 repeats, Gemini 3.8 Flash at provider-
 | Nothing more elaborate closes the gap: CovGate (an Ochiai tie-breaker) gives SemLoc +3.7 Acc@3; propose-and-verify and voting do not improve FailLoc; ruff and pyrefly almost never flag the faulty line | `Code/data/pav_test.csv`, `Code/data/vote_test.csv`, `Code/data/static_tools.csv` |
 | On 31 real youtube-dl bugs FailLoc reaches Acc@1 69.9 / Acc@3 88.2 vs SemLoc's 46.2 / 53.8 (Acc@3 Δ +34.4, CI lower bound +18.3) | `Code/data/rq3_bugsinpy.csv` |
 | Renaming identifiers cuts the constraint-based ranking (spectrum-only Acc@3 71.1 → 56.3) but not the guess or FailLoc | `Code/data/rq3_renamed.csv` |
-| Across six models on a 48-program subset (no CIs), removing the bonus drops SemLoc's Acc@1 by 21–35 points on every model; FailLoc beats SemLoc at Acc@1 on four models and ties it on GPT-6 luna and DeepSeek V4.1 Flash | `Code/data/rq3_families.csv` |
+| Across six models on a 48-program subset, removing the bonus drops SemLoc's Acc@1 by 21–35 points on every model (cluster-bootstrap CI excludes 0 on all six); FailLoc beats SemLoc at Acc@1 on four models (CI excludes 0) and ties it on GPT-6 luna and DeepSeek V4.1 Flash | `Code/data/rq3_families.csv`, `Code/data/rq3_families_ci.csv` |
 | The released BugsInPy runner ranks the LLM's guess instead of the fixed lines, and leaves stale bytecode after its counterfactual patch | `Code/src/flx/bip_score.py`, `Code/src/flx/bip_run.py` |
 
 Contributions, scientific stance and threats to validity: `Paper/analysis/contributions.md`.

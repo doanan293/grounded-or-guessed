@@ -4,7 +4,10 @@
 \subsection{Evaluation audit}
 From the authors' logs we recompute every published configuration under two scorings: the \emph{authors' scoring} as
 implemented in the released script (line-order tie breaking, any delta-debugging hit counted as rank one, programs that
-fail to run dropped from the denominator) and our \emph{fair scoring} (average-rank ties, fixed denominator). We then
+fail to run dropped from the denominator) and our \emph{fair scoring} (average-rank ties, fixed denominator). The
+line-order rule contradicts the paper, which states worst-case tie-breaking throughout (the faulty line ranked last among
+tied lines)~\cite{yang2026semloc}: the script takes a line's position in a stably sorted list, so the earliest tied line
+wins. We then
 remove the guess bonus (listed in the paper's ablation, not described in its method), check whether the counterfactual step changes any ranking, and re-execute SemLoc
 with the paper's own model (Claude Sonnet~4.6) on the dev split.
 
