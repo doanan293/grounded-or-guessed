@@ -66,7 +66,7 @@ lại và chạy lại kiểm thử.
 \label{fig:semloc}
 \end{figure}
 
-\textbf{Điểm thưởng cho dòng LLM tự đoán.} Mã nguồn công khai có một thành phần mà bài báo chỉ nêu trong bảng ablation (dòng ``Fault-line prior only'', Acc@1 42,8\%), không mô tả trong phần phương pháp: ngoài
+\textbf{Điểm thưởng cho dòng LLM tự đoán.} Mã nguồn công khai có một thành phần mà bài báo chỉ nêu trong bảng ablation (dòng ``Fault-line prior only'', Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%), không mô tả trong phần phương pháp: ngoài
 các ràng buộc, LLM còn trả về một dòng lỗi nó tự đoán (trường \texttt{fault\_line}), và dòng này được cộng thêm
 \ConstPriorWeight{} điểm, lớn hơn điểm tối đa 1 của một ràng buộc. Vì vậy dòng LLM tự đoán \emph{luôn} đứng hạng 1, bất
 kể phổ vi phạm ra sao (Hình~\ref{fig:diem-thuong}); đây là trọng tâm của câu hỏi ``grounded hay guessed''.
@@ -138,7 +138,7 @@ trình ở hai mức tải, coi hàm có chi phí tăng theo tải là điểm n
 đề thật). Nhóm học ý tưởng \emph{đối chiếu hai lần thực thi để lọc nhiễu} (nền của CovGate) và khuôn câu hỏi nghiên cứu.
 
 \textbf{Báo cáo sự cố kết hợp LLM}~\cite{medeiros2026crash} gom cụm vết ngăn xếp của hai hệ thống Java công nghiệp, xếp
-hạng phương thức đáng nghi rồi đưa vào prompt; trên 38 lỗi thật, cấu hình tốt nhất định vị được 71\% (27/38 lỗi). Bài học: đưa
+hạng phương thức đáng nghi rồi đưa vào prompt; trên 38 lỗi thật, cấu hình tốt nhất định vị được 27/38 lỗi. Bài học: đưa
 bằng chứng đã khai thác vào prompt giúp LLM (ý tưởng của biến thể có độ phủ từng dòng), và đầu ra LLM cần được kiểm tra.
 
 \label{sec:khoang-trong}%

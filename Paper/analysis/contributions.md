@@ -2,7 +2,7 @@
 
 Mọi con số dưới đây là một macro trong `docs/report/generated/numbers-vi.tex` (sinh từ `data/` bởi `scripts/make_numbers.py`); tên macro ghi trong ngoặc vuông ngay sau số. Kiểm tra lại: `python scripts/check_claims.py docs/analysis/contributions.md`.
 
-**Câu đóng góp (spec §8, tiêu chí 1):** Nhóm tái hiện độc lập SemLoc và chỉ ra rằng hạng 1 của nó là dòng LLM tự đoán theo một lựa chọn thiết kế không được mô tả; gần một nửa nhãn của bộ dữ liệu không trỏ đúng dòng lỗi (nhóm công bố hai bộ nhãn mới); một prompt duy nhất có kiểm thử thất bại — gần với cách nhiều lập trình viên đang làm — thắng quy trình nhiều bước và rẻ hơn khoảng bảy lần; và mọi cách thêm phức tạp mà nhóm thử, cùng phân tích tĩnh, không thêm được gì, vì kiểm thử đủ để gợi ý vị trí lỗi nhưng quá yếu để chứng minh nó.
+**Câu đóng góp (spec §8, tiêu chí 1):** Nhóm tái hiện độc lập SemLoc và chỉ ra rằng hạng 1 của nó là dòng LLM tự đoán theo một lựa chọn thiết kế mà phần phương pháp không mô tả (bài báo chỉ nêu "fault-line prior" trong bảng ablation); gần một nửa nhãn của bộ dữ liệu không trỏ đúng dòng lỗi (nhóm công bố hai bộ nhãn mới); một prompt duy nhất có kiểm thử thất bại — gần với cách nhiều lập trình viên đang làm — thắng quy trình nhiều bước và rẻ hơn khoảng bảy lần; và mọi cách thêm phức tạp mà nhóm thử, cùng phân tích tĩnh, không thêm được gì, vì kiểm thử đủ để gợi ý vị trí lỗi nhưng quá yếu để chứng minh nó.
 
 ## 1. Đóng góp
 

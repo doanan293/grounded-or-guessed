@@ -42,7 +42,7 @@ Nhãn lệch có thể đã có lợi cho SemLoc, vốn xếp nhiều dòng li�
 \label{sec:overclaim}%
 Bài báo SemLoc có những chỗ \emph{tuyên bố quá mức} (overclaim): khẳng định mạnh hơn mức bằng chứng của chính nó cho phép.
 Bản thân điểm thưởng cho dòng LLM đoán là một lựa chọn thiết kế; chỗ tuyên bố quá mức là bài báo quy độ chính xác cho bằng
-chứng thực thi trong khi phần phương pháp không mô tả điểm thưởng quyết định hạng 1 (bảng ablation của bài báo có dòng ``Fault-line prior only'' đạt Acc@1 42,8\%, bằng đúng hệ đầy đủ). Bảng~\ref{tab:overclaim} đặt từng khẳng định cạnh điều nhóm kiểm tra được.
+chứng thực thi trong khi phần phương pháp không mô tả điểm thưởng quyết định hạng 1 (bảng ablation của bài báo có dòng ``Fault-line prior only'' đạt Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%, bằng đúng hệ đầy đủ). Bảng~\ref{tab:overclaim} đặt từng khẳng định cạnh điều nhóm kiểm tra được.
 
 \begin{table}[H]
 \centering
@@ -213,7 +213,7 @@ FailLoc+Cov không đổi đáng kể (Acc@3 $\Delta$ \RenRepairedLlmTestsDAccTh
 \RenRepairedLlmTestsDAccThreeHi] và \RenRepairedLlmCoverageDAccThree{} [\RenRepairedLlmCoverageDAccThreeLo;
 \RenRepairedLlmCoverageDAccThreeHi]).
 \textbf{(c) Họ mô hình} (tập con \ParetoSemlocGeminiThreeEightFlashN{} chương trình, chưa có khoảng tin cậy): bỏ điểm
-thưởng làm Acc@1 của SemLoc giảm ở cả sáu mô hình, từ 21 đến 35 điểm, xuống còn 22\% đến 36\%:
+thưởng làm Acc@1 của SemLoc giảm ở cả sáu mô hình, từ 21 đến 35 điểm:
 Gemini 3.8 Flash từ \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% xuống
 \FamRepairedGeminiThreeEightFlashSemlocNoPriorAccOneMean\%, GPT-6 luna từ \FamRepairedGptSixLunaSemlocAccOneMean\% xuống
 \FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%; với mô hình nào, dòng đầu của SemLoc cũng là dòng LLM đoán. FailLoc hơn SemLoc rõ ở Acc@1 trên bốn trong sáu mô hình (Claude Sonnet 5.5

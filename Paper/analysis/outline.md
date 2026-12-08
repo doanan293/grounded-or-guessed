@@ -9,7 +9,7 @@ công tắc phiên bản: **[1]** có từ `lan1`, **[2]** từ `lan2`, **[F]** 
 Trong thực tế, lập trình viên viết kiểm thử (nhất là khi làm TDD); khi chạy kiểm thử thấy fail — trên máy cá nhân
 (pytest, pre-commit, IDE) hay trên CI — họ đưa kết quả đó cho LLM để tìm chỗ sai. SemLoc đề xuất một quy trình nhiều bước phức tạp hơn nhiều và tuyên bố nó "neo lập luận của LLM
 vào thực thi". Bài này kiểm tra lời tuyên bố đó: (i) dòng hạng 1 của SemLoc luôn là dòng LLM tự đoán, do một điểm
-thưởng không được mô tả; (ii) gần một nửa nhãn của SemFault-250 không trỏ đúng dòng lỗi, và nhãn sai vô tình có lợi
+thưởng mà phần phương pháp không mô tả; (ii) gần một nửa nhãn của SemFault-250 không trỏ đúng dòng lỗi, và nhãn sai vô tình có lợi
 cho SemLoc; (iii) một prompt duy nhất có kiểm thử thất bại — đúng cách lập trình viên vẫn làm — chính xác hơn và rẻ
 hơn khoảng sáu lần; (iv) mọi thứ phức tạp hơn mà nhóm thử (độ phủ từng dòng, gắn thêm vào SemLoc, kiểm chứng bằng bản
 sửa, biểu quyết) và công cụ phân tích tĩnh (ruff, pyrefly) đều không thêm được gì, kèm giải thích cơ chế.

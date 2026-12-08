@@ -295,7 +295,7 @@ def pages(bd) -> None:
     with_fl = {f: v for f, v in fams.items() if "llm_tests" in v}
     clear = {f: v for f, v in with_fl.items() if v["llm_tests"] - v["semloc"] >= 5}
     close = [f for f in with_fl if f not in clear]
-    _title(bd, "ho_mo_hinh.svg", "Sáu họ mô hình: SemLoc dựa vào dòng đoán, FailLoc không thua ở Acc@1")
+    _title(bd, "ho_mo_hinh.svg", "Sáu họ mô hình: SemLoc dựa vào dòng đoán, FailLoc không thua")
     band(bd, "ho_mo_hinh.svg", 5, rq="RQ4")
     groups = []
     for fam, v in fams.items():
@@ -405,7 +405,7 @@ def pages(bd) -> None:
     band(bd, "dong_gop_2.svg", 6, content=3)
     items = [
         ("C1", "RQ1", f"Kiểm tra lại SemLoc: hạng 1 của SemLoc luôn là dòng LLM tự đoán nhờ điểm thưởng {m('ConstPriorWeight')} "
-                      f"mà bài báo không mô tả (overclaim); rà soát nhãn cho thấy {m('LabaudAllMoved')}/{m('LabaudAllN')} "
+                      f"mà phần phương pháp của bài báo không mô tả; rà soát nhãn cho thấy {m('LabaudAllMoved')}/{m('LabaudAllN')} "
                       "nhãn gốc lệch, nhóm công bố hai bộ nhãn mới."),
         ("C2", "RQ2", f"Đề xuất phương pháp FailLoc: chỉ một prompt kèm test fail nhưng hơn SemLoc ở Acc@1 trên cả ba bộ nhãn "
                       f"({m('RqTwoOriginalAllLlmTestsDAccOne')}, {m('RqTwoRepairedAllLlmTestsDAccOne')} và "
@@ -499,7 +499,7 @@ def notes(bd) -> dict:
         "cai_tien_2": "Gói lại, mức hơn của FailLoc so với SemLoc giữ được trên cả ba bộ nhãn và trên lỗi thật, với chi phí thấp "
                       "hơn nhiều. Đây là cải tiến chính của nhóm so với bài gốc.",
         "dong_gop_2": "Đây là nội dung 3: bốn đóng góp, mỗi đóng góp trả lời một câu hỏi nghiên cứu. C1: hạng 1 của SemLoc là "
-                      "dòng LLM đoán nhờ điểm thưởng bài báo không mô tả, và gần một nửa nhãn gốc lệch nên nhóm công bố hai bộ "
+                      "dòng LLM đoán nhờ điểm thưởng mà phần phương pháp của bài báo không mô tả, và gần một nửa nhãn gốc lệch nên nhóm công bố hai bộ "
                       "nhãn mới. C2: FailLoc, chỉ một prompt có test fail, thắng SemLoc trên cả ba bộ nhãn và rẻ hơn nhiều. "
                       "C3: FailLoc thắng nhờ thông tin của test fail, còn thêm phức tạp không giúp. C4: FailLoc vẫn thắng trên "
                       "lỗi thật, gần như không đổi khi mã bị đổi tên, và ở Acc@1 hơn SemLoc rõ trên bốn trong sáu họ mô hình, ngang trên hai họ còn lại.",

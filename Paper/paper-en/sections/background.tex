@@ -17,7 +17,7 @@ each constraint gets an Ochiai score over the constraint-by-test violation matri
 the constraints attributed to it. Counterfactual verification drops constraints violated on passing tests, asks the
 LLM for a one-line patch at each remaining constraint's line, and re-runs the tests. The released code also adds
 \ConstPriorWeight{} to the line the LLM names as its own fault-line guess, more than the maximum constraint score of
-one. The paper's ablation table lists this ``fault-line prior'' (prior only: Acc@1 42.8\%, equal to the full system), but the method
+one. The paper's ablation table lists this ``fault-line prior'' (prior only: Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%, equal to the full system), but the method
 section does not describe it, give its weight, or say that it always ranks the guess first.
 
 \begin{figure}[t]

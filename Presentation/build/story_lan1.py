@@ -279,7 +279,7 @@ def pages(bd) -> None:
 
     # 13. the bonus decides rank 1, and the paper does not say so (overclaim)
     share, n_pairs = _guess_rank1_share()
-    _title(bd, "overclaim.svg", f"Điểm thưởng {m('ConstPriorWeight')} đưa dòng LLM đoán lên hạng 1; bài báo không nói")
+    _title(bd, "overclaim.svg", f"Điểm thưởng {m('ConstPriorWeight')} luôn đưa dòng LLM đoán lên hạng 1")
     band(bd, "overclaim.svg", 5, rq="RQ1")
     rs = sorted(bo["line_scores"], key=lambda r: r["rank"])[:5]
     ser = []
@@ -537,7 +537,7 @@ def notes(bd) -> dict:
                    "và còn giữ khi chấm trên nhãn đã chuẩn hóa? RQ2: một prompt có test fail, phương pháp FailLoc, có định vị "
                    "đúng ít nhất bằng SemLoc không, và rẻ hơn bao nhiêu? RQ3: FailLoc thắng nhờ thông tin gì, và thêm phức "
                    "tạp có giúp không? RQ4: kết luận có còn đúng trên lỗi thật, mã đổi tên và các họ mô hình khác?",
-        "overclaim": f"Đây là kết quả RQ1 đầu tiên. Bước cuối, có trong mã nguồn nhưng bài báo không mô tả, cộng thêm "
+        "overclaim": f"Đây là kết quả RQ1 đầu tiên. Bước cuối, có trong mã nguồn và chỉ được nêu trong bảng ablation của bài báo, cộng thêm "
                      f"{m('ConstPriorWeight')} điểm cho dòng LLM đoán. Ở chương trình {bo['program']}, dòng 73 vượt lên hạng 1 với 1,80 dù dòng 72 "
                      f"có điểm phổ cao nhất. Trên tập test, trong {n_pairs} lượt, hạng 1 của SemLoc là dòng LLM đoán ở "
                      f"{_p(100 * share, 0)}% số lượt; bỏ điểm thưởng thì Acc@1 giảm từ "
