@@ -28,8 +28,10 @@ Code/infra/proxy/config.yaml
 # Course material: the PDFs stay out of the repo; their markdown conversions (with images) are committed.
 # The three assigned papers are kept as PDFs in Reference/papers/.
 docs/requirement/**/*.pdf
-# Member list with e-mail addresses: never published
+# Member list with e-mail addresses: only the markdown without IDs and e-mails is published
 docs/requirement/*.xlsx
+# Originals of converted course documents (only the markdown is published)
+docs/requirement/*.docx
 Presentation/template-vi.pptx
 dist/
 
