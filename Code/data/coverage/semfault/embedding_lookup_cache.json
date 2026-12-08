@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_cache_miss_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_cache_miss_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_fresh_entry_is_returned",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_fresh_entry_is_returned",
    "passed": true,
    "lines": [
     1,
@@ -60,7 +60,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_clearly_expired_entry_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_clearly_expired_entry_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -89,7 +89,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_entry_one_second_before_expiry_is_valid",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_entry_one_second_before_expiry_is_valid",
    "passed": true,
    "lines": [
     1,
@@ -118,7 +118,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_entry_exactly_at_ttl_boundary_is_expired",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_entry_exactly_at_ttl_boundary_is_expired",
    "passed": false,
    "lines": [
     1,
@@ -147,7 +147,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_custom_ttl_still_valid",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_custom_ttl_still_valid",
    "passed": true,
    "lines": [
     1,
@@ -176,7 +176,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_exact_boundary_with_custom_ttl",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_exact_boundary_with_custom_ttl",
    "passed": false,
    "lines": [
     1,
@@ -205,7 +205,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_ttl_below_minimum_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_ttl_below_minimum_raises",
    "passed": true,
    "lines": [
     1,
@@ -226,7 +226,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_ttl_above_maximum_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_ttl_above_maximum_raises",
    "passed": true,
    "lines": [
     1,
@@ -248,7 +248,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_integer_boundary_exact_expiry",
+   "id": "third_party/semloc/benchmark/testcases/test_embedding_lookup_cache.py::test_integer_boundary_exact_expiry",
    "passed": false,
    "lines": [
     1,

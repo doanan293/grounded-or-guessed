@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_rate_of_zero_never_samples",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_rate_of_zero_never_samples",
    "passed": false,
    "lines": [
     7,
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_rate_of_one_always_samples",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_rate_of_one_always_samples",
    "passed": false,
    "lines": [
     7,
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_invalid_rate_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_invalid_rate_raises_value_error",
    "passed": true,
    "lines": [
     7,
@@ -69,7 +69,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_deterministic_for_same_id",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_deterministic_for_same_id",
    "passed": true,
    "lines": [
     7,
@@ -92,7 +92,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_returns_boolean_type",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_returns_boolean_type",
    "passed": true,
    "lines": [
     7,
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_approximate_sample_proportion",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_approximate_sample_proportion",
    "passed": true,
    "lines": [
     7,
@@ -138,7 +138,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_low_rate_samples_fewer_than_high_rate",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_low_rate_samples_fewer_than_high_rate",
    "passed": false,
    "lines": [
     7,
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_sampled_at_low_rate_also_sampled_at_high_rate",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_sampled_at_low_rate_also_sampled_at_high_rate",
    "passed": false,
    "lines": [
     7,
@@ -184,7 +184,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_ten_percent_rate_rough_proportion",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_ten_percent_rate_rough_proportion",
    "passed": false,
    "lines": [
     7,
@@ -207,7 +207,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_default_rate_is_ten_percent",
+   "id": "third_party/semloc/benchmark/testcases/test_log_sampling_decider.py::test_default_rate_is_ten_percent",
    "passed": false,
    "lines": [
     7,

@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_midpoint_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_midpoint_interpolation",
    "passed": true,
    "lines": [
     1,
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_at_first_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_at_first_endpoint",
    "passed": true,
    "lines": [
     1,
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_at_second_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_at_second_endpoint",
    "passed": true,
    "lines": [
     1,
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_degenerate_segment_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_degenerate_segment_raises",
    "passed": true,
    "lines": [
     1,
@@ -94,7 +94,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_above_upper_bound",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_above_upper_bound",
    "passed": false,
    "lines": [
     1,
@@ -118,7 +118,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_below_lower_bound",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_below_lower_bound",
    "passed": false,
    "lines": [
     1,
@@ -142,7 +142,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_above_with_reversed_ratings",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_above_with_reversed_ratings",
    "passed": false,
    "lines": [
     1,
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_below_with_reversed_ratings",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_clamped_below_with_reversed_ratings",
    "passed": false,
    "lines": [
     1,
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_unclamped_allows_extrapolation",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_unclamped_allows_extrapolation",
    "passed": false,
    "lines": [
     1,
@@ -216,7 +216,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_rating_curve.py::test_quarter_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_rating_curve.py::test_quarter_interpolation",
    "passed": true,
    "lines": [
     1,

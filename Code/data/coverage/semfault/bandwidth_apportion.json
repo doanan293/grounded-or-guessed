@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_equal_weights_divide_evenly",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_equal_weights_divide_evenly",
    "passed": true,
    "lines": [
     1,
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_negative_total_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_negative_total_raises",
    "passed": true,
    "lines": [
     1,
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_empty_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_empty_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -72,7 +72,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_all_zero_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_all_zero_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_single_consumer_gets_all",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_single_consumer_gets_all",
    "passed": true,
    "lines": [
     1,
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_total_allocation_preserves_budget_two_consumers",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_total_allocation_preserves_budget_two_consumers",
    "passed": false,
    "lines": [
     1,
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_total_allocation_preserves_budget_three_unequal",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_total_allocation_preserves_budget_three_unequal",
    "passed": false,
    "lines": [
     1,
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_fractional_remainders_distributed",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_fractional_remainders_distributed",
    "passed": false,
    "lines": [
     1,
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_minimum_guarantee_with_remainder_conservation",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_minimum_guarantee_with_remainder_conservation",
    "passed": false,
    "lines": [
     1,
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_weighted_split_seven_three",
+   "id": "third_party/semloc/benchmark/testcases/test_bandwidth_apportion.py::test_weighted_split_seven_three",
    "passed": true,
    "lines": [
     1,

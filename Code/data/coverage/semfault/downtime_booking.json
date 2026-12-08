@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_empty_schedule_accepts_any_valid_window",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_empty_schedule_accepts_any_valid_window",
    "passed": true,
    "lines": [
     1,
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_non_overlapping_windows_accepted",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_non_overlapping_windows_accepted",
    "passed": true,
    "lines": [
     1,
@@ -63,7 +63,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_fully_overlapping_window_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_fully_overlapping_window_rejected",
    "passed": true,
    "lines": [
     1,
@@ -92,7 +92,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_partial_overlap_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_partial_overlap_rejected",
    "passed": true,
    "lines": [
     1,
@@ -121,7 +121,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_invalid_window_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_invalid_window_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_adjacent_window_end_equals_start_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_adjacent_window_end_equals_start_rejected",
    "passed": false,
    "lines": [
     1,
@@ -174,7 +174,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_adjacent_window_start_equals_end_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_adjacent_window_start_equals_end_rejected",
    "passed": false,
    "lines": [
     1,
@@ -205,7 +205,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_schedule_returned_sorted",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_schedule_returned_sorted",
    "passed": true,
    "lines": [
     1,
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_multiple_existing_windows_with_exact_boundary_touch",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_multiple_existing_windows_with_exact_boundary_touch",
    "passed": false,
    "lines": [
     1,
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_candidate_before_all_existing_no_overlap",
+   "id": "third_party/semloc/benchmark/testcases/test_downtime_booking.py::test_candidate_before_all_existing_no_overlap",
    "passed": true,
    "lines": [
     1,

@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_empty_batch_always_accepted",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_empty_batch_always_accepted",
    "passed": true,
    "lines": [
     1,
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_small_batch_under_capacity",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_small_batch_under_capacity",
    "passed": true,
    "lines": [
     1,
@@ -56,7 +56,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_negative_max_jobs_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_negative_max_jobs_raises",
    "passed": true,
    "lines": [
     1,
@@ -76,7 +76,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_non_iterable_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_non_iterable_raises",
    "passed": true,
    "lines": [
     1,
@@ -101,7 +101,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_batch_exceeding_capacity_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_batch_exceeding_capacity_rejected",
    "passed": true,
    "lines": [
     1,
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_batch_at_exact_capacity_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_batch_at_exact_capacity_rejected",
    "passed": false,
    "lines": [
     1,
@@ -153,7 +153,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_batch_one_below_capacity_accepted",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_batch_one_below_capacity_accepted",
    "passed": true,
    "lines": [
     1,
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_zero_capacity_rejects_any_job",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_zero_capacity_rejects_any_job",
    "passed": true,
    "lines": [
     1,
@@ -205,7 +205,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_zero_capacity_accepts_empty_batch",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_zero_capacity_accepts_empty_batch",
    "passed": false,
    "lines": [
     1,
@@ -232,7 +232,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_default_max_jobs_accepts_moderate_batch",
+   "id": "third_party/semloc/benchmark/testcases/test_job_queue_priority.py::test_default_max_jobs_accepts_moderate_batch",
    "passed": true,
    "lines": [
     1,

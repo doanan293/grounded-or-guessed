@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_empty_sequence_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_empty_sequence_raises",
    "passed": true,
    "lines": [
     1,
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_invalid_quantile_above_one",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_invalid_quantile_above_one",
    "passed": true,
    "lines": [
     1,
@@ -45,7 +45,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_invalid_quantile_negative",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_invalid_quantile_negative",
    "passed": true,
    "lines": [
     1,
@@ -67,7 +67,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_median_of_odd_length",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_median_of_odd_length",
    "passed": true,
    "lines": [
     1,
@@ -91,7 +91,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_low_quantile_returns_near_minimum",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_low_quantile_returns_near_minimum",
    "passed": true,
    "lines": [
     1,
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_single_element_at_zero_quantile",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_single_element_at_zero_quantile",
    "passed": true,
    "lines": [
     1,
@@ -139,7 +139,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_single_element_at_full_quantile",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_single_element_at_full_quantile",
    "passed": false,
    "lines": [
     1,
@@ -163,7 +163,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_100th_percentile_returns_maximum",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_100th_percentile_returns_maximum",
    "passed": false,
    "lines": [
     1,
@@ -187,7 +187,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_95th_percentile_large_dataset",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_95th_percentile_large_dataset",
    "passed": true,
    "lines": [
     1,
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_default_quantile_on_twenty_elements",
+   "id": "third_party/semloc/benchmark/testcases/test_percentile_estimator.py::test_default_quantile_on_twenty_elements",
    "passed": true,
    "lines": [
     1,

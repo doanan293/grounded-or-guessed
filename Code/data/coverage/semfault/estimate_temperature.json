@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_midpoint_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_midpoint_interpolation",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_at_left_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_at_left_endpoint",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_at_right_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_at_right_endpoint",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_zero_length_segment_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_zero_length_segment_raises",
    "passed": true,
    "lines": [
     1,
@@ -101,7 +101,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_quarter_position_no_clamp",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_quarter_position_no_clamp",
    "passed": true,
    "lines": [
     1,
@@ -129,7 +129,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_clamp_prevents_extrapolation_above",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_clamp_prevents_extrapolation_above",
    "passed": false,
    "lines": [
     1,
@@ -155,7 +155,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_clamp_prevents_extrapolation_below",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_clamp_prevents_extrapolation_below",
    "passed": false,
    "lines": [
     1,
@@ -181,7 +181,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_extrapolation_above_with_clamp_enabled",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_extrapolation_above_with_clamp_enabled",
    "passed": false,
    "lines": [
     1,
@@ -207,7 +207,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_extrapolation_below_with_clamp_enabled",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_extrapolation_below_with_clamp_enabled",
    "passed": false,
    "lines": [
     1,
@@ -233,7 +233,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_decreasing_temperature_clamp_above",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_temperature.py::test_decreasing_temperature_clamp_above",
    "passed": false,
    "lines": [
     1,

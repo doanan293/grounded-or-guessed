@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_full_window_uniform_load",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_full_window_uniform_load",
    "passed": true,
    "lines": [
     7,
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_series_longer_than_window",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_series_longer_than_window",
    "passed": true,
    "lines": [
     7,
@@ -61,7 +61,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_empty_series_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_empty_series_raises",
    "passed": true,
    "lines": [
     7,
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_invalid_window_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_invalid_window_raises",
    "passed": true,
    "lines": [
     7,
@@ -104,7 +104,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_warmup_returns_none_for_single_sample",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_warmup_returns_none_for_single_sample",
    "passed": true,
    "lines": [
     7,
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_two_samples_with_window_five",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_two_samples_with_window_five",
    "passed": false,
    "lines": [
     7,
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_three_samples_with_window_five",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_three_samples_with_window_five",
    "passed": false,
    "lines": [
     7,
@@ -191,7 +191,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_four_samples_with_window_ten",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_four_samples_with_window_ten",
    "passed": false,
    "lines": [
     7,
@@ -220,7 +220,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_single_sample_with_warmup_one",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_single_sample_with_warmup_one",
    "passed": false,
    "lines": [
     7,
@@ -249,7 +249,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_window_exceeds_max_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_load_rolling_avg.py::test_window_exceeds_max_raises",
    "passed": true,
    "lines": [
     7,

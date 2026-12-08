@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_candidate_end_equals_existing_start",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_candidate_end_equals_existing_start",
    "passed": false,
    "lines": [
     1,
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_candidate_start_equals_existing_end",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_candidate_start_equals_existing_end",
    "passed": false,
    "lines": [
     1,
@@ -63,7 +63,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_adjacent_at_shared_boundary_multiple_existing",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_adjacent_at_shared_boundary_multiple_existing",
    "passed": false,
    "lines": [
     1,
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_candidate_exactly_touches_existing_end_large_values",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_candidate_exactly_touches_existing_end_large_values",
    "passed": false,
    "lines": [
     1,
@@ -123,7 +123,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_no_overlap_with_gap",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_no_overlap_with_gap",
    "passed": true,
    "lines": [
     1,
@@ -153,7 +153,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_clear_overlap_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_clear_overlap_rejected",
    "passed": true,
    "lines": [
     1,
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_empty_schedule_accepts_candidate",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_empty_schedule_accepts_candidate",
    "passed": true,
    "lines": [
     1,
@@ -208,7 +208,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_invalid_candidate_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_inspection_booking.py::test_invalid_candidate_raises_value_error",
    "passed": true,
    "lines": [
     1,

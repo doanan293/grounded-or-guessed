@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_no_prior_events_allows_request",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_no_prior_events_allows_request",
    "passed": true,
    "lines": [
     1,
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_single_event_well_within_limit",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_single_event_well_within_limit",
    "passed": true,
    "lines": [
     1,
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_events_outside_window_are_ignored",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_events_outside_window_are_ignored",
    "passed": true,
    "lines": [
     1,
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_two_recent_events_still_allows",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_two_recent_events_still_allows",
    "passed": true,
    "lines": [
     1,
@@ -111,7 +111,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_gate_blocks_when_limit_reached",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_gate_blocks_when_limit_reached",
    "passed": false,
    "lines": [
     1,
@@ -138,7 +138,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_gate_blocks_when_limit_exceeded",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_gate_blocks_when_limit_exceeded",
    "passed": true,
    "lines": [
     1,
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_exactly_at_limit_with_custom_parameters",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_exactly_at_limit_with_custom_parameters",
    "passed": false,
    "lines": [
     1,
@@ -192,7 +192,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_boundary_event_at_window_edge_is_included",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_boundary_event_at_window_edge_is_included",
    "passed": false,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_invalid_window_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_invalid_window_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -239,7 +239,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_event_gate.py::test_invalid_limit_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_event_gate.py::test_invalid_limit_raises_value_error",
    "passed": true,
    "lines": [
     1,

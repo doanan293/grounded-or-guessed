@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_sum_to_one_equal_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_sum_to_one_equal_weights",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_sum_to_one_different_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_sum_to_one_different_weights",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_sum_to_one_damping_one",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_sum_to_one_damping_one",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_normalized_values_with_non_unit_sum_inputs",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_normalized_values_with_non_unit_sum_inputs",
    "passed": false,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_individual_values_normalized",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestNormalization::test_individual_values_normalized",
    "passed": true,
    "lines": [
     1,
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_damping_zero_preserves_current",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_damping_zero_preserves_current",
    "passed": true,
    "lines": [
     1,
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_damping_one_jumps_to_target",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_damping_one_jumps_to_target",
    "passed": true,
    "lines": [
     1,
@@ -185,7 +185,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_three_element_partial_shift_normalized",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_three_element_partial_shift_normalized",
    "passed": true,
    "lines": [
     1,
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_large_unnormalized_inputs_get_renormalized",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestBlendingBehavior::test_large_unnormalized_inputs_get_renormalized",
    "passed": false,
    "lines": [
     1,
@@ -237,7 +237,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestValidation::test_mismatched_lengths_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestValidation::test_mismatched_lengths_raises",
    "passed": true,
    "lines": [
     1,
@@ -257,7 +257,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestValidation::test_empty_allocation_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestValidation::test_empty_allocation_raises",
    "passed": true,
    "lines": [
     1,
@@ -278,7 +278,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_shift_trust.py::TestValidation::test_damping_out_of_range_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_shift_trust.py::TestValidation::test_damping_out_of_range_raises",
    "passed": true,
    "lines": [
     1,

@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_integer_total_exact_division_pass",
+   "id": "third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_integer_total_exact_division_pass",
    "passed": true,
    "lines": [
     1,
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_truncation_sum_equals_total_fail",
+   "id": "third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_truncation_sum_equals_total_fail",
    "passed": false,
    "lines": [
     1,
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_unequal_weights_sum_preserved_fail",
+   "id": "third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_unequal_weights_sum_preserved_fail",
    "passed": true,
    "lines": [
     1,
@@ -72,7 +72,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_single_recipient_pass",
+   "id": "third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_single_recipient_pass",
    "passed": true,
    "lines": [
     1,
@@ -95,7 +95,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_all_integer_allocations_pass",
+   "id": "third_party/semloc/benchmark/testcases/test_votes_apportion.py::test_all_integer_allocations_pass",
    "passed": true,
    "lines": [
     1,

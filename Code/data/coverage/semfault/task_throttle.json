@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_no_prior_events_allows_task",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_no_prior_events_allows_task",
    "passed": true,
    "lines": [
     1,
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_single_event_within_window",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_single_event_within_window",
    "passed": true,
    "lines": [
     1,
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_events_outside_window_are_ignored",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_events_outside_window_are_ignored",
    "passed": true,
    "lines": [
     1,
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_mixed_inside_and_outside_window",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_mixed_inside_and_outside_window",
    "passed": true,
    "lines": [
     1,
@@ -111,7 +111,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_custom_window_and_limit_under_capacity",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_custom_window_and_limit_under_capacity",
    "passed": true,
    "lines": [
     1,
@@ -138,7 +138,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_exactly_at_limit_denies_task",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_exactly_at_limit_denies_task",
    "passed": false,
    "lines": [
     1,
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_at_limit_with_custom_parameters",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_at_limit_with_custom_parameters",
    "passed": false,
    "lines": [
     1,
@@ -192,7 +192,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_exceeding_limit_denies_task",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_exceeding_limit_denies_task",
    "passed": true,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_boundary_event_on_window_edge_is_included",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_boundary_event_on_window_edge_is_included",
    "passed": false,
    "lines": [
     1,
@@ -246,7 +246,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_task_throttle.py::test_invalid_window_raises_error",
+   "id": "third_party/semloc/benchmark/testcases/test_task_throttle.py::test_invalid_window_raises_error",
    "passed": true,
    "lines": [
     1,

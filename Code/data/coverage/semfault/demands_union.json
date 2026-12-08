@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_disjoint_ascending_ranges",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_disjoint_ascending_ranges",
    "passed": true,
    "lines": [
     1,
@@ -37,7 +37,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_empty_left_list",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_empty_left_list",
    "passed": true,
    "lines": [
     1,
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_empty_right_list",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_empty_right_list",
    "passed": true,
    "lines": [
     1,
@@ -95,7 +95,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_both_empty",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_both_empty",
    "passed": true,
    "lines": [
     1,
@@ -123,7 +123,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_single_element_lists",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_single_element_lists",
    "passed": true,
    "lines": [
     1,
@@ -155,7 +155,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_with_shared_last_element",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_with_shared_last_element",
    "passed": false,
    "lines": [
     1,
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_identical_lists",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_identical_lists",
    "passed": false,
    "lines": [
     1,
@@ -225,7 +225,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_result_length_equals_sum_of_inputs",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_result_length_equals_sum_of_inputs",
    "passed": false,
    "lines": [
     1,
@@ -260,7 +260,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_preserves_duplicates_at_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_merge_preserves_duplicates_at_boundary",
    "passed": false,
    "lines": [
     1,
@@ -295,7 +295,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demands_union.py::test_negative_values_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_demands_union.py::test_negative_values_rejected",
    "passed": true,
    "lines": [
     1,

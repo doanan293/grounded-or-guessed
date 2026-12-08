@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_positive_window_required",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_positive_window_required",
    "passed": true,
    "lines": [
     1,
@@ -24,7 +24,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_empty_readings_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_empty_readings_rejected",
    "passed": true,
    "lines": [
     1,
@@ -46,7 +46,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_exact_window_match",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_exact_window_match",
    "passed": true,
    "lines": [
     1,
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_window_larger_than_samples",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_window_larger_than_samples",
    "passed": false,
    "lines": [
     1,
@@ -100,7 +100,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_single_reading_single_window",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_single_reading_single_window",
    "passed": true,
    "lines": [
     1,
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_warmup_not_met_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_warmup_not_met_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_two_readings_window_of_five",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_two_readings_window_of_five",
    "passed": false,
    "lines": [
     1,
@@ -181,7 +181,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_three_readings_window_of_ten",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_three_readings_window_of_ten",
    "passed": false,
    "lines": [
     1,
@@ -208,7 +208,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_sliding_window_uses_last_entries",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_sliding_window_uses_last_entries",
    "passed": true,
    "lines": [
     1,
@@ -235,7 +235,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_single_reading_large_window",
+   "id": "third_party/semloc/benchmark/testcases/test_fuel_moving_mean.py::test_single_reading_large_window",
    "passed": false,
    "lines": [
     1,

@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_all_positions_kept",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_all_positions_kept",
    "passed": true,
    "lines": [
     1,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_all_positions_masked",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_all_positions_masked",
    "passed": true,
    "lines": [
     1,
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -79,7 +79,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_single_element_both_true",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_single_element_both_true",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_single_element_both_false",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_single_element_both_false",
    "passed": true,
    "lines": [
     1,
@@ -135,7 +135,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_conjunction_blocks_when_one_mask_is_false",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_conjunction_blocks_when_one_mask_is_false",
    "passed": false,
    "lines": [
     1,
@@ -163,7 +163,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_mixed_masks_conjunction_semantics",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_mixed_masks_conjunction_semantics",
    "passed": false,
    "lines": [
     1,
@@ -191,7 +191,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_causal_and_padding_mask_overlap",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_causal_and_padding_mask_overlap",
    "passed": false,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_alternating_masks_produce_no_overlap",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_alternating_masks_produce_no_overlap",
    "passed": false,
    "lines": [
     1,
@@ -247,7 +247,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_result_length_matches_input",
+   "id": "third_party/semloc/benchmark/testcases/test_attention_mask_merge.py::test_result_length_matches_input",
    "passed": true,
    "lines": [
     1,

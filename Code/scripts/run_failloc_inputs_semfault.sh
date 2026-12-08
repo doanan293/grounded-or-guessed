@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FailLoc 2x2 on the SemFault test split: +Err, -Name, -Name+Err; 3 runs each (Gemini, no coverage).
 set -u
-cd /home/andv/personal/HUST/principle-technique-program-analysis/.claude/worktrees/failloc-err
+cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
 export PYTHONPATH=src
 M=gemini-3.8-flash-high

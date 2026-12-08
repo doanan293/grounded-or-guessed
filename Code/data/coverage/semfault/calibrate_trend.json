@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_midpoint_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_midpoint_interpolation",
    "passed": true,
    "lines": [
     1,
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_at_start_point",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_at_start_point",
    "passed": true,
    "lines": [
     1,
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_at_end_point",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_at_end_point",
    "passed": true,
    "lines": [
     1,
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_zero_length_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_zero_length_raises",
    "passed": true,
    "lines": [
     1,
@@ -94,7 +94,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_prevents_extrapolation_above",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_prevents_extrapolation_above",
    "passed": false,
    "lines": [
     1,
@@ -118,7 +118,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_prevents_extrapolation_below",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_prevents_extrapolation_below",
    "passed": false,
    "lines": [
     1,
@@ -142,7 +142,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_with_decreasing_trend_above",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_with_decreasing_trend_above",
    "passed": false,
    "lines": [
     1,
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_with_decreasing_trend_below",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_clamp_with_decreasing_trend_below",
    "passed": false,
    "lines": [
     1,
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_no_clamp_allows_extrapolation",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_no_clamp_allows_extrapolation",
    "passed": false,
    "lines": [
     1,
@@ -216,7 +216,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_quarter_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_calibrate_trend.py::test_quarter_interpolation",
    "passed": true,
    "lines": [
     1,

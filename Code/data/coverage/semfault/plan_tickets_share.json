@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_equal_weights_even_split",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_equal_weights_even_split",
    "passed": true,
    "lines": [
     1,
@@ -37,7 +37,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_single_bucket_gets_all",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_single_bucket_gets_all",
    "passed": true,
    "lines": [
     1,
@@ -71,7 +71,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_float_mode_preserves_fractions",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_float_mode_preserves_fractions",
    "passed": true,
    "lines": [
     1,
@@ -105,7 +105,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_empty_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_empty_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -126,7 +126,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_negative_total_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_negative_total_raises",
    "passed": true,
    "lines": [
     1,
@@ -149,7 +149,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_integer_allocation_sums_to_total_three_buckets",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_integer_allocation_sums_to_total_three_buckets",
    "passed": false,
    "lines": [
     1,
@@ -183,7 +183,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_integer_allocation_sums_to_total_unequal_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_integer_allocation_sums_to_total_unequal_weights",
    "passed": false,
    "lines": [
     1,
@@ -217,7 +217,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_integer_allocation_sums_to_total_large",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_integer_allocation_sums_to_total_large",
    "passed": false,
    "lines": [
     1,
@@ -251,7 +251,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_minimum_floor_applied",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_minimum_floor_applied",
    "passed": true,
    "lines": [
     1,
@@ -285,7 +285,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_two_equal_weights_odd_total",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_tickets_share.py::test_two_equal_weights_odd_total",
    "passed": false,
    "lines": [
     1,

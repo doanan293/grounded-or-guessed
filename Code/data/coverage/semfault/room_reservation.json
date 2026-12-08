@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_new_interval_starts_exactly_where_existing_ends",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_new_interval_starts_exactly_where_existing_ends",
    "passed": false,
    "lines": [
     1,
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_new_interval_ends_exactly_where_existing_starts",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_new_interval_ends_exactly_where_existing_starts",
    "passed": false,
    "lines": [
     1,
@@ -63,7 +63,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_touching_at_start_boundary_with_multiple_existing",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_touching_at_start_boundary_with_multiple_existing",
    "passed": false,
    "lines": [
     1,
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_touching_at_end_boundary_with_multiple_existing",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestBoundaryOverlapDetection::test_touching_at_end_boundary_with_multiple_existing",
    "passed": false,
    "lines": [
     1,
@@ -123,7 +123,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_empty_schedule_accepts_valid_interval",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_empty_schedule_accepts_valid_interval",
    "passed": true,
    "lines": [
     1,
@@ -152,7 +152,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_clearly_separated_intervals",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_clearly_separated_intervals",
    "passed": true,
    "lines": [
     1,
@@ -182,7 +182,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_clearly_overlapping_intervals_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_clearly_overlapping_intervals_rejected",
    "passed": true,
    "lines": [
     1,
@@ -210,7 +210,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_interval_inserted_in_sorted_order",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestNonOverlappingReservations::test_interval_inserted_in_sorted_order",
    "passed": true,
    "lines": [
     1,
@@ -240,7 +240,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestValidationBehavior::test_invalid_interval_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestValidationBehavior::test_invalid_interval_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -261,7 +261,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_room_reservation.py::TestValidationBehavior::test_too_short_interval_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_room_reservation.py::TestValidationBehavior::test_too_short_interval_raises_value_error",
    "passed": true,
    "lines": [
     1,

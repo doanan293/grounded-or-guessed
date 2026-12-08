@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_equal_split_no_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_equal_split_no_fee",
    "passed": true,
    "lines": [
     1,
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_single_participant_no_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_single_participant_no_fee",
    "passed": true,
    "lines": [
     1,
@@ -61,7 +61,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_weighted_split_no_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_weighted_split_no_fee",
    "passed": true,
    "lines": [
     1,
@@ -90,7 +90,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_empty_ratios_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_empty_ratios_raises",
    "passed": true,
    "lines": [
     1,
@@ -110,7 +110,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_negative_amount_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_negative_amount_raises",
    "passed": true,
    "lines": [
     1,
@@ -132,7 +132,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_fee_deducted_from_total_pool",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_fee_deducted_from_total_pool",
    "passed": false,
    "lines": [
     1,
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_fee_exceeds_pool_gives_zero",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_fee_exceeds_pool_gives_zero",
    "passed": true,
    "lines": [
     1,
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_weighted_split_with_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_weighted_split_with_fee",
    "passed": false,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_total_payouts_equal_net_pool",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_total_payouts_equal_net_pool",
    "passed": false,
    "lines": [
     1,
@@ -248,7 +248,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_fee_applied_once_not_per_participant",
+   "id": "third_party/semloc/benchmark/testcases/test_allocate_budget_cut.py::test_fee_applied_once_not_per_participant",
    "passed": false,
    "lines": [
     1,

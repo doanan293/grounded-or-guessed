@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_first_deployment_event_initializes_counter",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_first_deployment_event_initializes_counter",
    "passed": true,
    "lines": [
     1,
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_successive_increments_without_ceiling",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_successive_increments_without_ceiling",
    "passed": true,
    "lines": [
     1,
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_independent_keys_tracked_separately",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_independent_keys_tracked_separately",
    "passed": true,
    "lines": [
     1,
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_empty_key_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_empty_key_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -104,7 +104,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_below_ceiling_increments_normally",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_below_ceiling_increments_normally",
    "passed": true,
    "lines": [
     1,
@@ -132,7 +132,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_reaches_ceiling_exactly",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_reaches_ceiling_exactly",
    "passed": true,
    "lines": [
     1,
@@ -160,7 +160,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_stays_at_ceiling_on_repeated_calls",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_stays_at_ceiling_on_repeated_calls",
    "passed": false,
    "lines": [
     1,
@@ -189,7 +189,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_never_exceeds_ceiling",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_never_exceeds_ceiling",
    "passed": true,
    "lines": [
     1,
@@ -217,7 +217,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_ceiling_of_one_clamps_immediately",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_ceiling_of_one_clamps_immediately",
    "passed": false,
    "lines": [
     1,
@@ -246,7 +246,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_at_ceiling_does_not_decrease",
+   "id": "third_party/semloc/benchmark/testcases/test_track_deployment.py::test_counter_at_ceiling_does_not_decrease",
    "passed": false,
    "lines": [
     1,

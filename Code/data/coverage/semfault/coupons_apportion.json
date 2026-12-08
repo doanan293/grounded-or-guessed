@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_empty_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_empty_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -24,7 +24,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_negative_total_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_negative_total_raises",
    "passed": true,
    "lines": [
     1,
@@ -47,7 +47,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_zero_weight_sum_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_zero_weight_sum_raises",
    "passed": true,
    "lines": [
     1,
@@ -72,7 +72,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_equal_weights_even_split",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_equal_weights_even_split",
    "passed": true,
    "lines": [
     1,
@@ -106,7 +106,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_single_recipient_gets_all",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_single_recipient_gets_all",
    "passed": true,
    "lines": [
     1,
@@ -140,7 +140,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_integer_allocation_sums_to_total",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_integer_allocation_sums_to_total",
    "passed": true,
    "lines": [
     1,
@@ -174,7 +174,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_uneven_weights_sum_preserved",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_uneven_weights_sum_preserved",
    "passed": false,
    "lines": [
     1,
@@ -208,7 +208,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_large_prime_total_distributed_exactly",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_large_prime_total_distributed_exactly",
    "passed": false,
    "lines": [
     1,
@@ -242,7 +242,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_float_mode_preserves_exact_proportions",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_float_mode_preserves_exact_proportions",
    "passed": true,
    "lines": [
     1,
@@ -276,7 +276,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_minimum_guarantee_applied",
+   "id": "third_party/semloc/benchmark/testcases/test_coupons_apportion.py::test_minimum_guarantee_applied",
    "passed": true,
    "lines": [
     1,

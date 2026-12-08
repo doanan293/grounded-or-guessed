@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_output_sums_to_one_equal_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_output_sums_to_one_equal_weights",
    "passed": true,
    "lines": [
     1,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_output_sums_to_one_unequal_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_output_sums_to_one_unequal_weights",
    "passed": true,
    "lines": [
     1,
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_output_sums_to_one_three_slots",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_output_sums_to_one_three_slots",
    "passed": true,
    "lines": [
     1,
@@ -87,7 +87,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_normalization_with_damping_one",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_normalization_with_damping_one",
    "passed": true,
    "lines": [
     1,
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_normalization_when_interpolated_sum_differs_from_one",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_normalization_when_interpolated_sum_differs_from_one",
    "passed": true,
    "lines": [
     1,
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_normalized_values_correct_four_slots",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationRequired::test_normalized_values_correct_four_slots",
    "passed": true,
    "lines": [
     1,
@@ -171,7 +171,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationWithNonUnitSum::test_current_not_summing_to_one",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationWithNonUnitSum::test_current_not_summing_to_one",
    "passed": false,
    "lines": [
     1,
@@ -199,7 +199,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationWithNonUnitSum::test_target_not_summing_to_one",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestNormalizationWithNonUnitSum::test_target_not_summing_to_one",
    "passed": false,
    "lines": [
     1,
@@ -227,7 +227,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -246,7 +246,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_empty_allocation_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_empty_allocation_raises",
    "passed": true,
    "lines": [
     1,
@@ -266,7 +266,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_out_of_range_current_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_out_of_range_current_raises",
    "passed": true,
    "lines": [
     1,
@@ -289,7 +289,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_single_slot_returns_one",
+   "id": "third_party/semloc/benchmark/testcases/test_ad_mix.py::TestBasicBehavior::test_single_slot_returns_one",
    "passed": true,
    "lines": [
     1,

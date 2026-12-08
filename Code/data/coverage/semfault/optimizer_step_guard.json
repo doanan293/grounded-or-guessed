@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_normal_loss_allows_step",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_normal_loss_allows_step",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_zero_loss_allows_step",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_zero_loss_allows_step",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_loss_exceeding_max_skips_step",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_loss_exceeding_max_skips_step",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_loss_exactly_at_max_allows_step",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_loss_exactly_at_max_allows_step",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_negative_loss_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_negative_loss_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -129,7 +129,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_non_numeric_raises_type_error",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_non_numeric_raises_type_error",
    "passed": true,
    "lines": [
     1,
@@ -150,7 +150,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_nan_loss_skips_step",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_nan_loss_skips_step",
    "passed": false,
    "lines": [
     1,
@@ -176,7 +176,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_nan_with_custom_max_loss_skips_step",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_nan_with_custom_max_loss_skips_step",
    "passed": false,
    "lines": [
     1,
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_custom_max_loss_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_custom_max_loss_boundary",
    "passed": true,
    "lines": [
     1,
@@ -230,7 +230,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_very_small_positive_loss_allows_step",
+   "id": "third_party/semloc/benchmark/testcases/test_optimizer_step_guard.py::test_very_small_positive_loss_allows_step",
    "passed": true,
    "lines": [
     1,

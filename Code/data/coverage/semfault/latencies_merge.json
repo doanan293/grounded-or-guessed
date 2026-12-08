@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_disjoint_non_overlapping_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_disjoint_non_overlapping_streams",
    "passed": true,
    "lines": [
     1,
@@ -42,7 +42,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_empty_left_stream",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_empty_left_stream",
    "passed": true,
    "lines": [
     1,
@@ -74,7 +74,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_empty_right_stream",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_empty_right_stream",
    "passed": true,
    "lines": [
     1,
@@ -106,7 +106,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_both_empty_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_both_empty_streams",
    "passed": true,
    "lines": [
     1,
@@ -136,7 +136,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_single_element_streams_different_values",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_single_element_streams_different_values",
    "passed": true,
    "lines": [
     1,
@@ -172,7 +172,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_preserves_duplicates_across_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_preserves_duplicates_across_streams",
    "passed": true,
    "lines": [
     1,
@@ -213,7 +213,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_identical_single_element_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_identical_single_element_streams",
    "passed": false,
    "lines": [
     1,
@@ -252,7 +252,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_preserves_all_when_last_elements_match",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_preserves_all_when_last_elements_match",
    "passed": false,
    "lines": [
     1,
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_fully_identical_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_fully_identical_streams",
    "passed": false,
    "lines": [
     1,
@@ -336,7 +336,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_result_length_equals_sum_of_inputs",
+   "id": "third_party/semloc/benchmark/testcases/test_latencies_merge.py::test_merge_result_length_equals_sum_of_inputs",
    "passed": true,
    "lines": [
     1,

@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_negative_total_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_negative_total_raises",
    "passed": true,
    "lines": [
     1,
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_negative_minimum_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_negative_minimum_raises",
    "passed": true,
    "lines": [
     1,
@@ -44,7 +44,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_empty_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_empty_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -67,7 +67,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_equal_weights_even_split",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_equal_weights_even_split",
    "passed": true,
    "lines": [
     1,
@@ -95,7 +95,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_single_consumer_gets_all",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_single_consumer_gets_all",
    "passed": true,
    "lines": [
     1,
@@ -123,7 +123,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_total_allocation_matches_pool_equal_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_total_allocation_matches_pool_equal_weights",
    "passed": true,
    "lines": [
     1,
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_total_allocation_matches_pool_unequal_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_total_allocation_matches_pool_unequal_weights",
    "passed": false,
    "lines": [
     1,
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_fractional_quotas_round_correctly",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_fractional_quotas_round_correctly",
    "passed": false,
    "lines": [
     1,
@@ -207,7 +207,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_minimum_guarantee_with_small_weight",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_minimum_guarantee_with_small_weight",
    "passed": true,
    "lines": [
     1,
@@ -235,7 +235,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_seven_consumers_total_preserved",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_allocator_service.py::test_seven_consumers_total_preserved",
    "passed": false,
    "lines": [
     1,

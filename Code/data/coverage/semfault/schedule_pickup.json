@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_empty_timeline_accepts_booking",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_empty_timeline_accepts_booking",
    "passed": true,
    "lines": [
     1,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_clearly_overlapping_windows_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_clearly_overlapping_windows_rejected",
    "passed": true,
    "lines": [
     1,
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_non_overlapping_windows_accepted",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_non_overlapping_windows_accepted",
    "passed": true,
    "lines": [
     1,
@@ -87,7 +87,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_invalid_window_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_invalid_window_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -110,7 +110,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_window_end_touches_existing_start",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_window_end_touches_existing_start",
    "passed": false,
    "lines": [
     1,
@@ -138,7 +138,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_window_start_touches_existing_end",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_window_start_touches_existing_end",
    "passed": false,
    "lines": [
     1,
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_both_boundaries_touch_existing_slots",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_both_boundaries_touch_existing_slots",
    "passed": false,
    "lines": [
     1,
@@ -194,7 +194,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_touch_with_multiple_existing_bookings",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_touch_with_multiple_existing_bookings",
    "passed": false,
    "lines": [
     1,
@@ -222,7 +222,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_single_point_touch_at_end",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_single_point_touch_at_end",
    "passed": false,
    "lines": [
     1,
@@ -250,7 +250,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_single_point_touch_at_start",
+   "id": "third_party/semloc/benchmark/testcases/test_schedule_pickup.py::test_adjacent_single_point_touch_at_start",
    "passed": false,
    "lines": [
     1,

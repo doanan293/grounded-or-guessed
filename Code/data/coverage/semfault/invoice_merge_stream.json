@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_disjoint_streams_interleave_correctly",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_disjoint_streams_interleave_correctly",
    "passed": true,
    "lines": [
     1,
@@ -41,7 +41,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_empty_left_stream_returns_right",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_empty_left_stream_returns_right",
    "passed": true,
    "lines": [
     1,
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_empty_right_stream_returns_left",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_empty_right_stream_returns_left",
    "passed": true,
    "lines": [
     1,
@@ -105,7 +105,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_both_streams_empty",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_both_streams_empty",
    "passed": true,
    "lines": [
     1,
@@ -136,7 +136,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_unsorted_input_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_unsorted_input_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -156,7 +156,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_duplicate_ids_across_streams_preserved",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_duplicate_ids_across_streams_preserved",
    "passed": true,
    "lines": [
     1,
@@ -196,7 +196,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_single_shared_element_at_end",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_single_shared_element_at_end",
    "passed": false,
    "lines": [
     1,
@@ -239,7 +239,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_identical_streams_preserve_all_entries",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_identical_streams_preserve_all_entries",
    "passed": false,
    "lines": [
     1,
@@ -278,7 +278,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_single_common_element_only",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_single_common_element_only",
    "passed": false,
    "lines": [
     1,
@@ -316,7 +316,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_large_overlap_at_tail_preserves_count",
+   "id": "third_party/semloc/benchmark/testcases/test_invoice_merge_stream.py::test_large_overlap_at_tail_preserves_count",
    "passed": false,
    "lines": [
     1,

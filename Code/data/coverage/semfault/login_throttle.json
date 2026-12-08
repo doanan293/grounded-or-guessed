@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_no_prior_attempts_allows_login",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_no_prior_attempts_allows_login",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_few_attempts_well_under_limit",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_few_attempts_well_under_limit",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_old_attempts_outside_window_ignored",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_old_attempts_outside_window_ignored",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_exceeding_limit_denies_login",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_exceeding_limit_denies_login",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_exactly_at_limit_denies_login",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_exactly_at_limit_denies_login",
    "passed": false,
    "lines": [
     1,
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_one_below_limit_allows_login",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_one_below_limit_allows_login",
    "passed": true,
    "lines": [
     1,
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_limit_of_one_with_one_recent_attempt",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_limit_of_one_with_one_recent_attempt",
    "passed": false,
    "lines": [
     1,
@@ -185,7 +185,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_limit_of_one_with_no_recent_attempts",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_limit_of_one_with_no_recent_attempts",
    "passed": true,
    "lines": [
     1,
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_mixed_old_and_recent_timestamps",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_mixed_old_and_recent_timestamps",
    "passed": false,
    "lines": [
     1,
@@ -237,7 +237,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_login_throttle.py::test_invalid_window_raises_error",
+   "id": "third_party/semloc/benchmark/testcases/test_login_throttle.py::test_invalid_window_raises_error",
    "passed": true,
    "lines": [
     1,

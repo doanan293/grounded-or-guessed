@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_disjoint_depth_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_disjoint_depth_streams",
    "passed": true,
    "lines": [
     1,
@@ -40,7 +40,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_empty_left_stream",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_empty_left_stream",
    "passed": true,
    "lines": [
     1,
@@ -70,7 +70,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_empty_right_stream",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_empty_right_stream",
    "passed": true,
    "lines": [
     1,
@@ -100,7 +100,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_both_empty",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_both_empty",
    "passed": true,
    "lines": [
     1,
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_duplicate_interior_levels",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_duplicate_interior_levels",
    "passed": true,
    "lines": [
     1,
@@ -169,7 +169,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_identical_single_element_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_identical_single_element_streams",
    "passed": false,
    "lines": [
     1,
@@ -206,7 +206,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_shared_tail_level_preserved",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_shared_tail_level_preserved",
    "passed": false,
    "lines": [
     1,
@@ -248,7 +248,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_all_elements_identical",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_all_elements_identical",
    "passed": false,
    "lines": [
     1,
@@ -286,7 +286,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_total_count_with_shared_last",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_total_count_with_shared_last",
    "passed": false,
    "lines": [
     1,
@@ -324,7 +324,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_combine_depths.py::test_unsorted_input_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_combine_depths.py::test_unsorted_input_raises",
    "passed": true,
    "lines": [
     1,

@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_equal_weights_divide_evenly",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_equal_weights_divide_evenly",
    "passed": true,
    "lines": [
     1,
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_single_recipient_gets_all",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_single_recipient_gets_all",
    "passed": true,
    "lines": [
     1,
@@ -61,7 +61,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_zero_total_returns_zeros",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_zero_total_returns_zeros",
    "passed": true,
    "lines": [
     1,
@@ -90,7 +90,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_negative_total_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_negative_total_raises",
    "passed": true,
    "lines": [
     1,
@@ -110,7 +110,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_empty_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_empty_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -132,7 +132,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_total_allocation_sums_to_total_uneven_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_total_allocation_sums_to_total_uneven_weights",
    "passed": false,
    "lines": [
     1,
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_total_preserved_with_two_thirds_split",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_total_preserved_with_two_thirds_split",
    "passed": false,
    "lines": [
     1,
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_proportional_distribution_five_workers",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_proportional_distribution_five_workers",
    "passed": false,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_minimum_floor_applied",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_minimum_floor_applied",
    "passed": true,
    "lines": [
     1,
@@ -248,7 +248,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_large_pool_proportional_accuracy",
+   "id": "third_party/semloc/benchmark/testcases/test_cpu_allocator.py::test_large_pool_proportional_accuracy",
    "passed": true,
    "lines": [
     1,

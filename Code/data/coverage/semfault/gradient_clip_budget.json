@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_empty_gradient_list",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_empty_gradient_list",
    "passed": true,
    "lines": [
     1,
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_negative_max_norm_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_negative_max_norm_raises",
    "passed": true,
    "lines": [
     1,
@@ -50,7 +50,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_zero_max_norm_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_zero_max_norm_raises",
    "passed": true,
    "lines": [
     1,
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_gradients_within_budget_unchanged",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_gradients_within_budget_unchanged",
    "passed": true,
    "lines": [
     1,
@@ -103,7 +103,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_single_gradient_within_budget",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_single_gradient_within_budget",
    "passed": true,
    "lines": [
     1,
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_clipped_norm_equals_max_norm",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_clipped_norm_equals_max_norm",
    "passed": false,
    "lines": [
     1,
@@ -164,7 +164,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_clipped_uniform_gradients_norm",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_clipped_uniform_gradients_norm",
    "passed": false,
    "lines": [
     1,
@@ -195,7 +195,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_direction_preserved_after_clipping",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_direction_preserved_after_clipping",
    "passed": true,
    "lines": [
     1,
@@ -226,7 +226,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_large_gradient_vector_clipped_correctly",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_large_gradient_vector_clipped_correctly",
    "passed": false,
    "lines": [
     1,
@@ -257,7 +257,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_scale_factor_precision",
+   "id": "third_party/semloc/benchmark/testcases/test_gradient_clip_budget.py::test_scale_factor_precision",
    "passed": false,
    "lines": [
     1,

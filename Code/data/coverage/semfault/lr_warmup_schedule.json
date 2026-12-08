@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_negative_step_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_negative_step_raises",
    "passed": true,
    "lines": [
     1,
@@ -24,7 +24,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_zero_warmup_steps_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_zero_warmup_steps_raises",
    "passed": true,
    "lines": [
     1,
@@ -43,7 +43,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_negative_warmup_steps_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_negative_warmup_steps_raises",
    "passed": true,
    "lines": [
     1,
@@ -62,7 +62,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_well_past_warmup_returns_base_lr",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_well_past_warmup_returns_base_lr",
    "passed": true,
    "lines": [
     1,
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_midpoint_warmup",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_midpoint_warmup",
    "passed": false,
    "lines": [
     1,
@@ -108,7 +108,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_step_zero_returns_zero_lr",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_step_zero_returns_zero_lr",
    "passed": false,
    "lines": [
     1,
@@ -132,7 +132,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_last_warmup_step_returns_base_lr",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_last_warmup_step_returns_base_lr",
    "passed": true,
    "lines": [
     1,
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_step_one_returns_one_percent",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_step_one_returns_one_percent",
    "passed": false,
    "lines": [
     1,
@@ -178,7 +178,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_linear_monotonicity",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_linear_monotonicity",
    "passed": true,
    "lines": [
     1,
@@ -203,7 +203,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_quarter_warmup",
+   "id": "third_party/semloc/benchmark/testcases/test_lr_warmup_schedule.py::test_quarter_warmup",
    "passed": false,
    "lines": [
     1,

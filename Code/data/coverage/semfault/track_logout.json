@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_first_logout_increments_from_zero",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_first_logout_increments_from_zero",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_multiple_logouts_without_cap",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_multiple_logouts_without_cap",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_existing_counter_increments",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_existing_counter_increments",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_cap_below_minimum_raises_error",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_cap_below_minimum_raises_error",
    "passed": true,
    "lines": [
     1,
@@ -101,7 +101,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_counter_does_not_exceed_cap",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_counter_does_not_exceed_cap",
    "passed": true,
    "lines": [
     1,
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_counter_stays_at_cap_on_repeated_logouts",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_counter_stays_at_cap_on_repeated_logouts",
    "passed": false,
    "lines": [
     1,
@@ -156,7 +156,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_counter_reaches_cap_exactly",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_counter_reaches_cap_exactly",
    "passed": true,
    "lines": [
     1,
@@ -183,7 +183,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_cap_stability_over_many_iterations",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_cap_stability_over_many_iterations",
    "passed": false,
    "lines": [
     1,
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_independent_keys_tracked_separately",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_independent_keys_tracked_separately",
    "passed": true,
    "lines": [
     1,
@@ -237,7 +237,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_track_logout.py::test_cap_one_pins_counter_at_one",
+   "id": "third_party/semloc/benchmark/testcases/test_track_logout.py::test_cap_one_pins_counter_at_one",
    "passed": true,
    "lines": [
     1,

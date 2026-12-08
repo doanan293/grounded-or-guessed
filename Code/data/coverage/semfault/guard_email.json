@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_no_prior_activity_allows_email",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_no_prior_activity_allows_email",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_well_below_limit_allows_email",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_well_below_limit_allows_email",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_old_timestamps_are_excluded",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_old_timestamps_are_excluded",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_clearly_over_limit_blocks_email",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_clearly_over_limit_blocks_email",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_invalid_window_raises_error",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_invalid_window_raises_error",
    "passed": true,
    "lines": [
     1,
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_exactly_at_limit_should_block",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_exactly_at_limit_should_block",
    "passed": false,
    "lines": [
     1,
@@ -153,7 +153,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_one_below_limit_still_allows",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_one_below_limit_still_allows",
    "passed": true,
    "lines": [
     1,
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_at_limit_with_small_limit",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_at_limit_with_small_limit",
    "passed": false,
    "lines": [
     1,
@@ -205,7 +205,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_at_limit_boundary_custom_window",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_at_limit_boundary_custom_window",
    "passed": false,
    "lines": [
     1,
@@ -231,7 +231,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_email.py::test_mixed_old_and_recent_at_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_email.py::test_mixed_old_and_recent_at_boundary",
    "passed": false,
    "lines": [
     1,

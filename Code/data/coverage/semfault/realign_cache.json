@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_empty_allocation_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_empty_allocation_raises",
    "passed": true,
    "lines": [
     1,
@@ -44,7 +44,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_damping_out_of_range_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_damping_out_of_range_raises",
    "passed": true,
    "lines": [
     1,
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_zero_damping_preserves_proportions",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_zero_damping_preserves_proportions",
    "passed": true,
    "lines": [
     1,
@@ -92,7 +92,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_output_sums_to_one_uniform",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_output_sums_to_one_uniform",
    "passed": true,
    "lines": [
     1,
@@ -118,7 +118,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_output_sums_to_one_skewed",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_output_sums_to_one_skewed",
    "passed": true,
    "lines": [
     1,
@@ -144,7 +144,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_full_damping_reaches_target_proportions",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_full_damping_reaches_target_proportions",
    "passed": true,
    "lines": [
     1,
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_single_tier_returns_unit",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_single_tier_returns_unit",
    "passed": true,
    "lines": [
     1,
@@ -196,7 +196,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_normalization_with_large_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_normalization_with_large_weights",
    "passed": false,
    "lines": [
     1,
@@ -222,7 +222,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_realign_cache.py::test_partial_damping_intermediate_values",
+   "id": "third_party/semloc/benchmark/testcases/test_realign_cache.py::test_partial_damping_intermediate_values",
    "passed": true,
    "lines": [
     1,

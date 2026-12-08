@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_no_existing_reservations",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_no_existing_reservations",
    "passed": true,
    "lines": [
     1,
@@ -28,7 +28,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_clearly_disjoint_reservations",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_clearly_disjoint_reservations",
    "passed": true,
    "lines": [
     1,
@@ -54,7 +54,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_full_containment_detected",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_full_containment_detected",
    "passed": true,
    "lines": [
     1,
@@ -80,7 +80,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_partial_overlap_at_start",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_partial_overlap_at_start",
    "passed": true,
    "lines": [
     1,
@@ -106,7 +106,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_invalid_candidate_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_invalid_candidate_raises",
    "passed": true,
    "lines": [
     1,
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_candidate_ends_at_existing_start_shared_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_candidate_ends_at_existing_start_shared_endpoint",
    "passed": false,
    "lines": [
     1,
@@ -153,7 +153,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_candidate_starts_at_existing_end_shared_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_candidate_starts_at_existing_end_shared_endpoint",
    "passed": false,
    "lines": [
     1,
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_adjacent_but_no_shared_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_adjacent_but_no_shared_endpoint",
    "passed": true,
    "lines": [
     1,
@@ -205,7 +205,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_multiple_bookings_one_boundary_touch",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_multiple_bookings_one_boundary_touch",
    "passed": false,
    "lines": [
     1,
@@ -231,7 +231,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_identical_reservation",
+   "id": "third_party/semloc/benchmark/testcases/test_reservation_overlap_check.py::test_identical_reservation",
    "passed": true,
    "lines": [
     1,

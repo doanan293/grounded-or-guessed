@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_empty_allocation_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_empty_allocation_raises",
    "passed": true,
    "lines": [
     1,
@@ -44,7 +44,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_invalid_damping_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_invalid_damping_raises",
    "passed": true,
    "lines": [
     1,
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_damping_one_returns_target",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_damping_one_returns_target",
    "passed": true,
    "lines": [
     1,
@@ -91,7 +91,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_result_sums_to_one_uniform",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_result_sums_to_one_uniform",
    "passed": true,
    "lines": [
     1,
@@ -116,7 +116,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_result_sums_to_one_skewed",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_result_sums_to_one_skewed",
    "passed": true,
    "lines": [
     1,
@@ -141,7 +141,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_result_sums_to_one_damping_zero",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_result_sums_to_one_damping_zero",
    "passed": true,
    "lines": [
     1,
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_two_asset_partial_rebalance",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_two_asset_partial_rebalance",
    "passed": true,
    "lines": [
     1,
@@ -191,7 +191,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_non_normalized_current_gets_normalized",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_non_normalized_current_gets_normalized",
    "passed": false,
    "lines": [
     1,
@@ -216,7 +216,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_single_asset_always_one",
+   "id": "third_party/semloc/benchmark/testcases/test_probability_rebalance.py::test_single_asset_always_one",
    "passed": true,
    "lines": [
     1,

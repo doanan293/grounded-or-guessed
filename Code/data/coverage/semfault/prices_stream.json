@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_disjoint_ascending_streams",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_disjoint_ascending_streams",
    "passed": true,
    "lines": [
     1,
@@ -39,7 +39,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_empty_left_stream",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_empty_left_stream",
    "passed": true,
    "lines": [
     1,
@@ -68,7 +68,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_empty_right_stream",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_empty_right_stream",
    "passed": true,
    "lines": [
     1,
@@ -97,7 +97,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_both_empty",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_both_empty",
    "passed": true,
    "lines": [
     1,
@@ -125,7 +125,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_single_element_no_overlap",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_single_element_no_overlap",
    "passed": true,
    "lines": [
     1,
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_duplicate_prices_at_end_preserved",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_duplicate_prices_at_end_preserved",
    "passed": false,
    "lines": [
     1,
@@ -200,7 +200,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_identical_streams_preserve_all_duplicates",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_identical_streams_preserve_all_duplicates",
    "passed": false,
    "lines": [
     1,
@@ -237,7 +237,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_all_same_price_preserves_count",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_all_same_price_preserves_count",
    "passed": false,
    "lines": [
     1,
@@ -274,7 +274,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_overlap_in_middle_only",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_overlap_in_middle_only",
    "passed": true,
    "lines": [
     1,
@@ -314,7 +314,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_prices_stream.py::test_multiple_trailing_duplicates",
+   "id": "third_party/semloc/benchmark/testcases/test_prices_stream.py::test_multiple_trailing_duplicates",
    "passed": false,
    "lines": [
     1,

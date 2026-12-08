@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_invalid_page_number_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_invalid_page_number_raises",
    "passed": true,
    "lines": [
     1,
@@ -24,7 +24,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_invalid_page_size_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_invalid_page_size_raises",
    "passed": true,
    "lines": [
     1,
@@ -47,7 +47,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_empty_results_return_empty",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_empty_results_return_empty",
    "passed": true,
    "lines": [
     1,
@@ -74,7 +74,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_page_beyond_results_returns_empty",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_page_beyond_results_returns_empty",
    "passed": true,
    "lines": [
     1,
@@ -101,7 +101,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_first_page_default_size",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_first_page_default_size",
    "passed": false,
    "lines": [
     1,
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_second_page_default_size",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_second_page_default_size",
    "passed": false,
    "lines": [
     1,
@@ -155,7 +155,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_custom_page_size_returns_exact_count",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_custom_page_size_returns_exact_count",
    "passed": false,
    "lines": [
     1,
@@ -182,7 +182,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_last_partial_page_contains_remaining_items",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_last_partial_page_contains_remaining_items",
    "passed": true,
    "lines": [
     1,
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_all_pages_cover_full_dataset",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_all_pages_cover_full_dataset",
    "passed": false,
    "lines": [
     1,
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_single_element_page",
+   "id": "third_party/semloc/benchmark/testcases/test_search_result_pager.py::test_single_element_page",
    "passed": false,
    "lines": [
     1,

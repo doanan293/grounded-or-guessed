@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_new_ends_where_existing_starts",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_new_ends_where_existing_starts",
    "passed": false,
    "lines": [
     1,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_new_starts_where_existing_ends",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_new_starts_where_existing_ends",
    "passed": false,
    "lines": [
     1,
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_between_two_existing",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_between_two_existing",
    "passed": false,
    "lines": [
     1,
@@ -87,7 +87,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_touching_end_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_touching_end_boundary",
    "passed": false,
    "lines": [
     1,
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_touching_start_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_adjacent_slot_touching_start_boundary",
    "passed": false,
    "lines": [
     1,
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_insert_into_empty_schedule",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_insert_into_empty_schedule",
    "passed": true,
    "lines": [
     1,
@@ -170,7 +170,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_overlapping_slot_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_overlapping_slot_rejected",
    "passed": true,
    "lines": [
     1,
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_non_overlapping_non_adjacent_slot_inserted",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_non_overlapping_non_adjacent_slot_inserted",
    "passed": true,
    "lines": [
     1,
@@ -225,7 +225,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_invalid_slot_raises_error",
+   "id": "third_party/semloc/benchmark/testcases/test_calendar_slot_insert.py::test_invalid_slot_raises_error",
    "passed": true,
    "lines": [
     1,

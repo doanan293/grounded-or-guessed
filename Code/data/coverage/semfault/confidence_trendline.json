@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_midpoint_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_midpoint_interpolation",
    "passed": true,
    "lines": [
     1,
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_at_first_reference_point",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_at_first_reference_point",
    "passed": true,
    "lines": [
     1,
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_at_second_reference_point",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_at_second_reference_point",
    "passed": true,
    "lines": [
     1,
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_equal_x_raises_error",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_equal_x_raises_error",
    "passed": true,
    "lines": [
     1,
@@ -105,7 +105,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_extrapolation_clamped_above",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_extrapolation_clamped_above",
    "passed": false,
    "lines": [
     1,
@@ -132,7 +132,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_extrapolation_clamped_below",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_extrapolation_clamped_below",
    "passed": false,
    "lines": [
     1,
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_extrapolation_unclamped",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_extrapolation_unclamped",
    "passed": false,
    "lines": [
     1,
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_clamp_prevents_exceeding_upper_bound",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_clamp_prevents_exceeding_upper_bound",
    "passed": false,
    "lines": [
     1,
@@ -217,7 +217,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_clamp_prevents_going_below_lower_bound",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_clamp_prevents_going_below_lower_bound",
    "passed": false,
    "lines": [
     1,
@@ -244,7 +244,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_no_clamp_allows_negative_extrapolation",
+   "id": "third_party/semloc/benchmark/testcases/test_confidence_trendline.py::test_no_clamp_allows_negative_extrapolation",
    "passed": false,
    "lines": [
     1,

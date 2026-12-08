@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_valid_token_well_before_expiry",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_valid_token_well_before_expiry",
    "passed": true,
    "lines": [
     1,
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_missing_token_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_missing_token_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -53,7 +53,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_expired_token_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_expired_token_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -80,7 +80,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_valid_one_second_before_expiry",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_valid_one_second_before_expiry",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_invalid_key_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_invalid_key_raises_value_error",
    "passed": true,
    "lines": [
     1,
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_at_exact_expiry_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_at_exact_expiry_boundary",
    "passed": false,
    "lines": [
     1,
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_at_exact_expiry_integer_timestamps",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_at_exact_expiry_integer_timestamps",
    "passed": false,
    "lines": [
     1,
@@ -181,7 +181,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_one_microsecond_before_expiry",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_token_one_microsecond_before_expiry",
    "passed": true,
    "lines": [
     1,
@@ -208,7 +208,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_multiple_tokens_independent_expiry",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_multiple_tokens_independent_expiry",
    "passed": true,
    "lines": [
     1,
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_zero_expiry_at_zero_now",
+   "id": "third_party/semloc/benchmark/testcases/test_token_expiry_check.py::test_zero_expiry_at_zero_now",
    "passed": false,
    "lines": [
     1,

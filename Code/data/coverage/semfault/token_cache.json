@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_cache_miss_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_cache_miss_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_valid_token_returned_before_expiry",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_valid_token_returned_before_expiry",
    "passed": true,
    "lines": [
     1,
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_expired_token_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_expired_token_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_missing_key_in_populated_cache",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_missing_key_in_populated_cache",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_token_at_exact_ttl_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_token_at_exact_ttl_boundary",
    "passed": false,
    "lines": [
     1,
@@ -137,7 +137,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_token_one_tick_before_ttl",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_token_one_tick_before_ttl",
    "passed": true,
    "lines": [
     1,
@@ -167,7 +167,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_integer_ttl_exact_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_integer_ttl_exact_boundary",
    "passed": false,
    "lines": [
     1,
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_zero_ttl_at_zero_now",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_zero_ttl_at_zero_now",
    "passed": false,
    "lines": [
     1,
@@ -227,7 +227,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_key_whitespace_normalization",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_key_whitespace_normalization",
    "passed": true,
    "lines": [
     1,
@@ -257,7 +257,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_token_cache.py::test_invalid_empty_key_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_token_cache.py::test_invalid_empty_key_raises",
    "passed": true,
    "lines": [
     1,

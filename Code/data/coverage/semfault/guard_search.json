@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_no_previous_requests_allows_search",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_no_previous_requests_allows_search",
    "passed": true,
    "lines": [
     1,
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_few_requests_below_limit_allows_search",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_few_requests_below_limit_allows_search",
    "passed": true,
    "lines": [
     1,
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_old_timestamps_outside_window_are_ignored",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_old_timestamps_outside_window_are_ignored",
    "passed": true,
    "lines": [
     1,
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_requests_clearly_over_limit_are_blocked",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_requests_clearly_over_limit_are_blocked",
    "passed": true,
    "lines": [
     1,
@@ -111,7 +111,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_exactly_at_limit_denies_new_search",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_exactly_at_limit_denies_new_search",
    "passed": false,
    "lines": [
     1,
@@ -138,7 +138,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_one_below_limit_allows_exactly_one_more",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_one_below_limit_allows_exactly_one_more",
    "passed": true,
    "lines": [
     1,
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_custom_window_and_limit_at_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_custom_window_and_limit_at_boundary",
    "passed": false,
    "lines": [
     1,
@@ -192,7 +192,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_custom_limit_exactly_met_denies",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_custom_limit_exactly_met_denies",
    "passed": false,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_invalid_window_raises_error",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_invalid_window_raises_error",
    "passed": true,
    "lines": [
     1,
@@ -240,7 +240,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_guard_search.py::test_mixed_old_and_recent_timestamps",
+   "id": "third_party/semloc/benchmark/testcases/test_guard_search.py::test_mixed_old_and_recent_timestamps",
    "passed": true,
    "lines": [
     1,

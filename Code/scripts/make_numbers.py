@@ -85,6 +85,8 @@ def all_specs() -> list[Spec]:
                           "renamed_acc3_mean": "pct", **diff, "n": "int"})
     specs += table_specs("fam", DATA / "rq3_families.csv", ["gt", "family", "method"],
                          {"acc1_mean": "pct", "acc3_mean": "pct"}, {"gt": ["repaired"]})
+    if (DATA / "rq3_families_ci.csv").exists():
+        specs += table_specs("famci", DATA / "rq3_families_ci.csv", ["gt", "family", "a", "b"], diff, {"gt": ["repaired"]})
     specs += table_specs("dec", DATA / "rq_decomposition.csv", ["game", "gt", "subset", "metric"],
                          {c: "pct" for c in ("full", "phi_guess", "phi_spectrum", "phi_guess_ci_cluster_lo",
                                              "phi_guess_ci_cluster_hi", "phi_spectrum_ci_cluster_lo",
@@ -196,6 +198,13 @@ def computed() -> dict[str, str]:
             m = _metrics(fam.run_ranks(run, gt0, dev, "semloc"), dev)
             for k in ("acc1", "acc3", "acc5"):
                 out[macro_name("rep", "claude", "dev", name, k)] = f"{100 * m[k]:.1f}"
+    if (DATA / "rq3_families_ci.csv").exists():  # families whose paired CI excludes zero
+        fci = [r for r in _rows(DATA / "rq3_families_ci.csv") if r["gt"] == "repaired"]
+        for a_, b_, name in (("llm_tests", "semloc", "failloc"), ("semloc", "semloc_no_prior", "bonus")):
+            rs = [r for r in fci if r["a"] == a_ and r["b"] == b_]
+            for k in (1, 3):
+                out[macro_name("famci", name, f"acc{k}", "sig", "n")] = str(sum(float(r[f"d_acc{k}_lo"]) > 0 for r in rs))
+            out[macro_name("famci", name, "n")] = str(len(rs))
     offs = _rows(DATA / "failure_offsets.csv")
     guesses = sum(int(r["count"]) for r in offs if r["method"] == "llm_guess")
     out[macro_name("off", "llm", "guess", "total")] = str(guesses)

@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_missing_key_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_missing_key_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -22,7 +22,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_valid_entry_well_before_expiration",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_valid_entry_well_before_expiration",
    "passed": true,
    "lines": [
     1,
@@ -47,7 +47,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_expired_entry_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_expired_entry_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -72,7 +72,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_empty_cache_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_empty_cache_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -91,7 +91,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_multiple_entries_independent",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_multiple_entries_independent",
    "passed": true,
    "lines": [
     1,
@@ -117,7 +117,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_entry_at_exact_expiration_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_entry_at_exact_expiration_boundary",
    "passed": false,
    "lines": [
     1,
@@ -142,7 +142,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_entry_one_tick_before_expiration",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_entry_one_tick_before_expiration",
    "passed": true,
    "lines": [
     1,
@@ -167,7 +167,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_zero_expiration_queried_at_zero",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_zero_expiration_queried_at_zero",
    "passed": false,
    "lines": [
     1,
@@ -192,7 +192,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_integer_timestamps_at_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_integer_timestamps_at_boundary",
    "passed": false,
    "lines": [
     1,
@@ -217,7 +217,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_draft_cache.py::test_malformed_entry_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_draft_cache.py::test_malformed_entry_raises_value_error",
    "passed": true,
    "lines": [
     1,

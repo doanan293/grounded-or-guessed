@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_fits_with_large_headroom",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_fits_with_large_headroom",
    "passed": true,
    "lines": [
     1,
@@ -37,7 +37,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_clearly_exceeds_capacity",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_clearly_exceeds_capacity",
    "passed": true,
    "lines": [
     1,
@@ -71,7 +71,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_empty_pool_small_request",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_empty_pool_small_request",
    "passed": true,
    "lines": [
     1,
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_zero_request_on_empty_pool",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_zero_request_on_empty_pool",
    "passed": true,
    "lines": [
     1,
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_negative_capacity_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_negative_capacity_raises",
    "passed": true,
    "lines": [
     1,
@@ -153,7 +153,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_negative_request_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_negative_request_raises",
    "passed": true,
    "lines": [
     1,
@@ -174,7 +174,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_exactly_fills_remaining_capacity",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_exactly_fills_remaining_capacity",
    "passed": false,
    "lines": [
     1,
@@ -208,7 +208,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_fills_pool_from_empty",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_request_fills_pool_from_empty",
    "passed": false,
    "lines": [
     1,
@@ -239,7 +239,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_used_equals_capacity_zero_request",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_used_equals_capacity_zero_request",
    "passed": false,
    "lines": [
     1,
@@ -273,7 +273,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_one_byte_below_capacity",
+   "id": "third_party/semloc/benchmark/testcases/test_gpu_memory_pool.py::test_one_byte_below_capacity",
    "passed": true,
    "lines": [
     1,

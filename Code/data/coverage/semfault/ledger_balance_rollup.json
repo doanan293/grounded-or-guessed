@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_empty_ledger_returns_zero",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_empty_ledger_returns_zero",
    "passed": true,
    "lines": [
     7,
@@ -24,34 +24,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_single_credit_entry",
-   "passed": true,
-   "lines": [
-    7,
-    9,
-    10,
-    12,
-    14,
-    15,
-    16,
-    19,
-    21,
-    25,
-    29,
-    35,
-    37,
-    40,
-    60,
-    61,
-    62,
-    63,
-    64,
-    69,
-    70
-   ]
-  },
-  {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_multiple_credits_accumulate",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_single_credit_entry",
    "passed": true,
    "lines": [
     7,
@@ -78,7 +51,34 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_negative_amount_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_multiple_credits_accumulate",
+   "passed": true,
+   "lines": [
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    16,
+    19,
+    21,
+    25,
+    29,
+    35,
+    37,
+    40,
+    60,
+    61,
+    62,
+    63,
+    64,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_negative_amount_raises_value_error",
    "passed": true,
    "lines": [
     7,
@@ -99,7 +99,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_unknown_kind_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_unknown_kind_raises_value_error",
    "passed": true,
    "lines": [
     7,
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_single_debit_produces_negative_balance",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_single_debit_produces_negative_balance",
    "passed": false,
    "lines": [
     7,
@@ -150,36 +150,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_credits_and_debits_net_balance",
-   "passed": false,
-   "lines": [
-    7,
-    9,
-    10,
-    12,
-    14,
-    15,
-    16,
-    19,
-    21,
-    25,
-    29,
-    35,
-    37,
-    40,
-    60,
-    61,
-    62,
-    63,
-    64,
-    65,
-    66,
-    69,
-    70
-   ]
-  },
-  {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_equal_credit_and_debit_zero_balance",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_credits_and_debits_net_balance",
    "passed": false,
    "lines": [
     7,
@@ -208,7 +179,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_debit_exceeds_credit_negative_result",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_equal_credit_and_debit_zero_balance",
    "passed": false,
    "lines": [
     7,
@@ -237,7 +208,36 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_large_mixed_ledger_balance",
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_debit_exceeds_credit_negative_result",
+   "passed": false,
+   "lines": [
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    16,
+    19,
+    21,
+    25,
+    29,
+    35,
+    37,
+    40,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "third_party/semloc/benchmark/testcases/test_ledger_balance_rollup.py::test_large_mixed_ledger_balance",
    "passed": false,
    "lines": [
     7,

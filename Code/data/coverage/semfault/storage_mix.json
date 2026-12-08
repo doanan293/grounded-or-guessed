@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_equal_current_target",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_equal_current_target",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_different_current_target",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_different_current_target",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_three_tiers",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_three_tiers",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_damping_one",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_sum_to_one_damping_one",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_normalized_values_damping_one",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_normalized_values_damping_one",
    "passed": true,
    "lines": [
     1,
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_normalized_values_with_non_unit_sum_inputs",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestNormalization::test_normalized_values_with_non_unit_sum_inputs",
    "passed": false,
    "lines": [
     1,
@@ -159,7 +159,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_empty_allocation_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_empty_allocation_raises",
    "passed": true,
    "lines": [
     1,
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_invalid_damping_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_invalid_damping_raises",
    "passed": true,
    "lines": [
     1,
@@ -222,7 +222,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_output_length_matches_input",
+   "id": "third_party/semloc/benchmark/testcases/test_storage_mix.py::TestBasicBehavior::test_output_length_matches_input",
    "passed": true,
    "lines": [
     1,

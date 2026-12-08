@@ -4,7 +4,7 @@
 # rankings stay the names-only ones; the partial new PAV runs are moved to runs/pav_partial_errors/.
 set -eu
 cd "$(dirname "$0")/.."
-MAIN_RUNS=/home/andv/personal/HUST/principle-technique-program-analysis/Code/runs
+MAIN_RUNS=${MAIN_RUNS:?set MAIN_RUNS to the main checkout's Code/runs}
 PY=.venv/bin/python
 
 mkdir -p runs/pav_partial_errors

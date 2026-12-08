@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_empty_allocation_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_empty_allocation_raises",
    "passed": true,
    "lines": [
     1,
@@ -44,7 +44,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_invalid_damping_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_invalid_damping_raises",
    "passed": true,
    "lines": [
     1,
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_single_slot_returns_one",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_single_slot_returns_one",
    "passed": true,
    "lines": [
     1,
@@ -94,7 +94,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_damping_one_snaps_to_target",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_damping_one_snaps_to_target",
    "passed": true,
    "lines": [
     1,
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_weights_sum_to_one_uniform",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_weights_sum_to_one_uniform",
    "passed": true,
    "lines": [
     1,
@@ -150,7 +150,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_weights_sum_to_one_skewed",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_weights_sum_to_one_skewed",
    "passed": true,
    "lines": [
     1,
@@ -178,7 +178,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_normalised_proportions_two_slots",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_normalised_proportions_two_slots",
    "passed": true,
    "lines": [
     1,
@@ -206,7 +206,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_idempotent_on_equal_distributions",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_idempotent_on_equal_distributions",
    "passed": true,
    "lines": [
     1,
@@ -234,7 +234,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_priority_mix.py::test_weights_sum_to_one_large_values",
+   "id": "third_party/semloc/benchmark/testcases/test_priority_mix.py::test_weights_sum_to_one_large_values",
    "passed": false,
    "lines": [
     1,

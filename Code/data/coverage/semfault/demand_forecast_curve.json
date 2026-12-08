@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_midpoint_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_midpoint_interpolation",
    "passed": true,
    "lines": [
     1,
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_at_first_anchor",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_at_first_anchor",
    "passed": true,
    "lines": [
     1,
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_at_second_anchor",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_at_second_anchor",
    "passed": true,
    "lines": [
     1,
@@ -72,7 +72,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_identical_anchors_raise",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_identical_anchors_raise",
    "passed": true,
    "lines": [
     1,
@@ -91,7 +91,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_upper_bound",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_upper_bound",
    "passed": false,
    "lines": [
     1,
@@ -114,7 +114,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_lower_bound",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_lower_bound",
    "passed": false,
    "lines": [
     1,
@@ -137,7 +137,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_no_clamp_allows_extrapolation_above",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_no_clamp_allows_extrapolation_above",
    "passed": false,
    "lines": [
     1,
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_no_clamp_allows_extrapolation_below",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_no_clamp_allows_extrapolation_below",
    "passed": false,
    "lines": [
     1,
@@ -192,7 +192,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_descending_segment_upper",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_descending_segment_upper",
    "passed": false,
    "lines": [
     1,
@@ -215,7 +215,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_descending_segment_lower",
+   "id": "third_party/semloc/benchmark/testcases/test_demand_forecast_curve.py::test_clamp_descending_segment_lower",
    "passed": false,
    "lines": [
     1,

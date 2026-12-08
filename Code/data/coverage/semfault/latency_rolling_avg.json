@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_full_window_average",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_full_window_average",
    "passed": true,
    "lines": [
     1,
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_series_longer_than_window",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_series_longer_than_window",
    "passed": true,
    "lines": [
     1,
@@ -63,7 +63,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_empty_series_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_empty_series_raises",
    "passed": true,
    "lines": [
     1,
@@ -86,7 +86,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_invalid_window_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_invalid_window_raises",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_warmup_not_met_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_warmup_not_met_returns_none",
    "passed": true,
    "lines": [
     1,
@@ -137,7 +137,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_single_sample_with_large_window",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_single_sample_with_large_window",
    "passed": false,
    "lines": [
     1,
@@ -167,7 +167,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_two_samples_window_larger_than_series",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_two_samples_window_larger_than_series",
    "passed": false,
    "lines": [
     1,
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_three_samples_window_ten",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_three_samples_window_ten",
    "passed": false,
    "lines": [
     1,
@@ -227,7 +227,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_window_one_returns_last_sample",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_window_one_returns_last_sample",
    "passed": true,
    "lines": [
     1,
@@ -257,7 +257,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_uniform_series_average_equals_value",
+   "id": "third_party/semloc/benchmark/testcases/test_latency_rolling_avg.py::test_uniform_series_average_equals_value",
    "passed": true,
    "lines": [
     1,

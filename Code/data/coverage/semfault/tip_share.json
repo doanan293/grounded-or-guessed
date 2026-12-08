@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_equal_split_no_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_equal_split_no_fee",
    "passed": true,
    "lines": [
     1,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_single_recipient_no_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_single_recipient_no_fee",
    "passed": true,
    "lines": [
     1,
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_zero_amount_no_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_zero_amount_no_fee",
    "passed": true,
    "lines": [
     1,
@@ -87,7 +87,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_weighted_split_no_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_weighted_split_no_fee",
    "passed": true,
    "lines": [
     1,
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_empty_ratios_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_empty_ratios_raises",
    "passed": true,
    "lines": [
     1,
@@ -135,7 +135,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_deducted_from_total_equal_split",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_deducted_from_total_equal_split",
    "passed": false,
    "lines": [
     1,
@@ -163,7 +163,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_deducted_single_recipient",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_deducted_single_recipient",
    "passed": true,
    "lines": [
     1,
@@ -191,7 +191,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_larger_than_amount_floors_to_zero",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_larger_than_amount_floors_to_zero",
    "passed": true,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_total_payout_equals_amount_minus_fee",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_total_payout_equals_amount_minus_fee",
    "passed": false,
    "lines": [
     1,
@@ -247,7 +247,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_with_weighted_ratios",
+   "id": "third_party/semloc/benchmark/testcases/test_tip_share.py::test_fee_with_weighted_ratios",
    "passed": false,
    "lines": [
     1,

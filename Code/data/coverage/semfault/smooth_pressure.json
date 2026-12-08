@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_full_window_uniform_readings",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_full_window_uniform_readings",
    "passed": true,
    "lines": [
     7,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_non_positive_window_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_non_positive_window_raises",
    "passed": true,
    "lines": [
     7,
@@ -50,7 +50,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_empty_values_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_empty_values_raises",
    "passed": true,
    "lines": [
     7,
@@ -70,7 +70,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_out_of_range_pressure_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_out_of_range_pressure_raises",
    "passed": true,
    "lines": [
     7,
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_full_window_known_average",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_full_window_known_average",
    "passed": true,
    "lines": [
     7,
@@ -121,7 +121,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_fewer_samples_than_window_computes_correct_mean",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_fewer_samples_than_window_computes_correct_mean",
    "passed": false,
    "lines": [
     7,
@@ -149,7 +149,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_single_sample_with_large_window",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_single_sample_with_large_window",
    "passed": false,
    "lines": [
     7,
@@ -177,7 +177,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_window_of_one_returns_last_reading",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_window_of_one_returns_last_reading",
    "passed": true,
    "lines": [
     7,
@@ -205,7 +205,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_warmup_threshold_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_warmup_threshold_returns_none",
    "passed": true,
    "lines": [
     7,
@@ -234,7 +234,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_two_samples_window_four_mean",
+   "id": "third_party/semloc/benchmark/testcases/test_smooth_pressure.py::test_two_samples_window_four_mean",
    "passed": false,
    "lines": [
     7,

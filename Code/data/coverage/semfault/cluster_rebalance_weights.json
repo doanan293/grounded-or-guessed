@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_uniform_weights_sum_to_one",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_uniform_weights_sum_to_one",
    "passed": true,
    "lines": [
     1,
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_non_uniform_weights_sum_to_one",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_non_uniform_weights_sum_to_one",
    "passed": true,
    "lines": [
     1,
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_damping_one_produces_normalized_target",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_damping_one_produces_normalized_target",
    "passed": true,
    "lines": [
     1,
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_large_magnitude_inputs_normalized",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_large_magnitude_inputs_normalized",
    "passed": false,
    "lines": [
     1,
@@ -99,7 +99,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_single_cluster_normalized",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestNormalization::test_single_cluster_normalized",
    "passed": false,
    "lines": [
     1,
@@ -123,7 +123,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_damping_zero_keeps_current",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_damping_zero_keeps_current",
    "passed": true,
    "lines": [
     1,
@@ -147,7 +147,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -167,7 +167,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_empty_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_empty_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -188,7 +188,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_invalid_damping_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestBasicBehavior::test_invalid_damping_raises",
    "passed": true,
    "lines": [
     1,
@@ -210,7 +210,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestProportions::test_five_clusters_proportions",
+   "id": "third_party/semloc/benchmark/testcases/test_cluster_rebalance_weights.py::TestProportions::test_five_clusters_proportions",
    "passed": true,
    "lines": [
     1,

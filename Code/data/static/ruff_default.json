@@ -6,7 +6,7 @@
       "column": 44,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/batch_tally.py",
+    "filename": "third_party/semloc/benchmark/programs/batch_tally.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -39,7 +39,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/batchnorm_running_mean.py",
+    "filename": "third_party/semloc/benchmark/programs/batchnorm_running_mean.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -72,7 +72,7 @@
       "column": 35,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/batchnorm_running_mean.py",
+    "filename": "third_party/semloc/benchmark/programs/batchnorm_running_mean.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -105,7 +105,7 @@
       "column": 44,
       "row": 9
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/bump_click.py",
+    "filename": "third_party/semloc/benchmark/programs/bump_click.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -138,7 +138,7 @@
       "column": 54,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/bump_conversion.py",
+    "filename": "third_party/semloc/benchmark/programs/bump_conversion.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -171,7 +171,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/bump_job.py",
+    "filename": "third_party/semloc/benchmark/programs/bump_job.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -204,7 +204,7 @@
       "column": 54,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/bump_refund.py",
+    "filename": "third_party/semloc/benchmark/programs/bump_refund.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -237,7 +237,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cache_entry_ttl.py",
+    "filename": "third_party/semloc/benchmark/programs/cache_entry_ttl.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -270,7 +270,7 @@
       "column": 29,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cached_inventory.py",
+    "filename": "third_party/semloc/benchmark/programs/cached_inventory.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -303,7 +303,7 @@
       "column": 58,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cached_inventory.py",
+    "filename": "third_party/semloc/benchmark/programs/cached_inventory.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -336,7 +336,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cached_manifest.py",
+    "filename": "third_party/semloc/benchmark/programs/cached_manifest.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -369,7 +369,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cached_metric.py",
+    "filename": "third_party/semloc/benchmark/programs/cached_metric.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -402,7 +402,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cached_preference.py",
+    "filename": "third_party/semloc/benchmark/programs/cached_preference.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -435,7 +435,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cached_route.py",
+    "filename": "third_party/semloc/benchmark/programs/cached_route.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -468,7 +468,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cacheline_expiry.py",
+    "filename": "third_party/semloc/benchmark/programs/cacheline_expiry.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -501,7 +501,7 @@
       "column": 44,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cacheline_refresh.py",
+    "filename": "third_party/semloc/benchmark/programs/cacheline_refresh.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -534,7 +534,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calendar_slot_insert.py",
+    "filename": "third_party/semloc/benchmark/programs/calendar_slot_insert.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -567,7 +567,7 @@
       "column": 13,
       "row": 70
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calendar_slot_insert.py",
+    "filename": "third_party/semloc/benchmark/programs/calendar_slot_insert.py",
     "fix": {
       "applicability": "unsafe",
       "edits": [
@@ -600,7 +600,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_latency.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_latency.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -633,7 +633,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_latency.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_latency.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -666,7 +666,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_lift.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_lift.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -699,7 +699,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_lift.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_lift.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -732,7 +732,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_loss.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_loss.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -765,7 +765,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_loss.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_loss.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -798,7 +798,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_pressure.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_pressure.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -831,7 +831,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_pressure.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_pressure.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -864,7 +864,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_quality.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_quality.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -897,7 +897,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_quality.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_quality.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -930,7 +930,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_score.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_score.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -963,7 +963,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_score.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_score.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -996,7 +996,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_trend.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_trend.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1029,7 +1029,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/calibrate_trend.py",
+    "filename": "third_party/semloc/benchmark/programs/calibrate_trend.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1062,7 +1062,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/catalog_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/catalog_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1095,7 +1095,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/confidence_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/confidence_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1128,7 +1128,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/confidence_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/confidence_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1161,7 +1161,7 @@
       "column": 45,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/confidence_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/confidence_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1194,7 +1194,7 @@
       "column": 49,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/config_expiry.py",
+    "filename": "third_party/semloc/benchmark/programs/config_expiry.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1227,7 +1227,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/config_interpolate.py",
+    "filename": "third_party/semloc/benchmark/programs/config_interpolate.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1260,7 +1260,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/config_interpolate.py",
+    "filename": "third_party/semloc/benchmark/programs/config_interpolate.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1293,7 +1293,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cost_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/cost_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1326,7 +1326,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/cost_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/cost_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1359,7 +1359,7 @@
       "column": 12,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/coupons_apportion.py",
+    "filename": "third_party/semloc/benchmark/programs/coupons_apportion.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1392,7 +1392,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/coverage_interp.py",
+    "filename": "third_party/semloc/benchmark/programs/coverage_interp.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1425,7 +1425,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/coverage_interp.py",
+    "filename": "third_party/semloc/benchmark/programs/coverage_interp.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1458,7 +1458,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/credit_share.py",
+    "filename": "third_party/semloc/benchmark/programs/credit_share.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1491,7 +1491,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/demand_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/demand_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1524,7 +1524,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/demand_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/demand_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1557,7 +1557,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/demand_forecast_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/demand_forecast_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1590,7 +1590,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/demand_forecast_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/demand_forecast_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1623,7 +1623,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/draft_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/draft_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1656,7 +1656,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/embedding_lookup_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/embedding_lookup_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1689,7 +1689,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/error_meter.py",
+    "filename": "third_party/semloc/benchmark/programs/error_meter.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1722,7 +1722,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_reliability.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_reliability.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1755,7 +1755,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_reliability.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_reliability.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1788,7 +1788,7 @@
       "column": 45,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_reliability.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_reliability.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1821,7 +1821,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_supply.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_supply.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1854,7 +1854,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_supply.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_supply.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1887,7 +1887,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_temperature.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_temperature.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1920,7 +1920,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_temperature.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_temperature.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -1953,7 +1953,7 @@
       "column": 19,
       "row": 64
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/estimate_temperature.py",
+    "filename": "third_party/semloc/benchmark/programs/estimate_temperature.py",
     "fix": {
       "applicability": "unsafe",
       "edits": [
@@ -1986,7 +1986,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/feature_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/feature_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2019,7 +2019,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/feature_flag_rollout.py",
+    "filename": "third_party/semloc/benchmark/programs/feature_flag_rollout.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2052,7 +2052,7 @@
       "column": 18,
       "row": 75
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/file_chunk_stitch.py",
+    "filename": "third_party/semloc/benchmark/programs/file_chunk_stitch.py",
     "fix": {
       "applicability": "unsafe",
       "edits": [
@@ -2085,7 +2085,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/gain_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/gain_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2118,7 +2118,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/gain_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/gain_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2151,7 +2151,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/growth_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/growth_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2184,7 +2184,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/growth_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/growth_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2217,7 +2217,7 @@
       "column": 44,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/invoice_meter.py",
+    "filename": "third_party/semloc/benchmark/programs/invoice_meter.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2250,7 +2250,7 @@
       "column": 28,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/log_sampling_decider.py",
+    "filename": "third_party/semloc/benchmark/programs/log_sampling_decider.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2283,7 +2283,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/login_tally.py",
+    "filename": "third_party/semloc/benchmark/programs/login_tally.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2316,7 +2316,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/lr_warmup_schedule.py",
+    "filename": "third_party/semloc/benchmark/programs/lr_warmup_schedule.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2349,7 +2349,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/lr_warmup_schedule.py",
+    "filename": "third_party/semloc/benchmark/programs/lr_warmup_schedule.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2382,7 +2382,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/lru_evictor.py",
+    "filename": "third_party/semloc/benchmark/programs/lru_evictor.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2415,7 +2415,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/machine_booking.py",
+    "filename": "third_party/semloc/benchmark/programs/machine_booking.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2448,7 +2448,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/maintenance_booking.py",
+    "filename": "third_party/semloc/benchmark/programs/maintenance_booking.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2481,7 +2481,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/message_counter.py",
+    "filename": "third_party/semloc/benchmark/programs/message_counter.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2514,7 +2514,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/metric_rolling_avg.py",
+    "filename": "third_party/semloc/benchmark/programs/metric_rolling_avg.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2547,7 +2547,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/model_confidence_clamp.py",
+    "filename": "third_party/semloc/benchmark/programs/model_confidence_clamp.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2580,7 +2580,7 @@
       "column": 35,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/model_confidence_clamp.py",
+    "filename": "third_party/semloc/benchmark/programs/model_confidence_clamp.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2613,7 +2613,7 @@
       "column": 29,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/offer_expiry.py",
+    "filename": "third_party/semloc/benchmark/programs/offer_expiry.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2646,7 +2646,7 @@
       "column": 58,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/offer_expiry.py",
+    "filename": "third_party/semloc/benchmark/programs/offer_expiry.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2679,7 +2679,7 @@
       "column": 12,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/optimizer_step_guard.py",
+    "filename": "third_party/semloc/benchmark/programs/optimizer_step_guard.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2712,7 +2712,7 @@
       "column": 28,
       "row": 5
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/optimizer_step_guard.py",
+    "filename": "third_party/semloc/benchmark/programs/optimizer_step_guard.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2745,7 +2745,7 @@
       "column": 24,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/percentile_estimator.py",
+    "filename": "third_party/semloc/benchmark/programs/percentile_estimator.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2778,7 +2778,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/plan_appointment_slot.py",
+    "filename": "third_party/semloc/benchmark/programs/plan_appointment_slot.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2811,7 +2811,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/plan_delivery_slot.py",
+    "filename": "third_party/semloc/benchmark/programs/plan_delivery_slot.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2844,7 +2844,7 @@
       "column": 34,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/plan_desk_slot.py",
+    "filename": "third_party/semloc/benchmark/programs/plan_desk_slot.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2877,7 +2877,7 @@
       "column": 12,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/plan_jobs_share.py",
+    "filename": "third_party/semloc/benchmark/programs/plan_jobs_share.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2910,7 +2910,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/plan_memo.py",
+    "filename": "third_party/semloc/benchmark/programs/plan_memo.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2943,7 +2943,7 @@
       "column": 12,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/plan_tickets_share.py",
+    "filename": "third_party/semloc/benchmark/programs/plan_tickets_share.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -2976,7 +2976,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/plan_upgrade_slot.py",
+    "filename": "third_party/semloc/benchmark/programs/plan_upgrade_slot.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3009,7 +3009,7 @@
       "column": 29,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/prediction_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/prediction_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3042,7 +3042,7 @@
       "column": 58,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/prediction_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/prediction_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3075,7 +3075,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/price_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/price_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3108,7 +3108,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/probability_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/probability_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3141,7 +3141,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/probability_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/probability_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3174,7 +3174,7 @@
       "column": 49,
       "row": 11
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/profile_expiry.py",
+    "filename": "third_party/semloc/benchmark/programs/profile_expiry.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3207,7 +3207,7 @@
       "column": 12,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/quota_for_capacity.py",
+    "filename": "third_party/semloc/benchmark/programs/quota_for_capacity.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3240,7 +3240,7 @@
       "column": 44,
       "row": 5
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/quota_for_capacity.py",
+    "filename": "third_party/semloc/benchmark/programs/quota_for_capacity.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3273,7 +3273,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/quote_memo.py",
+    "filename": "third_party/semloc/benchmark/programs/quote_memo.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3306,7 +3306,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/rating_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/rating_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3339,7 +3339,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/rating_curve.py",
+    "filename": "third_party/semloc/benchmark/programs/rating_curve.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3372,7 +3372,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/redis_like_expiry.py",
+    "filename": "third_party/semloc/benchmark/programs/redis_like_expiry.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3405,7 +3405,7 @@
       "column": 34,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/replica_sync_offsets.py",
+    "filename": "third_party/semloc/benchmark/programs/replica_sync_offsets.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3438,7 +3438,7 @@
       "column": 39,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/request_token_bucket.py",
+    "filename": "third_party/semloc/benchmark/programs/request_token_bucket.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3471,7 +3471,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/request_token_bucket.py",
+    "filename": "third_party/semloc/benchmark/programs/request_token_bucket.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3504,7 +3504,7 @@
       "column": 34,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/reservation_booking.py",
+    "filename": "third_party/semloc/benchmark/programs/reservation_booking.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3537,7 +3537,7 @@
       "column": 11,
       "row": 64
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/reservation_booking.py",
+    "filename": "third_party/semloc/benchmark/programs/reservation_booking.py",
     "fix": {
       "applicability": "unsafe",
       "edits": [
@@ -3570,7 +3570,7 @@
       "column": 41,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/reservation_overlap_check.py",
+    "filename": "third_party/semloc/benchmark/programs/reservation_overlap_check.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3603,7 +3603,7 @@
       "column": 34,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/reserve_band.py",
+    "filename": "third_party/semloc/benchmark/programs/reserve_band.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3636,7 +3636,7 @@
       "column": 34,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/reserve_lane.py",
+    "filename": "third_party/semloc/benchmark/programs/reserve_lane.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3669,7 +3669,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/retry_backoff_window.py",
+    "filename": "third_party/semloc/benchmark/programs/retry_backoff_window.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3702,7 +3702,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/retry_backoff_window.py",
+    "filename": "third_party/semloc/benchmark/programs/retry_backoff_window.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3735,7 +3735,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/retry_tally.py",
+    "filename": "third_party/semloc/benchmark/programs/retry_tally.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3768,7 +3768,7 @@
       "column": 48,
       "row": 55
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/retry_tally.py",
+    "filename": "third_party/semloc/benchmark/programs/retry_tally.py",
     "fix": null,
     "location": {
       "column": 47,
@@ -3785,7 +3785,7 @@
       "column": 24,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/rolling_usage.py",
+    "filename": "third_party/semloc/benchmark/programs/rolling_usage.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3818,7 +3818,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/room_reservation.py",
+    "filename": "third_party/semloc/benchmark/programs/room_reservation.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3851,7 +3851,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/schedule_call.py",
+    "filename": "third_party/semloc/benchmark/programs/schedule_call.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3884,7 +3884,7 @@
       "column": 34,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/schedule_car.py",
+    "filename": "third_party/semloc/benchmark/programs/schedule_car.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3917,7 +3917,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/schedule_demo.py",
+    "filename": "third_party/semloc/benchmark/programs/schedule_demo.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3950,7 +3950,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/schedule_pickup.py",
+    "filename": "third_party/semloc/benchmark/programs/schedule_pickup.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -3983,40 +3983,7 @@
       "column": 34,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/schedule_training.py",
-    "fix": {
-      "applicability": "safe",
-      "edits": [
-        {
-          "content": "from typing import List, Tuple",
-          "end_location": {
-            "column": 41,
-            "row": 10
-          },
-          "location": {
-            "column": 1,
-            "row": 10
-          }
-        }
-      ],
-      "message": "Remove unused import: `typing.Sequence`"
-    },
-    "location": {
-      "column": 26,
-      "row": 10
-    },
-    "message": "`typing.Sequence` imported but unused",
-    "noqa_row": 10,
-    "url": "https://docs.astral.sh/ruff/rules/unused-import"
-  },
-  {
-    "cell": null,
-    "code": "F401",
-    "end_location": {
-      "column": 34,
-      "row": 10
-    },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/schedule_window.py",
+    "filename": "third_party/semloc/benchmark/programs/schedule_training.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4047,9 +4014,42 @@
     "code": "F401",
     "end_location": {
       "column": 34,
+      "row": 10
+    },
+    "filename": "third_party/semloc/benchmark/programs/schedule_window.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from typing import List, Tuple",
+          "end_location": {
+            "column": 41,
+            "row": 10
+          },
+          "location": {
+            "column": 1,
+            "row": 10
+          }
+        }
+      ],
+      "message": "Remove unused import: `typing.Sequence`"
+    },
+    "location": {
+      "column": 26,
+      "row": 10
+    },
+    "message": "`typing.Sequence` imported but unused",
+    "noqa_row": 10,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 34,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/search_result_pager.py",
+    "filename": "third_party/semloc/benchmark/programs/search_result_pager.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4082,7 +4082,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/session_memo.py",
+    "filename": "third_party/semloc/benchmark/programs/session_memo.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4115,7 +4115,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/speed_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/speed_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4148,7 +4148,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/speed_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/speed_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4181,7 +4181,7 @@
       "column": 45,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/speed_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/speed_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4214,7 +4214,7 @@
       "column": 49,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/summary_memo.py",
+    "filename": "third_party/semloc/benchmark/programs/summary_memo.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4247,7 +4247,7 @@
       "column": 54,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/task_tally.py",
+    "filename": "third_party/semloc/benchmark/programs/task_tally.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4280,7 +4280,7 @@
       "column": 34,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/tensor_slice_pad.py",
+    "filename": "third_party/semloc/benchmark/programs/tensor_slice_pad.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4313,7 +4313,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/throughput_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/throughput_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4346,7 +4346,7 @@
       "column": 38,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/throughput_trendline.py",
+    "filename": "third_party/semloc/benchmark/programs/throughput_trendline.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4379,7 +4379,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/token_cache.py",
+    "filename": "third_party/semloc/benchmark/programs/token_cache.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4412,7 +4412,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/token_expiry_check.py",
+    "filename": "third_party/semloc/benchmark/programs/token_expiry_check.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4445,7 +4445,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/track_api.py",
+    "filename": "third_party/semloc/benchmark/programs/track_api.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4478,7 +4478,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/track_build.py",
+    "filename": "third_party/semloc/benchmark/programs/track_build.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4511,7 +4511,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/track_delivery.py",
+    "filename": "third_party/semloc/benchmark/programs/track_delivery.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4544,7 +4544,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/track_deployment.py",
+    "filename": "third_party/semloc/benchmark/programs/track_deployment.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4577,7 +4577,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/track_logout.py",
+    "filename": "third_party/semloc/benchmark/programs/track_logout.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4610,7 +4610,7 @@
       "column": 44,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/track_release.py",
+    "filename": "third_party/semloc/benchmark/programs/track_release.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4643,7 +4643,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/ttl_snapshot_store.py",
+    "filename": "third_party/semloc/benchmark/programs/ttl_snapshot_store.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4676,7 +4676,7 @@
       "column": 54,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/view_tally.py",
+    "filename": "third_party/semloc/benchmark/programs/view_tally.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4709,7 +4709,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/votes_apportion.py",
+    "filename": "third_party/semloc/benchmark/programs/votes_apportion.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4742,7 +4742,7 @@
       "column": 49,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/warm_cache_loader.py",
+    "filename": "third_party/semloc/benchmark/programs/warm_cache_loader.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4775,7 +4775,7 @@
       "column": 44,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/warning_meter.py",
+    "filename": "third_party/semloc/benchmark/programs/warning_meter.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4808,7 +4808,7 @@
       "column": 28,
       "row": 4
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/water_allocator.py",
+    "filename": "third_party/semloc/benchmark/programs/water_allocator.py",
     "fix": {
       "applicability": "safe",
       "edits": [
@@ -4841,7 +4841,7 @@
       "column": 34,
       "row": 10
     },
-    "filename": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/programs/windowed_error_rate.py",
+    "filename": "third_party/semloc/benchmark/programs/windowed_error_rate.py",
     "fix": {
       "applicability": "safe",
       "edits": [

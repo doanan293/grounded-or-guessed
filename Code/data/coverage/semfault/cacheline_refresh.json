@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_missing_key_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_missing_key_returns_none",
    "passed": true,
    "lines": [
     7,
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_expired_entry_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_expired_entry_returns_none",
    "passed": true,
    "lines": [
     7,
@@ -53,7 +53,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_valid_entry_returns_value",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_valid_entry_returns_value",
    "passed": true,
    "lines": [
     7,
@@ -80,7 +80,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_boundary_exact_expiration_returns_none",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_boundary_exact_expiration_returns_none",
    "passed": true,
    "lines": [
     7,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_store_updated_after_refresh",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_store_updated_after_refresh",
    "passed": false,
    "lines": [
     7,
@@ -134,7 +134,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_sliding_window_extends_on_repeated_access",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_sliding_window_extends_on_repeated_access",
    "passed": false,
    "lines": [
     7,
@@ -161,7 +161,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_custom_ttl_applied_to_store",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_custom_ttl_applied_to_store",
    "passed": false,
    "lines": [
     7,
@@ -188,7 +188,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_value_unchanged_after_refresh",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_value_unchanged_after_refresh",
    "passed": true,
    "lines": [
     7,
@@ -215,7 +215,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_ttl_clamped_to_minimum",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_ttl_clamped_to_minimum",
    "passed": false,
    "lines": [
     7,
@@ -241,7 +241,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_expired_entry_not_modified_in_store",
+   "id": "third_party/semloc/benchmark/testcases/test_cacheline_refresh.py::test_expired_entry_not_modified_in_store",
    "passed": true,
    "lines": [
     7,

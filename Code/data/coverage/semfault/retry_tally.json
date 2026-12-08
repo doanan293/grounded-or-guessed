@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_first_increment_from_zero",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_first_increment_from_zero",
    "passed": true,
    "lines": [
     1,
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_successive_increments_without_cap",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_successive_increments_without_cap",
    "passed": true,
    "lines": [
     1,
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_existing_counter_continues",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_existing_counter_continues",
    "passed": true,
    "lines": [
     1,
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_independent_keys",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_independent_keys",
    "passed": true,
    "lines": [
     1,
@@ -99,7 +99,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_cap_not_reached_allows_normal_increment",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_cap_not_reached_allows_normal_increment",
    "passed": true,
    "lines": [
     1,
@@ -123,7 +123,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_counter_reaches_cap_exactly",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_counter_reaches_cap_exactly",
    "passed": true,
    "lines": [
     1,
@@ -147,7 +147,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_counter_stays_at_cap_on_repeated_calls",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_counter_stays_at_cap_on_repeated_calls",
    "passed": false,
    "lines": [
     1,
@@ -171,7 +171,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_cap_prevents_exceeding_maximum",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_cap_prevents_exceeding_maximum",
    "passed": false,
    "lines": [
     1,
@@ -195,7 +195,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_cap_equals_one_clamps_immediately",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_cap_equals_one_clamps_immediately",
    "passed": true,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_retry_tally.py::test_invalid_cap_raises_value_error",
+   "id": "third_party/semloc/benchmark/testcases/test_retry_tally.py::test_invalid_cap_raises_value_error",
    "passed": true,
    "lines": [
     1,

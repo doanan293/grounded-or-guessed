@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_no_conflict_with_gap",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_no_conflict_with_gap",
    "passed": true,
    "lines": [
     1,
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_clear_overlap_rejected",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_clear_overlap_rejected",
    "passed": true,
    "lines": [
     1,
@@ -58,7 +58,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_empty_timeline_accepts",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_empty_timeline_accepts",
    "passed": true,
    "lines": [
     1,
@@ -86,7 +86,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_invalid_window_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_invalid_window_raises",
    "passed": true,
    "lines": [
     1,
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_window_end_touches_existing_start",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_window_end_touches_existing_start",
    "passed": false,
    "lines": [
     1,
@@ -135,7 +135,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_window_start_touches_existing_end",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_window_start_touches_existing_end",
    "passed": false,
    "lines": [
     1,
@@ -163,7 +163,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_touching_both_sides",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_touching_both_sides",
    "passed": false,
    "lines": [
     1,
@@ -191,7 +191,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_single_point_touch_at_boundary",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_adjacent_single_point_touch_at_boundary",
    "passed": false,
    "lines": [
     1,
@@ -219,7 +219,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_multiple_slots_touching_chain",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_multiple_slots_touching_chain",
    "passed": false,
    "lines": [
     1,
@@ -247,7 +247,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_window_end_touches_existing_start_large_values",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_appointment_slot.py::test_window_end_touches_existing_start_large_values",
    "passed": false,
    "lines": [
     1,

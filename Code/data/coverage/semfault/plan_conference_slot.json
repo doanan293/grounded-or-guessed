@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_candidate_starts_where_existing_ends",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_candidate_starts_where_existing_ends",
    "passed": false,
    "lines": [
     1,
@@ -36,7 +36,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_candidate_ends_where_existing_starts",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_candidate_ends_where_existing_starts",
    "passed": false,
    "lines": [
     1,
@@ -69,7 +69,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_touching_at_single_point_multiple_existing",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_touching_at_single_point_multiple_existing",
    "passed": false,
    "lines": [
     1,
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_touching_last_existing_slot",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestAdjacentSlotConflict::test_touching_last_existing_slot",
    "passed": false,
    "lines": [
     1,
@@ -135,7 +135,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_no_existing_slots",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_no_existing_slots",
    "passed": true,
    "lines": [
     1,
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_clearly_overlapping_slots",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_clearly_overlapping_slots",
    "passed": true,
    "lines": [
     1,
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_clearly_non_overlapping_slots",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_clearly_non_overlapping_slots",
    "passed": true,
    "lines": [
     1,
@@ -230,7 +230,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_invalid_candidate_raises_valueerror",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestBasicBehavior::test_invalid_candidate_raises_valueerror",
    "passed": true,
    "lines": [
     1,
@@ -253,7 +253,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestNearBoundary::test_one_minute_gap_no_conflict",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestNearBoundary::test_one_minute_gap_no_conflict",
    "passed": true,
    "lines": [
     1,
@@ -286,7 +286,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestNearBoundary::test_candidate_contained_within_existing",
+   "id": "third_party/semloc/benchmark/testcases/test_plan_conference_slot.py::TestNearBoundary::test_candidate_contained_within_existing",
    "passed": true,
    "lines": [
     1,

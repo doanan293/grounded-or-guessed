@@ -6,7 +6,7 @@
 set -u
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
-MAIN_RUNS=/home/andv/personal/HUST/principle-technique-program-analysis/Code/runs
+MAIN_RUNS=${MAIN_RUNS:?set MAIN_RUNS to the main checkout's Code/runs}
 say() { echo "$(date '+%F %T') $*"; }
 
 pav_complete() {

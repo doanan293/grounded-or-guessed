@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_midpoint_interpolation",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_midpoint_interpolation",
    "passed": true,
    "lines": [
     1,
@@ -29,7 +29,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_at_start_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_at_start_endpoint",
    "passed": true,
    "lines": [
     1,
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_at_end_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_at_end_endpoint",
    "passed": true,
    "lines": [
     1,
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_degenerate_segment_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_degenerate_segment_raises",
    "passed": true,
    "lines": [
     1,
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_quarter_position",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_quarter_position",
    "passed": true,
    "lines": [
     1,
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamped_beyond_upper_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamped_beyond_upper_endpoint",
    "passed": false,
    "lines": [
     1,
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamped_below_lower_endpoint",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamped_below_lower_endpoint",
    "passed": false,
    "lines": [
     1,
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamp_default_restricts_extrapolation",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamp_default_restricts_extrapolation",
    "passed": false,
    "lines": [
     1,
@@ -206,7 +206,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamp_false_allows_extrapolation_below",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_clamp_false_allows_extrapolation_below",
    "passed": false,
    "lines": [
     1,
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_decreasing_supply_clamp_above",
+   "id": "third_party/semloc/benchmark/testcases/test_estimate_supply.py::test_decreasing_supply_clamp_above",
    "passed": false,
    "lines": [
     1,

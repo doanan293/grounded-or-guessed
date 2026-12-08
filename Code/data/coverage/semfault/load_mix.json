@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_shape_mismatch_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_shape_mismatch_raises",
    "passed": true,
    "lines": [
     1,
@@ -24,7 +24,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_empty_allocation_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_empty_allocation_raises",
    "passed": true,
    "lines": [
     1,
@@ -46,7 +46,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_damping_out_of_range_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_damping_out_of_range_raises",
    "passed": true,
    "lines": [
     1,
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_damping_zero_keeps_current_proportions",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_damping_zero_keeps_current_proportions",
    "passed": true,
    "lines": [
     1,
@@ -94,7 +94,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_damping_one_reaches_target",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_damping_one_reaches_target",
    "passed": true,
    "lines": [
     1,
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_result_sums_to_one_uniform",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_result_sums_to_one_uniform",
    "passed": true,
    "lines": [
     1,
@@ -150,7 +150,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_result_sums_to_one_skewed",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_result_sums_to_one_skewed",
    "passed": true,
    "lines": [
     1,
@@ -178,7 +178,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_normalised_values_three_servers",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_normalised_values_three_servers",
    "passed": true,
    "lines": [
     1,
@@ -206,7 +206,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_single_element_normalisation",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_single_element_normalisation",
    "passed": false,
    "lines": [
     1,
@@ -234,7 +234,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_load_mix.py::test_equal_current_and_target",
+   "id": "third_party/semloc/benchmark/testcases/test_load_mix.py::test_equal_current_and_target",
    "passed": true,
    "lines": [
     1,

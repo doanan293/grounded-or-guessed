@@ -3,7 +3,7 @@
  "n_empty_coverage": 0,
  "tests": [
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_equal_weights_exact_division",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_equal_weights_exact_division",
    "passed": true,
    "lines": [
     1,
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_single_recipient_gets_all",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_single_recipient_gets_all",
    "passed": true,
    "lines": [
     1,
@@ -67,7 +67,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_zero_total_yields_zeros",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_zero_total_yields_zeros",
    "passed": true,
    "lines": [
     1,
@@ -99,7 +99,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_negative_total_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_negative_total_raises",
    "passed": true,
    "lines": [
     1,
@@ -118,7 +118,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_empty_weights_raises",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_empty_weights_raises",
    "passed": true,
    "lines": [
     1,
@@ -140,7 +140,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_total_allocation_matches_total_even_split",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_total_allocation_matches_total_even_split",
    "passed": true,
    "lines": [
     1,
@@ -172,7 +172,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_total_allocation_preserved_uneven_weights",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_total_allocation_preserved_uneven_weights",
    "passed": false,
    "lines": [
     1,
@@ -204,7 +204,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_total_allocation_preserved_large_group",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_total_allocation_preserved_large_group",
    "passed": false,
    "lines": [
     1,
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_minimum_guarantee_applied",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_minimum_guarantee_applied",
    "passed": true,
    "lines": [
     1,
@@ -268,7 +268,7 @@
    ]
   },
   {
-   "id": "/home/andv/personal/HUST/principle-technique-program-analysis/third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_fractional_rounding_preserves_total",
+   "id": "third_party/semloc/benchmark/testcases/test_quota_for_memory.py::test_fractional_rounding_preserves_total",
    "passed": false,
    "lines": [
     1,
