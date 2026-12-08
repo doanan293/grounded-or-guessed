@@ -29,7 +29,7 @@ to \GapReplaySemlocAccThree\%, and the new LLM sample accounts for the rest. The
 failing tests on these programs, the released benchmark \GapReplaySemlocFailingTests: \GapExtraFailuresAllFailingTests{}
 tests in \GapExtraFailuresAllN{} programs fail in the logs but pass on the released code (\GapExtraFailuresDidNotRaiseFailingTests{}
 of them because an input check did not raise), so the logs were most likely produced on an earlier version of the
-programs. Fewer failing tests give the spectrum less to work with.
+programs, which gave the spectrum more failing tests to work with.
 
 Table~\ref{tab:rq1} shows how scoring matters. The released scoring script credits delta debugging with
 \RqOneDdAuthorAllAccOne\% (any hit counts as rank one), although the paper reports zero and fair scoring gives
@@ -66,7 +66,7 @@ label. Every blind answer on relocated or LLM-rejected labels picks the reviewed
 few relocated answers stayed blind); two-line labels reach \BlindBlindTwoLineMatchReviewed/\BlindBlindTwoLineNReviewed. The
 hardest group is the labels the LLM kept (\BlindBlindKeptMatchReviewed/\BlindBlindKeptNReviewed): every mismatch comes with
 a note that no bug was visible: omission faults (a missing normalization or remainder step) with no wrong-looking token.
-The blind review thus supports the relocations and shows that omissions are where line labels are inherently ambiguous.
+The blind review thus supports the relocations, and omission faults are the labels reviewers most often disagree on.
 Mislabels lower every number, and they may favor SemLoc: on the original
 labels SemLoc beats LLM-Direct at Acc@3 (\RqTwoOriginalAllSemlocAccThreeMean\% vs.\
 \RqTwoOriginalAllLlmDirectAccThreeMean\%); on the reviewed labels the two tie (\RqTwoReviewedAllSemlocAccThreeMean\% vs.\
@@ -74,7 +74,7 @@ labels SemLoc beats LLM-Direct at Acc@3 (\RqTwoOriginalAllSemlocAccThreeMean\% v
 [\RqTwoReviewedAllLlmDirectDAccOneLo, \RqTwoReviewedAllLlmDirectDAccOneHi]). On the repaired labels, which involve no LLM
 judgment of location, SemLoc's lead remains (LLM-Direct $\Delta$Acc@3 \RqTwoRepairedAllLlmDirectDAccThree{}
 [\RqTwoRepairedAllLlmDirectDAccThreeLo, \RqTwoRepairedAllLlmDirectDAccThreeHi]), so the vanishing lead rests on the
-LLM-suggested labels and must be read with the circularity caveat of Section~\ref{sec:threats}. A plausible reason for the
+LLM-suggested labels and must be read with the circularity caveat in the threats paragraph of Section~\ref{sec:discussion}. A plausible reason for the
 effect: LLM-Direct names one or two lines, whereas SemLoc ranks many adjacent lines and so still ``hits'' a label one
 line off.
 
@@ -125,8 +125,8 @@ Acc@1 on all three label sets: \RqTwoOriginalAllLlmTestsDAccOne{} [\RqTwoOrigina
 (reviewed); over all original labels, which include faults no failing test reaches, the Acc@3 gain
 (\RqTwoOriginalAllLlmTestsDAccThree) has a CI that includes zero, while on reached faults it is
 \RqTwoOriginalExecutableLlmTestsDAccThree{} [\RqTwoOriginalExecutableLlmTestsDAccThreeLo,
-\RqTwoOriginalExecutableLlmTestsDAccThreeHi]. It costs \CostLlmTestsTokensK k tokens per program against SemLoc's
-\CostSemlocTokensK k. At Acc@5 FailLoc leads on the repaired labels (\RqTwoRepairedAllLlmTestsAccFiveMean\% against
+\RqTwoOriginalExecutableLlmTestsDAccThreeHi]. It costs \CostLlmTestsTokensK{}k tokens per program against SemLoc's
+\CostSemlocTokensK{}k. At Acc@5 FailLoc leads on the repaired labels (\RqTwoRepairedAllLlmTestsAccFiveMean\% against
 \RqTwoRepairedAllSemlocAccFiveMean\%) but not on the original ones, where SemLoc is higher
 (\RqTwoOriginalAllSemlocAccFiveMean\% against \RqTwoOriginalAllLlmTestsAccFiveMean\%); FailLoc returns only five lines. On the reviewed labels it reaches \RqTwoReviewedAllLlmTestsAccThreeMean\% Acc@3: with reviewed
 (LLM-suggested) labels, the benchmark is saturated by one prompt.
@@ -157,13 +157,12 @@ original labels), a narrower margin than under exact matching; LLM-Direct ties S
 \label{fig:ablation}
 \end{figure*}
 
-\textbf{What carries the signal.} (Fig.~\ref{fig:ablation}) The failing tests do: against LLM-Direct they change Acc@3 by
+\textbf{What carries the signal.} The failing tests carry it (Fig.~\ref{fig:ablation}): against LLM-Direct they change Acc@3 by
 \AblRepairedAllTestsEffectDAccThree{} [\AblRepairedAllTestsEffectDAccThreeLo, \AblRepairedAllTestsEffectDAccThreeHi]
 points (repaired). Per-line coverage does not: adding it changes Acc@3 by \AblRepairedAllCoverageEffectDAccThree{}
 [\AblRepairedAllCoverageEffectDAccThreeLo, \AblRepairedAllCoverageEffectDAccThreeHi] and Acc@1 by
 \AblRepairedAllCoverageEffectDAccOne{} [\AblRepairedAllCoverageEffectDAccOneLo, \AblRepairedAllCoverageEffectDAccOneHi]
-(repaired), and Acc@1 by \AblReviewedAllCoverageEffectDAccOne{} on the reviewed labels. The model needs to know which test
-fails and how, not which lines ran.
+(repaired), and Acc@1 by \AblReviewedAllCoverageEffectDAccOne{} on the reviewed labels.
 
 Table~\ref{tab:inputs} splits what the failing tests contribute into their names and their first error lines (hiding a
 name means calling it \texttt{test\_1}, \texttt{test\_2}, \ldots). On SemFault-250 either one is enough: with the names
@@ -182,9 +181,8 @@ split, three runs).}
 \resizebox{\columnwidth}{!}{\input{../generated/rq_inputs}}
 \end{table}
 
-Fig.~\ref{fig:pareto} places six models on one subset using the single prompt with coverage,
-the variant run on every model: it costs less than SemLoc for all six, and has higher Acc@3 on five; on DeepSeek V4.1 Flash its
-Acc@3 is about two points lower at under half the tokens. These per-model comparisons have no CIs; at Acc@1 GPT-6 luna does not improve.
+Fig.~\ref{fig:pareto} places six models on one subset using FailLoc+Cov (Table~\ref{tab:fam} gives FailLoc itself): it costs less than SemLoc for all six and has higher Acc@3 on five; on DeepSeek V4.1 Flash its
+Acc@3 is slightly lower at under half the tokens, and at Acc@1 GPT-6 luna does not improve. The cost points have no CIs; the paired Acc@1 CIs are in RQ5c.
 
 \begin{figure}[!t]
 \centering
@@ -196,7 +194,7 @@ the two methods of one model.}
 
 \subsection{RQ5: Tests as arbiter, and robustness}
 \label{sec:rq5}
-\textbf{Tests as arbiter: more elaborate additions do not help} (Table~\ref{tab:addons}). CovGate, an Ochiai tie-breaker as selected,
+\textbf{Tests as arbiter: additions help little or not at all} (Table~\ref{tab:addons}). CovGate, an Ochiai tie-breaker as selected,
 changes SemLoc's Acc@3 by \RqTwoRepairedAllCovgateDAccThree{} [\RqTwoRepairedAllCovgateDAccThreeLo,
 \RqTwoRepairedAllCovgateDAccThreeHi] and leaves Acc@1 unchanged; its other components lower Acc@1 (grounded bonus
 \RqTwoRepairedAllGroundedPriorOnlyDAccOne, counterfactual re-ranking \RqTwoRepairedAllCfRerankDAccOne). We report
@@ -208,7 +206,7 @@ dev). FailLoc+MinFix reproduces the proposer's ranking exactly (reviewed Acc@1 \
 one-line fixes) but also in \PavmechReviewedOtherLineFixable\% of attempts at other lines, typically by changing a
 constant to compensate for a wrong computation elsewhere (on the test split: \PavmechtestReviewedFaultLineFixable\% and
 \PavmechtestReviewedOtherLineFixable\%). On the test split (three repeats, knobs fixed on dev), FailLoc+MinFix
-changes no top-ranked line, so its Acc@1 and Acc@3 equal FailLoc's (\PavtestChosenReviewedPavAccOne\% reviewed);
+changes no top-ranked line, so its Acc@1 and Acc@3 equal those of its proposer (FailLoc without error lines, \PavtestChosenReviewedPavAccOne\% reviewed Acc@1);
 FailLoc+AnyFix changes the top line \PavtestWorstReviewedTopOneChanged{} times and lowers reviewed Acc@1 by
 \PavtestWorstReviewedDAccOne{} points [\PavtestWorstReviewedDAccOneLo, \PavtestWorstReviewedDAccOneHi]. Voting over three answers does not help either: on dev it lowers Acc@3 on the repaired
 (\VoteRepairedVoteAccThree\% vs.\ \VoteRepairedSingleAccThree\%) and original labels (\VoteOriginalVoteAccThree\% vs.\
@@ -228,8 +226,7 @@ Static analyzers do not localize these faults either (Table~\ref{tab:static}). R
 \StatReviewedRuffAllDiagnostics{} diagnostics and hits \StatReviewedRuffAllOnFaultLine{} programs, \emph{fewer} than the
 \StatReviewedRuffAllOnFaultLineByChance{} expected at random: style warnings cluster on loops and long conditionals,
 whereas faults sit in short comparisons and arithmetic. Pyrefly reports \StatReviewedPyreflyDiagnostics{} type errors,
-none on a labeled line; some are symptoms a few lines below (a float returned where an int is declared). These tools check
-how the code is written, not what it is meant to do.
+none on a labeled line; some are symptoms a few lines below (a float returned where an int is declared).
 
 \begin{table}[!t]
 \centering
@@ -282,9 +279,9 @@ leaves test names intact, so they still state the intent.
 \end{table*}
 
 Across model families on the subset (RQ5c, Table~\ref{tab:fam}; paired differences with template-cluster bootstrap CIs over the subset's programs), every model leans on the guess: without the bonus,
-SemLoc's Acc@1 falls on all six, by 21 to 35 points (Gemini 3.8 Flash from
+SemLoc's Acc@1 falls on all six (Gemini 3.8 Flash from
 \FamRepairedGeminiThreeEightFlashSemlocAccOneMean\% to \FamRepairedGeminiThreeEightFlashSemlocNoPriorAccOneMean\%, GPT-6
-luna from \FamRepairedGptSixLunaSemlocAccOneMean\% to \FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%): with any of the six models, SemLoc's first line comes from the guess. FailLoc clearly beats SemLoc at Acc@1 on four of six models (e.g.\ Claude
+luna from \FamRepairedGptSixLunaSemlocAccOneMean\% to \FamRepairedGptSixLunaSemlocNoPriorAccOneMean\%): with any of the six models, SemLoc's first line comes from the guess. FailLoc beats SemLoc at Acc@1 on four of six models (e.g.\ Claude
 Sonnet 5.5, \FamRepairedClaudeSonnetFiveFiveLlmTestsAccOneMean\% vs.\ \FamRepairedClaudeSonnetFiveFiveSemlocAccOneMean\%;
 Gemini 3.5 Flash-Lite, \FamRepairedGeminiThreeFiveFlashLiteLlmTestsAccOneMean\% vs.\
 \FamRepairedGeminiThreeFiveFlashLiteSemlocAccOneMean\%) and ties it on GPT-6 luna
@@ -293,12 +290,12 @@ Gemini 3.5 Flash-Lite, \FamRepairedGeminiThreeFiveFlashLiteLlmTestsAccOneMean\% 
 confirm both readings: the bonus's Acc@1 effect excludes zero on \FamciBonusAccOneSigN{} of \FamciBonusN{} models
 (smallest lower bound, Gemini 3.5 Flash-Lite, \FamciRepairedGeminiThreeFiveFlashLiteSemlocSemlocNoPriorDAccOneLo{}), FailLoc's
 Acc@1 lead over SemLoc excludes zero on \FamciFaillocAccOneSigN{} of \FamciFaillocN{}, and on GPT-6 luna
-(\FamciRepairedGptSixLunaLlmTestsSemlocDAccOne{} [\FamciRepairedGptSixLunaLlmTestsSemlocDAccOneLo;
+(\FamciRepairedGptSixLunaLlmTestsSemlocDAccOne{} [\FamciRepairedGptSixLunaLlmTestsSemlocDAccOneLo,
 \FamciRepairedGptSixLunaLlmTestsSemlocDAccOneHi]) and DeepSeek V4.1 Flash
-(\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOne{} [\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneLo;
+(\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOne{} [\FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneLo,
 \FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneHi]) the two tie. With the FailLoc prompt, luna often
 returns fewer than five lines, so its Acc@3 (\FamRepairedGptSixLunaLlmTestsAccThreeMean\%) falls below SemLoc's
-(\FamRepairedGptSixLunaSemlocAccThreeMean\%). Luna's FailLoc runs went through the OpenAI API after the Codex quota ran out; a
+(\FamRepairedGptSixLunaSemlocAccThreeMean\%). Luna's FailLoc runs went through the OpenAI API; a
 FailLoc+Cov run through the same API returned full lists and matched the Codex runs, so the access route is not the cause.
 
 \begin{table}[!t]

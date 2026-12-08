@@ -14,11 +14,11 @@ open-source LLMs, the closest idea to our coverage baseline but at method level 
 is closer still at statement level: it prompts an LLM with SBFL results, test outcomes and a description of the intended
 behavior, and compares combinations of these inputs on student programs. LLMAO~\cite{yang2024llmao} localizes without
 any test, training adapter layers on a code LLM; FaR-Loc~\cite{shi2025farloc} turns the failing test and stack trace into
-a functionality description and retrieves methods by similarity (FlexFL and FaR-Loc both ablate their inputs one at a time, each configuration run once and reported without intervals; among these works only Wu et al. repeat whole experiments to measure variance, and only FuseFL re-derives the fault lines instead of taking the benchmark labels as given); and an empirical study of four LLMs on Defects4J and
+a functionality description and retrieves methods by similarity. FlexFL and FaR-Loc ablate their inputs one at a time, each configuration run once and reported without intervals; of these works only Wu et al.\ repeat whole experiments to measure variance, and only FuseFL re-derives the fault lines instead of taking the benchmark labels as given. An empirical study of four LLMs on Defects4J and
 HumanEval-Java~\cite{xiao2026empirical} finds that bug-report context helps while few-shot and chain-of-thought prompts
 do not help consistently. Haroon et al.~\cite{haroon2026localizability} apply semantic-preserving mutations to programs
 whose fault an LLM had localized and find that the LLMs then miss most of those faults, the effect our renaming study
-(RQ5b) checks for FailLoc and SemLoc. An industrial study of crash
+(Section~\ref{sec:rq5}) checks for FailLoc and SemLoc. An industrial study of crash
 reports~\cite{medeiros2026crash} finds that mined rankings in the prompt help LLMs localize, and EffiHolmes~\cite{yang2026effiholmes}
 contrasts two executions (normal vs.\ scaled workload) before LLM reasoning for performance faults. SemLoc~\cite{yang2026semloc}
 is the first to rank lines by violations of LLM-inferred executable constraints. Wu et al.~\cite{wu2023llmfl} find that

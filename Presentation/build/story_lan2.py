@@ -246,7 +246,9 @@ def pages(bd) -> None:
                                size=12, gid="chu-giai-ba-bo", w=900))
     bd.A("ba_bo_nhan.svg", P("ba-bo-giai-thich", 30, 342, 900, [
         ("", f"Trên cả ba bộ nhãn, FailLoc cao nhất ở Acc@1 và hơn SemLoc {m('RqTwoOriginalAllLlmTestsDAccOne')}, "
-             f"{m('RqTwoRepairedAllLlmTestsDAccOne')} và {m('RqTwoReviewedAllLlmTestsDAccOne')} điểm."),
+             f"{m('RqTwoRepairedAllLlmTestsDAccOne')} và {m('RqTwoReviewedAllLlmTestsDAccOne')} điểm"
+             + (f" (nhãn đã chuẩn hóa: khoảng tin cậy {m('ConstCiLevel')}% từ {m('RqTwoRepairedAllLlmTestsDAccOneLo')} đến "
+                f"{m('RqTwoRepairedAllLlmTestsDAccOneHi')})." if bd.DECK == "baove" else ".")),
     ], size=15))
 
     # 14. BugsInPy

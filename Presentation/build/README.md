@@ -7,7 +7,7 @@ slides): lần 1 = studying the problem and reproducing SemLoc (background, SemL
 and the label problems); lần 2 = fixing the labels and proposing FailLoc (normalization, label review, FailLoc and its
 flow on example 1); lần 3 = the main comparison and why FailLoc wins (ablation, Shapley, SemLoc−Bonus flow, design,
 results on three label sets, names vs. error lines); lần 4 = additions, robustness and contributions (FailLoc+Cov flow,
-CovGate, Vote, Verify, RQ4, failure analysis, contributions); bảo vệ = everything, 32 pages for about 30 minutes, with a
+CovGate, Vote, Verify, RQ4, failure analysis, contributions); bảo vệ = everything, 30 pages for about 30 minutes, with a
 second notes paragraph per page (`story_baove.extra_notes`), no progress part.
 
 Every deck builds the pages of every story module (`story_lan1/2/3/4.py`, `story_flow.py`, `story_baove.py`); the

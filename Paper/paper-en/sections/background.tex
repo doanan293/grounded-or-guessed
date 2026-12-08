@@ -2,7 +2,7 @@
 \label{sec:background}
 
 \textbf{SBFL and metrics.} For a line $s$, let $e_f, e_p$ be the numbers of failing and passing tests that execute it and
-$n_f$ the failing tests that do not. Ochiai scores $s$ as $e_f/\sqrt{(e_f+n_f)(e_f+e_p)}$; lines with $e_f=0$ are
+$n_f$ the number of failing tests that do not. Ochiai scores $s$ as $e_f/\sqrt{(e_f+n_f)(e_f+e_p)}$; lines with $e_f=0$ are
 unranked. The rank of a program's fault is the best rank of any ground-truth line, and Acc@$k$ is the fraction of
 programs whose fault ranks within $k$. We break ties by the \emph{average} rank of the tied group and keep the
 denominator fixed: a program a tool fails on counts as a miss.

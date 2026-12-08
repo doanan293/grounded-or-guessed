@@ -21,10 +21,10 @@ BAOVE = [("slide_01.svg", 1), ("muc_luc_bv.svg", 22),
          # 4. thực nghiệm
          ("thiet_ke_bv.svg", 22),
          # 5. kết quả
-         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("phan_ra.svg", 22), ("ket_qua.svg", 22), ("ba_bo_nhan.svg", 22),
+         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("phan_ra.svg", 22), ("ba_bo_nhan.svg", 22),
          ("ablation_kq.svg", 22), ("thong_tin_test.svg", 22),
          ("bugsinpy.svg", 22), ("doi_ten.svg", 22), ("ho_mo_hinh.svg", 22),
-         ("bo_sung_kq.svg", 22), ("verify_bv.svg", 22), ("that_bai_bv.svg", 22), ("cai_tien_2.svg", 22),
+         ("bo_sung_kq.svg", 22), ("verify_bv.svg", 22), ("that_bai_bv.svg", 22),
          # đóng góp và kết luận
          ("dong_gop_2.svg", 22),
          ("slide_30.svg", 30)]
@@ -199,7 +199,7 @@ def extra_notes(bd) -> dict:
                      "được giao. Các nghiên cứu chia thành bốn mảng: định vị lỗi dựa trên phổ, định vị lỗi bằng LLM, bộ dữ liệu "
                      "và tính hợp lệ của nhãn, và rủi ro khi đánh giá bằng LLM.",
         "semloc_tong_quan": f"Con số {m('RqOneSemlocClaudeTZeroEightAuthorAllAccOne')}% là của Claude Sonnet 4.6 trên cả 250 "
-                            "chương trình. Điểm then chốt của bài gốc là lời khẳng định: thứ hạng được neo vào bằng chứng thực "
+                            "chương trình. Bài gốc khẳng định thứ hạng được neo vào bằng chứng thực "
                             "thi chứ không phải LLM tự đoán. Toàn bộ đề tài của nhóm kiểm tra lời khẳng định đó.",
         "cau_hoi": "Ba giả thuyết kèm điều kiện bác bỏ được viết trước khi chạy trên tập test. Các trang kết quả phía sau "
                    "đi theo thứ tự RQ1 đến RQ5 và đều ghi rõ trang đó trả lời câu hỏi nào.",
@@ -230,12 +230,10 @@ def extra_notes(bd) -> dict:
         "nhan_di_dau": "Biểu đồ đọc từ trái sang phải: nhãn gốc đi vào từng loại vấn đề. Phần lớn nhãn bị dời chỉ lệch một hai "
                        "dòng, nhưng phép chấm theo dòng rất nhạy với lệch một dòng. Nhóm công bố cả bộ nhãn đã chuẩn hóa và bộ "
                        "nhãn đã rà soát để các nghiên cứu sau dùng lại.",
-        "ket_qua": f"Khoảng tin cậy của mức hơn ở Acc@1 là từ {m('RqTwoRepairedAllLlmTestsDAccOneLo')} đến "
-                   f"{m('RqTwoRepairedAllLlmTestsDAccOneHi')} điểm, không chứa 0, nên mức hơn này không phải do may rủi. Phương "
-                   f"pháp SBFL chỉ đạt {m('RqTwoRepairedAllSbflOchiaiAccOneMean')}% Acc@1, cho thấy bài toán này cần hiểu ý "
-                   "nghĩa của mã.",
         "ba_bo_nhan": "Ba bộ nhãn đóng vai kiểm tra độ nhạy: nhãn gốc là của bộ dữ liệu, nhãn đã chuẩn hóa do test quyết định, "
-                      "nhãn đã rà soát có LLM gợi ý nên chỉ dùng để kiểm tra. Kết luận chính đứng vững trên cả ba.",
+                      "nhãn đã rà soát có LLM gợi ý nên chỉ dùng để kiểm tra. Kết luận chính đứng vững trên cả ba. Khoảng tin cậy của mức "
+                      "hơn không chứa 0, nên mức hơn này không phải do may rủi. Phương pháp SBFL gần như bằng 0 ở Acc@1, cho thấy bài "
+                      "toán này cần hiểu ý nghĩa của mã.",
         "ablation_kq": "Hàng đầu là LLM-Direct, chỉ có mã nguồn. Hàng giữa thêm test fail, đó là FailLoc. Hàng cuối thêm độ phủ "
                        "từng dòng. Bước nhảy lớn nằm giữa hàng một và hàng hai, nên test fail là thông tin quan trọng nhất.",
         "thong_tin_test": "Thí nghiệm này cũng trả lời một câu hỏi phản biện hay gặp: tên test của SemFault-250 nói quá rõ ý định, "
@@ -264,9 +262,6 @@ def extra_notes(bd) -> dict:
                        f"thưởng làm sai ở {m('FailPriorHurtsN')} chương trình mà phổ đã đúng; phổ cứu được "
                        f"{m('FailRescuedBySpectrumN')} chương trình đoán sai vào top 3. Khi đoán sai, dòng đoán thường "
                        "chỉ lệch một dòng so với dòng lỗi.",
-        "cai_tien_2": f"Về chi phí, FailLoc tốn khoảng {m('CostLlmTestsTokensK')} nghìn token mỗi chương trình, SemLoc khoảng "
-                      f"{m('CostSemlocTokensK')} nghìn, tức rẻ hơn khoảng bảy lần, và chỉ một lượt gọi LLM. Vì vậy nhóm đề nghị mọi "
-                      "đánh giá định vị lỗi bằng LLM về sau phải có FailLoc làm mốc so sánh bắt buộc.",
         "dong_gop_2": "Toàn bộ mã, dữ liệu, nhật ký gọi LLM và bộ đệm câu trả lời được công bố để người khác chạy lại; mọi con số "
                       "trong báo cáo và slide được sinh tự động từ dữ liệu. Nhóm đang hoàn thiện bài báo tiếng Anh để đăng lên "
                       "arXiv.",

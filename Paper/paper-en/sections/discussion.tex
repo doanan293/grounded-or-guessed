@@ -2,8 +2,7 @@
 \label{sec:discussion}
 
 \textbf{Reading ``guessed'' correctly.} SemLoc's top line is the LLM's guess by design, and the failure analysis shows the
-guess is often semantically right and one line off the label. The lesson is therefore not that the bonus should go (on
-our runs removing it changes Acc@1 by \RqTwoRepairedAllSemlocNoPriorDAccOne{} points) but that a tool which claims to be
+guess is often semantically right and one line off the label. Removing the bonus changes Acc@1 by \RqTwoRepairedAllSemlocNoPriorDAccOne{} points on our runs, so we do not argue for removing it. A tool that claims to be
 grounded should state that its first answer is the model's, and that line-level labels need to accept equivalent fix
 locations before small differences between methods mean much.
 
@@ -12,7 +11,7 @@ ranking; our minimal-fix oracle moved \ReviewCorrectedOverturnedN{} of its \GtCo
 rejected; and propose-and-verify does not improve on its proposer. All three accept a line when a small patch there makes
 every test pass. With about ten tests per program, that criterion holds in \PavmechReviewedOtherLineFixable\% of
 fix attempts at non-faulty candidate lines, usually through a compensating constant or subtraction, and in only
-\PavmechReviewedFaultLineFixable\% at faulty ones (dev split, the proposer's top candidates), which two-line faults, omissions and larger edits put out of reach. This is the plausible-patch
+\PavmechReviewedFaultLineFixable\% at faulty ones (dev split, the proposer's top candidates; test split: \PavmechtestReviewedOtherLineFixable\% vs.\ \PavmechtestReviewedFaultLineFixable\%), which two-line faults, omissions and larger edits put out of reach. This is the plausible-patch
 problem~\cite{qi2015kali,smith2015cure} seen from localization: the tests suffice to \emph{suggest} where the bug is, not to
 \emph{prove} it.
 
@@ -26,9 +25,9 @@ about a quarter of fix attempts at plausible but non-faulty lines yield a test-p
 
 \textbf{What SemLoc gets right.} Its constraints are readable, so a flagged line comes with a reason, and its violation
 spectrum carries real signal beyond the first position (Table~\ref{tab:dec}): at Acc@3 most of SemLoc's accuracy is
-grounded. Our critique concerns how the top-1 number is read, not the design choice of a guess prior.
+grounded. A guess prior is a reasonable design; we question how the top-1 number is read.
 
-\textbf{Methodological stance.} The study follows critical rationalism: every hypothesis (H1--H3) and contribution was
+\textbf{Methodological stance.} The study follows critical rationalism: every hypothesis and contribution was
 written with a refutation condition before the test split was run~\cite{popper1959logic}, and refuted ones (coverage
 helps; verification, voting and static analysis close the gap) are reported as results. A headline accuracy is not a
 severe test of grounding, since it stays high when grounding is absent~\cite{mayo2018statistical}; ablation, per-program
@@ -63,10 +62,10 @@ Single prompt with failing tests & beats the pipeline at Acc@1 on all label sets
 \end{tabularx}
 \end{table}
 
-\textbf{Threats to validity.}\label{sec:threats} Internally, the minimal-fix oracle can accept compensating fixes and never searches
+\textbf{Threats to validity.} Internally, the minimal-fix oracle can accept compensating fixes and never searches
 alternatives for reachable labels; the review overturned \ReviewCorrectedOverturnedN{} of its relocations. The reviewed
-labels are LLM-suggested; in the first round reviewers saw the suggestion and agreed in \ReviewAgreeN{} of \ReviewHumanN{}
-cases. The blind re-review supports them, but on a sample of \BlindBlindAllPrograms{} programs, with
+labels are LLM-suggested; in the first round reviewers saw the suggestion and agreed in all \ReviewHumanN{}
+cases, so that round may be anchored on the suggestion. The blind re-review supports them, but on a sample of \BlindBlindAllPrograms{} programs, with
 \BlindAnswersExcluded{} non-blind answers excluded and choices limited to the listed candidates, so the reviewed labels are
 still not fully independent of LLM judgment and may favor LLM-based methods; we therefore state main results on the original and
 repaired labels, which involve no LLM judgment of location. Two-line labels (\LabaudAllTwoLine{} programs) make the reviewed

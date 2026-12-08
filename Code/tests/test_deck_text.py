@@ -125,11 +125,11 @@ def test_label_tree_counts_add_up():
     assert "Sửa nhỏ ngay tại nhãn" in t.split("Có test fail")[0]  # the first question is the fix at the label
 
 
-def test_baove_is_32_pages_and_ends_on_contributions():
-    """Defence: 32 pages, about 30 minutes (owner, 8/12); future research sits on the contributions page, no limitations, no separate conclusion (25/11)."""
+def test_baove_is_30_pages_and_ends_on_contributions():
+    """Defence: 30 pages, about 30 minutes (owner, 8/12); future research sits on the contributions page, no limitations, no separate conclusion (25/11)."""
     import story_baove
     names = [n for n, _ in story_baove.BAOVE]
-    assert len(names) == 32 and names[-2] == "dong_gop_2.svg"
+    assert len(names) == 30 and names[-2] == "dong_gop_2.svg"
     t = _pages("baove")["dong_gop_2"]
     assert "Hướng phát triển" in t and "Hạn chế" not in t
 
@@ -166,7 +166,7 @@ def test_flow_pages_are_in_the_right_decks():
     l4 = names(story_lan4.LAN4)
     assert l4.index("luong_cov.svg") == l4.index("bo_sung.svg") + 1
     b = names(story_baove.BAOVE)
-    assert {"luong_failloc.svg", "luong_semloc_bonus.svg", "luong_cov.svg"} <= set(b) and len(b) == 32
+    assert {"luong_failloc.svg", "luong_semloc_bonus.svg", "luong_cov.svg"} <= set(b) and len(b) == 30
     assert not {"failloc_vd.svg", "failloc_y_tuong.svg", "phuong_phap.svg"} & set(b)
 
 
