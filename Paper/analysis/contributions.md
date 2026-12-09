@@ -43,7 +43,7 @@ Mọi con số dưới đây là một macro trong `docs/report/generated/number
 
 ### C6. Bảng kiểm tra bảy mục và gói tái hiện
 - Bảng kiểm (phá hòa, mẫu số cố định, nhãn kiểm chứng, loại bỏ thành phần ẩn, lặp + kiểm định, chi phí, so với một prompt có kiểm thử thất bại): `docs/literature/evaluation-checklist.md`.
-- Gói tái hiện: Docker offline, nhật ký và bộ đệm lượt gọi LLM (`FLX_LLM_OFFLINE=1`), tệp duyệt nhãn của từng thành viên, mọi con số là macro. `REPRODUCE.md`.
+- Gói tái hiện: chạy lại không cần mạng, nhật ký và bộ đệm lượt gọi LLM (`FLX_LLM_OFFLINE=1`), tệp duyệt nhãn của từng thành viên, mọi con số là macro. `REPRODUCE.md`.
 
 ## 2. Triết lý khoa học
 

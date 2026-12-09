@@ -9,13 +9,15 @@ Four levels, from cheapest to most expensive. Levels 0–2 need no LLM and no ne
 | 2 | the SemLoc / baseline runs themselves, replaying every LLM answer from the cache | + the run archive | `FLX_LLM_OFFLINE=1 scripts/run_semloc.sh <new empty workdir> gemini-3.8-flash-high 0.8 semloc_test_gemini_r1` (workdir from `flx.workdir.make_workdir`) |
 | 3 | fresh runs | an OpenAI-compatible LLM endpoint (`.env.example`, `infra/proxy/`) | same as level 2 without `FLX_LLM_OFFLINE`, with **new run ids** |
 
-Level 1 is checked end to end in Docker (the regenerated `data/` and `../Paper/generated/` are byte-identical to the committed ones):
+Level 1 is checked end to end from a fresh clone and a fresh virtualenv: the regenerated `data/` CSVs, the LaTeX tables
+and the number macros in `../Paper/generated/` are byte-identical to the committed ones, and `check_claims.py` reports 0
+mismatches. The figure PDFs render identically; only their embedded creation date and font subset bytes differ.
 
 ```bash
-docker build -t grounded-or-guessed .
-docker run --rm grounded-or-guessed                       # unit tests (offline)
-docker run --rm -v $PWD/dist:/dist grounded-or-guessed bash -c \
-  "tar xzf /dist/grounded-or-guessed-runs-*.tar.gz && scripts/regenerate_all.sh"
+uv venv && uv pip install -e ".[dev]" -e third_party/semloc
+.venv/bin/pytest -q                                       # unit tests (offline)
+tar xzf grounded-or-guessed-runs-*.tar.gz                 # run archive from Zenodo, unpacked inside Code/
+scripts/regenerate_all.sh
 ```
 
 Level 2 works from any directory: prompts carry no absolute paths, and the cache key is

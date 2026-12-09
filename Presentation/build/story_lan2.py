@@ -430,7 +430,7 @@ def pages(bd) -> None:
                           f"ít token hơn khoảng {_p(ratio, 0)} lần."),
             ("C5", "RQ5", "Kết quả âm tính có cơ chế: test đủ gợi ý nhưng không đủ chứng minh dòng lỗi, nên FailLoc+Verify, "
                           "FailLoc+Vote, CovGate, phân tích tĩnh không giúp; kết luận giữ trên lỗi thật, mã đổi tên, sáu họ mô hình."),
-            ("C6", "", "Bảng kiểm tra bảy mục; gói tái hiện (Docker, bộ đệm LLM) trên Zenodo, DOI 10.5281/zenodo.24969420."),
+            ("C6", "", "Bảng kiểm tra bảy mục; gói tái hiện (bộ đệm LLM) trên Zenodo, DOI 10.5281/zenodo.24969420."),
         ]
         bd.A("dong_gop_2.svg", contributions(items, top=96, bottom=436, FS=14))
     else:

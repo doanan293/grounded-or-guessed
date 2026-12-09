@@ -13,7 +13,8 @@ Zenodo: \url{https://doi.org/10.5281/zenodo.24969420}. Bốn mức, từ rẻ đ
 \item \textbf{Mức 0}: sinh lại bảng, hình và macro số liệu từ các tệp CSV đã có: \texttt{python Code/scripts/make\_tables.py}
 và \texttt{python Code/scripts/make\_numbers.py}.
 \item \textbf{Mức 1}: sinh lại mọi tệp CSV từ gói kết quả các lượt chạy: giải nén gói rồi chạy
-\texttt{Code/scripts/regenerate\_all.sh}; trong Docker, các tệp CSV và bảng sinh ra trùng từng byte với bản đã công bố.
+\texttt{Code/scripts/regenerate\_all.sh}; các tệp CSV, bảng và macro số liệu sinh ra trùng từng byte với bản đã công bố,
+hình PDF chỉ khác ngày tạo nhúng trong tệp.
 \item \textbf{Mức 2}: chạy lại chính SemLoc và các phương pháp đối chứng, phát lại mọi câu trả lời LLM từ bộ đệm, không gọi mạng
 (\texttt{FLX\_LLM\_OFFLINE=1}).
 \item \textbf{Mức 3}: chạy mới qua một điểm cuối LLM tương thích OpenAI, với mã lượt chạy mới.
@@ -21,8 +22,8 @@ và \texttt{python Code/scripts/make\_numbers.py}.
 
 \subsection{Môi trường}
 
-Ảnh Docker (\texttt{docker build -t grounded-or-guessed .}) chứa Python 3.12 và toàn bộ phụ thuộc, đặt chế độ không mạng
-cho LLM; lệnh mặc định chạy bộ kiểm thử đơn vị. Gói kết quả các lượt chạy (đầu ra SemLoc, nhật ký và bộ đệm lượt gọi LLM,
+Môi trường Python tạo bằng uv (\texttt{uv venv}, cài gói \texttt{Code} và bản SemLoc kèm theo trong
+\texttt{Code/third\_party/semloc}); bộ kiểm thử đơn vị chạy bằng pytest, không cần mạng. Gói kết quả các lượt chạy (đầu ra SemLoc, nhật ký và bộ đệm lượt gọi LLM,
 bảng băm kiểm tra) được tạo bằng \texttt{Code/scripts/export\_artifact.py}; công cụ từ chối đóng gói nếu phát hiện khóa truy
 cập hay địa chỉ thư điện tử.
 
