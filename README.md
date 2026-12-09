@@ -53,7 +53,7 @@ docs/               course material (requirement/), group roles (phan-cong.md)
 
 ## Reproducing
 
-Full instructions, four reproduction levels and a result-to-script map: **[Code/REPRODUCE.md](Code/REPRODUCE.md)**. Run outputs, the LLM call log and the replayable LLM response cache are archived on Zenodo, [doi:10.5281/zenodo.24969419](https://doi.org/10.5281/zenodo.24969419) (built by `Code/scripts/export_artifact.py`). With that archive unpacked in `Code/`, `Code/scripts/regenerate_all.sh` rebuilds every CSV, table and number macro byte-identically, offline.
+Full instructions, four reproduction levels and a result-to-script map: **[Code/REPRODUCE.md](Code/REPRODUCE.md)**. Run outputs, the LLM call log and the replayable LLM response cache are archived on Zenodo, [doi:10.5281/zenodo.24969419](https://doi.org/10.5281/zenodo.24969419) (built by `Code/scripts/export_artifact.py`). With that archive unpacked in `Code/`, `Code/scripts/regenerate_all.sh` rebuilds every CSV, table and number macro byte-identically, offline; `docker build -f Code/Dockerfile -t grounded-or-guessed .` runs the same check in Docker.
 
 ### Quick start
 

@@ -23,7 +23,12 @@ hình PDF chỉ khác ngày tạo nhúng trong tệp.
 \subsection{Môi trường}
 
 Môi trường Python tạo bằng uv (\texttt{uv venv}, cài gói \texttt{Code} và bản SemLoc kèm theo trong
-\texttt{Code/third\_party/semloc}); bộ kiểm thử đơn vị chạy bằng pytest, không cần mạng. Gói kết quả các lượt chạy (đầu ra SemLoc, nhật ký và bộ đệm lượt gọi LLM,
+\texttt{Code/third\_party/semloc}); bộ kiểm thử đơn vị chạy bằng pytest, không cần mạng. Có thể kiểm tra cùng việc đó
+trong Docker (\texttt{docker build -f Code/Dockerfile -t grounded-or-guessed .}): ảnh ghim đúng phiên bản thư viện của môi
+trường phát triển, không gọi LLM; lệnh mặc định chạy bộ kiểm thử, còn \texttt{scripts/verify\_regen.sh} sinh lại mọi tệp
+CSV, bảng và macro số liệu rồi so từng byte với bản đã công bố. Ảnh chỉ chứa \texttt{Code/} cùng ba thứ mã đọc hoặc ghi
+bên ngoài nó (\texttt{Paper/generated}, câu trả lời duyệt nhãn trong \texttt{Paper/analysis} và tệp bảng kiểm tra), không
+chứa mã nguồn báo cáo hay slide. Gói kết quả các lượt chạy (đầu ra SemLoc, nhật ký và bộ đệm lượt gọi LLM,
 bảng băm kiểm tra) được tạo bằng \texttt{Code/scripts/export\_artifact.py}; công cụ từ chối đóng gói nếu phát hiện khóa truy
 cập hay địa chỉ thư điện tử.
 

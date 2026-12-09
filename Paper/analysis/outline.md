@@ -97,7 +97,7 @@ phân tích tĩnh/động, bản sửa "lách" kiểm thử, đề xuất rồi 
   giấu tên kiểm thử; kiểm thử chặt hơn để kiểm chứng có ý nghĩa; benchmark lỗi thật nhiều dự án.
 
 ### Phụ lục [F]
-- A. Tái hiện (4 mức). B. Bảng đầy đủ (theo từng bộ nhãn, họ mô hình, lưới tham số đề xuất rồi kiểm chứng).
+- A. Tái hiện (4 mức, Docker). B. Bảng đầy đủ (theo từng bộ nhãn, họ mô hình, lưới tham số đề xuất rồi kiểm chứng).
 - C. Các prompt (LLM + kiểm thử thất bại, bản có độ phủ, prompt viết bản sửa). D. Quy trình rà soát nhãn (mẫu tệp duyệt).
 
 ---

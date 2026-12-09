@@ -17,8 +17,24 @@ mismatches. The figure PDFs render identically; only their embedded creation dat
 uv venv && uv pip install -e ".[dev]" -e third_party/semloc
 .venv/bin/pytest -q                                       # unit tests (offline)
 tar xzf grounded-or-guessed-runs-*.tar.gz                 # run archive from Zenodo, unpacked inside Code/
-scripts/regenerate_all.sh
+scripts/verify_regen.sh                                   # regenerate_all.sh, then compare every CSV/JSON/table/macro
 ```
+
+The same check runs offline in Docker, with the package versions of the development environment pinned in
+`requirements-lock.txt`. Build from the repository root:
+
+```bash
+docker build -f Code/Dockerfile -t grounded-or-guessed .
+docker run --rm grounded-or-guessed                                    # unit tests
+docker run --rm -v "$PWD/Code/dist:/dist:ro" grounded-or-guessed bash -c \
+  "tar xzf /dist/grounded-or-guessed-runs-*.tar.gz && scripts/verify_regen.sh"
+```
+
+The image holds `Code/` (without `runs/`) and the three things outside it that the scripts read or write:
+`Paper/generated/` (the tables, number macros and figures they write), `Paper/analysis/` (each reviewer's label answers
+and the claim files `check_claims.py` checks) and `Reference/notes/evaluation-checklist.md`. It has no report, paper or
+slide sources, so the slide tests are not collected there. Last checked on 2026-12-09: 225 tests pass and
+`verify_regen OK: 508 files`.
 
 Level 2 works from any directory: prompts carry no absolute paths, and the cache key is
 sha256(model, system, user, temperature, run id). Use the original run id (e.g. `semloc_test_gemini_r1`) to replay

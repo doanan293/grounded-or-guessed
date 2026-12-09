@@ -1,0 +1,10 @@
+# Docker build context for Code/Dockerfile (repository root); the Dockerfile copies only the folders it needs
+.git
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+Code/.env
+Code/runs
+Code/dist
+Code/infra/proxy/config.yaml

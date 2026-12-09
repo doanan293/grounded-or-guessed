@@ -24,10 +24,11 @@ Ngày đánh giá: 07/12/2026
 > Các hạn chế này được nêu trong mục Hạn chế của báo cáo (kèm lý do chi phí), trang Hướng phát triển của slide bảo vệ, và Threats to validity của bài báo.
 >
 > **Sửa ngày 09/12/2026 về Docker:** đánh giá bên dưới có khen "Docker offline", nhưng khi kiểm lại, nhóm thấy
-> `Code/Dockerfile` không chạy được (container chỉ có `Code/`, thiếu `Paper/`, `Reference/` và thư viện build slide). Nhóm
-> đã bỏ Dockerfile và mọi chỗ nhắc đến nó. Tái hiện nay làm bằng môi trường uv: từ bản clone sạch, một `.venv` mới và gói
-> kết quả trên Zenodo, `regenerate_all.sh` sinh lại mọi CSV, bảng và macro số liệu trùng từng byte (`check_claims.py`:
-> 0 sai lệch). Gói code trên Zenodo bản 1.0 thiếu bản SemLoc kèm theo; bản 1.1 bổ sung.
+> `Code/Dockerfile` cũ không chạy được (ảnh chỉ có `Code/`, thiếu các tệp mã đọc và ghi bên ngoài nó). Nhóm đã làm lại:
+> ảnh build từ thư mục gốc, chứa `Code/`, `Paper/generated`, `Paper/analysis` và tệp bảng kiểm tra, ghim đúng phiên bản thư
+> viện; trong ảnh, 225 kiểm thử chạy qua và `scripts/verify_regen.sh` sinh lại 508 tệp CSV, JSON, bảng và macro số liệu
+> trùng từng byte. Cách làm tương tự với `uv venv` trên máy cho cùng kết quả. Gói code trên Zenodo bản 1.0 thiếu bản
+> SemLoc kèm theo; bản 1.1 bổ sung.
 
 ## Tổng quan và bảng điểm
 
