@@ -11,11 +11,11 @@ khoảng mười kiểm thử; nhóm chia cố định 50 chương trình làm t
 \textbf{Bộ đã chuẩn hóa.} Có \GtBlankN{} dòng lỗi chuẩn là dòng trống và \GtNotExecutedN{} chương trình không có kiểm
 thử thất bại nào chạy tới dòng lỗi chuẩn. Nhóm xây một \emph{bộ phán định sửa tối thiểu} (Hình~\ref{fig:sua-nhan}): một
 dòng là vị trí lỗi nếu một thay đổi nhỏ tại dòng đó làm \emph{mọi} kiểm thử đạt. LLM chỉ đề xuất bản sửa, kiểm thử quyết
-định (GPT-6 luna đề xuất; các lượt chạy lại dùng Claude Sonnet 5.5 và Claude Opus 5.5); dòng lân cận chỉ được tìm khi
+định (GPT-6 luna đề xuất, các lượt sau dùng Claude Sonnet 5.5 và Claude Opus 5.5); dòng lân cận chỉ được tìm khi
 dòng gốc không chạy tới được. Bản sửa ``nhỏ'' thay một dòng và đổi tối đa bốn token hoặc một phần ba dòng. Chỉ bản thay thế
 mới xác nhận được một câu lệnh; điền dòng trống hay chèn thêm một dòng (cách sửa lỗi thiếu mã) chỉ được chấp nhận khi không
-câu lệnh nào gần đó sửa được, vì dòng điền hay chèn thêm thường chỉ ghi đè câu lệnh lỗi ở chỗ khác. Kết quả: \GtConfirmedN{} nhãn được xác nhận,
-\GtCorrectedN{} được dời vị trí, \GtUnverifiedN{} chưa kiểm chứng được (giữ vị trí gốc) và \GtUnverifiableN{} bị loại;
+câu lệnh nào gần đó sửa được, vì dòng điền hay chèn thêm thường chỉ ghi đè câu lệnh lỗi ở chỗ khác. Bộ phán định xác nhận \GtConfirmedN{} nhãn,
+dời \GtCorrectedN{} nhãn, để \GtUnverifiedN{} nhãn chưa kiểm chứng được ở vị trí gốc và loại \GtUnverifiableN{} nhãn;
 bộ nhãn đã chuẩn hóa còn \GtRepairedN{} chương trình.
 
 \begin{figure}[H]\centering
@@ -83,8 +83,8 @@ SemLoc−Bonus & Như SemLoc, bỏ điểm thưởng cho dòng LLM tự đoán &
 ($T = \ConstTemperature$) với mã nguồn đánh số dòng, số kiểm thử đạt/không đạt, câu ``chương trình có đúng một dòng
 lỗi'', tên và dòng thông báo lỗi đầu tiên của mỗi kiểm thử thất bại; LLM trả về năm dòng nghi ngờ nhất
 (Hình~\ref{fig:failloc-vd}; prompt trong kho mã, tệp \texttt{Code/src/flx/direct\_cov.py}, cố định trước khi xem tập test).
-Ý tưởng này lấy từ thực tế công nghiệp~\cite{medeiros2026crash} và từ kết quả nhật ký lỗi giúp LLM định vị~\cite{wu2023llmfl}. Biến thể \textbf{FailLoc+Cov} chú thích thêm cho mỗi dòng số kiểm thử thất bại và thành công
-chạy qua nó: FailLoc so với LLM-Direct đo tác dụng của kiểm thử thất bại, FailLoc+Cov so với FailLoc đo tác dụng của độ phủ.
+Ý tưởng lấy từ thực tế công nghiệp~\cite{medeiros2026crash} và từ kết quả cho thấy nhật ký lỗi giúp LLM định vị~\cite{wu2023llmfl}. Biến thể \textbf{FailLoc+Cov} chú thích thêm cho mỗi dòng số kiểm thử thất bại và thành công
+chạy qua nó. So FailLoc với LLM-Direct đo tác dụng của kiểm thử thất bại, so FailLoc+Cov với FailLoc đo tác dụng của độ phủ.
 
 \begin{figure}[H]\centering
 \input{../generated/vi/fig_failloc_votes_apportion}
@@ -101,7 +101,7 @@ giá offline trên tập dev với quy tắc chọn cố định trước. \emph
 
 \begin{figure}[H]\centering
 \input{figures/de-xuat-kiem-chung}
-\caption{FailLoc+Verify (đề xuất rồi kiểm chứng): kiểm thử được dùng làm trọng tài cho vị trí lỗi; trên bộ dữ liệu này kiểm thử quá yếu nên bản sửa nhỏ ở dòng không lỗi cũng thường làm mọi kiểm thử đạt}\label{fig:verify}
+\caption{FailLoc+Verify (đề xuất rồi kiểm chứng): kiểm thử được dùng làm trọng tài cho vị trí lỗi; trên bộ dữ liệu này kiểm thử yếu nên bản sửa nhỏ ở dòng không lỗi cũng nhiều khi làm mọi kiểm thử đạt}\label{fig:verify}
 \end{figure}
 
 \textbf{Phân tích tĩnh.} Ruff và pyrefly (phiên bản cố định) chạy trên cả 250 chương trình; một chương trình ``trúng''
@@ -168,8 +168,8 @@ chỉ bật các tín hiệu trong $S$; vì Acc@$k$ là trung bình theo chươn
 \begin{equation} \phi_i = \sum_{S \subseteq N\setminus\{i\}} \frac{|S|!\,(|N|-|S|-1)!}{|N|!}\,\bigl(v(S\cup\{i\}) - v(S)\bigr). \label{eq:shapley} \end{equation}
 
 Từ nhật ký công bố của tác giả, nhóm tính lại mọi cấu hình theo \emph{cách chấm của tác giả} (phá hòa theo thứ tự dòng,
-chương trình chạy lỗi bị loại khỏi mẫu số; cách phá hòa này trái với bài báo, vốn ghi dùng phá hòa xấu nhất, tức xếp
-dòng lỗi cuối nhóm hòa~\cite{yang2026semloc}, trong khi mã lấy vị trí trong danh sách sắp xếp ổn định nên dòng đứng trước
-thắng) và \emph{cách chấm công bằng} (công thức~\eqref{eq:acck}), rồi bỏ lần lượt
-các thành phần không được mô tả trong phần phương pháp. Để phân rã ``grounded hay guessed'', giá trị Shapley~\eqref{eq:shapley} chia Acc@$k$
+chương trình chạy lỗi bị loại khỏi mẫu số) và \emph{cách chấm công bằng} (công thức~\eqref{eq:acck}), rồi bỏ lần lượt
+các thành phần không được mô tả trong phần phương pháp. Cách phá hòa trong mã trái với bài báo: bài báo ghi dùng phá hòa
+xấu nhất, tức xếp dòng lỗi cuối nhóm hòa~\cite{yang2026semloc}, còn mã lấy vị trí trong danh sách sắp xếp ổn định nên
+dòng đứng trước thắng. Để phân rã ``grounded hay guessed'', giá trị Shapley~\eqref{eq:shapley} chia Acc@$k$
 của SemLoc cho hai tín hiệu \{dòng đoán, phổ\} (bản mở rộng thêm Ochiai và kiểm chứng phản thực tế).

@@ -320,7 +320,8 @@ def pages(bd) -> None:
                         "đoán luôn đứng hạng 1."),
         ("", f"SemLoc−Bonus (không cộng thưởng): Acc@1 giảm từ {sem}% xuống {nob}%"
              + (" (nhãn gốc)." if bd.EARLY() else ".")),
-        ("Overclaim", "Bài báo quy độ chính xác cho bằng chứng thực thi và không nhắc điểm thưởng."),
+        ("Overclaim", "Bài báo quy độ chính xác cho bằng chứng thực thi; điểm thưởng chỉ có trong bảng ablation."
+                      if bd.DECK == "baove" else "Bài báo quy độ chính xác cho bằng chứng thực thi và không nhắc điểm thưởng."),
     ], size=14, h=400))
 
     # 14. the labels have problems

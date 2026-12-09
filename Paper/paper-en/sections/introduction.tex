@@ -46,8 +46,8 @@ off-by-one, guard and guarded statement); we release an execution-repaired label
 (with a blind review round).
 \item \textbf{C3 (RQ3), a grounded-vs-guessed decomposition:} a per-program Shapley decomposition with cluster-bootstrap
 intervals shows SemLoc's Acc@1 is mostly the guess (dropping the bonus moves it by \RqTwoRepairedAllSemlocNoPriorDAccOne{}
-points and lowers it on all six models) while its Acc@3 is mostly evidence; it applies to any ``LLM proposes, execution
-evidence ranks'' localizer (\texttt{flx.decompose}).
+points and lowers it on all six models) while its Acc@3 is mostly evidence; the same decomposition can be applied to other ``LLM proposes, execution
+evidence ranks'' localizers (\texttt{flx.decompose}).
 \item \textbf{C4 (RQ4), a mandatory baseline:} one prompt with failing tests beats SemLoc at Acc@1 by
 \RqTwoRepairedAllLlmTestsDAccOne{} [\RqTwoRepairedAllLlmTestsDAccOneLo, \RqTwoRepairedAllLlmTestsDAccOneHi] and at Acc@3
 by \RqTwoRepairedAllLlmTestsDAccThree{} points on repaired labels, at about a seventh of the cost; failing tests carry the

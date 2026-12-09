@@ -302,7 +302,7 @@ def pages(bd) -> None:
             bars_.append(("FailLoc", v["llm_tests"], None, ORANGE))
         groups.append((fam, bars_, f"{sg(v['llm_tests'] - v['semloc'])}" if "llm_tests" in v else None))
     bd.A("ho_mo_hinh.svg", viz.grouped_bars("ho", 30, 92, 900, groups, label_w=180, sub_w=130, bar_h=11, gap=1, group_gap=8))
-    bd.A("ho_mo_hinh.svg", P("ho-giai-thich", 30, 308, 900, [
+    bd.A("ho_mo_hinh.svg", P("ho-giai-thich", 30, 308 if len(fams) <= 5 else 372, 900, [
         ("", f"Acc@1 trên {r3['n_families']} chương trình của tập test. Ô cam: FailLoc trừ SemLoc (điểm)."),
         ("", f"SemLoc−Bonus thấp hơn SemLoc ở {n_drop}/{len(fams)} họ: hạng 1 của SemLoc dựa vào dòng LLM đoán ở mọi mô hình. "
              f"FailLoc hơn SemLoc rõ ở {len(clear)} họ, ngang nhau ở " + ", ".join(close) + "."),
@@ -425,11 +425,11 @@ def pages(bd) -> None:
             ("C2", "RQ2", f"Tài nguyên nhãn: {m('LabaudAllMoved')}/{m('LabaudAllN')} nhãn gốc lệch; nhóm công bố hai bộ nhãn mới, có "
                           "vòng duyệt mù."),
             ("C3", "RQ3", "Phân rã bằng chứng hay đoán (Shapley): ở Acc@1 phần lớn là dòng đoán, ở Acc@3 phần lớn là bằng "
-                          "chứng thực thi; dùng lại được cho mọi hệ kiểu LLM đề xuất, bằng chứng xếp hạng."),
+                          "chứng thực thi; dùng lại được cho các hệ kiểu LLM đề xuất, bằng chứng xếp hạng."),
             ("C4", "RQ4", f"FailLoc làm mốc: hơn SemLoc ở Acc@1 trên ba bộ nhãn ({m('RqTwoRepairedAllLlmTestsDAccOne')} điểm), "
                           f"ít token hơn khoảng {_p(ratio, 0)} lần."),
-            ("C5", "RQ5", "Kết quả âm tính có cơ chế: test đủ gợi ý nhưng không đủ chứng minh dòng lỗi, nên FailLoc+Verify, "
-                          "FailLoc+Vote, CovGate, phân tích tĩnh không giúp; kết luận giữ trên lỗi thật, mã đổi tên, sáu họ mô hình."),
+            ("C5", "RQ5", "Kết quả âm tính: test đủ gợi ý nhưng không đủ chứng minh dòng lỗi (FailLoc+Verify); FailLoc+Vote, "
+                          "CovGate, phân tích tĩnh cũng không giúp; kết luận giữ trên lỗi thật, mã đổi tên, sáu họ mô hình."),
             ("C6", "", "Bảng kiểm tra bảy mục; gói tái hiện (bộ đệm LLM) trên Zenodo, DOI 10.5281/zenodo.24969420."),
         ]
         bd.A("dong_gop_2.svg", contributions(items, top=96, bottom=436, FS=14))
@@ -493,25 +493,25 @@ def notes(bd) -> dict:
                        "dòng trống hoặc dòng không phải mã, rồi đến nhãn lệch một dòng. Một số lỗi trải hai dòng nên nhóm "
                        "thêm dòng thứ hai. Đây là bộ nhãn đã rà soát dùng ở các trang sau.",
         "ba_bo_nhan": ("Bảng này có năm phương pháp của so sánh chính: phương pháp SBFL, LLM-Direct, SemLoc, SemLoc−Bonus và "
-                       "FailLoc." if bd.DECK in ("lan2", "lan3") else "Bảng này có đủ sáu phương pháp của so sánh chính: phương pháp "
+                       "FailLoc." if bd.DECK in ("lan2", "lan3") else "Biểu đồ có đủ sáu phương pháp của so sánh chính: phương pháp "
                        "SBFL, LLM-Direct, SemLoc, CovGate, FailLoc+Cov và FailLoc.") +
                       " Trên cả ba bộ nhãn, FailLoc cao nhất ở Acc@1 và đều hơn SemLoc. Ở Acc@1 là "
                       f"{m('RqTwoOriginalAllLlmTestsDAccOne')} điểm trên nhãn gốc, {m('RqTwoRepairedAllLlmTestsDAccOne')} trên nhãn "
                       f"đã chuẩn hóa và {m('RqTwoReviewedAllLlmTestsDAccOne')} trên nhãn đã rà soát. Số tuyệt đối thay đổi theo bộ nhãn, nhưng chiều của kết luận thì không.",
         "bugsinpy": f"Trên {m('BipAllSemlocPriorN')} lỗi thật, FailLoc cao nhất ở Acc@3. Mọi lần SemLoc đúng ở hạng 1 đều là dòng LLM "
-                    "đoán. SemLoc trừ Bonus, tức SemLoc không cộng điểm thưởng, chỉ xếp theo phổ vi phạm, thì gần bằng phương pháp SBFL.",
+                    "đoán. SemLoc trừ Bonus, tức SemLoc không cộng điểm thưởng, chỉ xếp theo phổ vi phạm, thì bằng đúng phương pháp SBFL.",
         "doi_ten": "Khi đổi tên mọi định danh, dòng LLM đoán gần như giữ nguyên, nhưng SemLoc trừ Bonus giảm mạnh: ràng buộc "
                    "LLM viết dựa vào tên gợi ý. FailLoc và FailLoc+Cov gần như không đổi, nên kết quả của FailLoc không đến từ "
                    "việc LLM nhớ bộ dữ liệu.",
         "ho_mo_hinh": f"Với {r3['n_families']} chương trình và sáu họ mô hình, SemLoc trừ Bonus có Acc@1 thấp hơn SemLoc ở "
                       f"{sum(v['semloc_no_prior'] < v['semloc'] for v in r3['families'].values())} trên "
-                      f"{len(r3['families'])} họ. Vậy ở mô hình nào, hạng 1 của SemLoc cũng dựa vào dòng LLM đoán. FailLoc, hình thoi "
+                      f"{len(r3['families'])} họ. Vậy ở mô hình nào, hạng 1 của SemLoc cũng dựa vào dòng LLM đoán. FailLoc, thanh "
                       "cam, hơn SemLoc rõ ở bốn họ; với GPT-6 luna và DeepSeek V4.1 Flash thì hai phương pháp ngang nhau ở Acc@1. Luna với prompt FailLoc "
                       "thường chỉ trả hai, ba dòng thay vì năm, nên Acc@3 của nó thấp hơn.",
         "ablation_kq": "Ablation trả lời vì sao FailLoc thắng. Thêm test fail vào prompt tăng Acc@3 trên cả ba bộ nhãn; thêm độ "
                        "phủ từng dòng thì không tăng. LLM không cần thông tin mà phương pháp SBFL dùng.",
         "bo_sung_kq": "Các cách bổ sung đều không giúp: CovGate giữ nguyên Acc@1 của SemLoc, FailLoc+Cov giảm, FailLoc+Vote "
-                      "trên tập test chỉ tăng nửa điểm, nằm trong sai số. Công cụ phân tích tĩnh gần như không trúng dòng lỗi.",
+                      "giữ nguyên Acc@1. Công cụ phân tích tĩnh gần như không trúng dòng lỗi.",
         "phan_ra": "Phân rã Shapley cho thấy ở Acc@1, phần lớn độ chính xác của SemLoc đến từ dòng LLM đoán; bằng chứng thực thi "
                    "chỉ chiếm phần lớn ở Acc@3. Điều này khớp với giả thuyết H1 nhóm đặt ra từ đầu.",
         "cai_tien_2": "Gói lại, mức hơn của FailLoc so với SemLoc giữ được trên cả ba bộ nhãn và trên lỗi thật, với chi phí thấp "

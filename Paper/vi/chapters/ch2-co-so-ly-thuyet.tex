@@ -71,7 +71,7 @@ các ràng buộc, LLM còn trả về một dòng lỗi nó tự đoán (trư�
 \ConstPriorWeight{} điểm, lớn hơn điểm tối đa 1 của một ràng buộc. Vì vậy dòng LLM tự đoán \emph{luôn} đứng hạng 1, bất
 kể phổ vi phạm ra sao (Hình~\ref{fig:diem-thuong}). Chú thích trong chính mã nguồn lại kỳ vọng khác (``một ràng buộc
 vi phạm rõ ở dòng khác vẫn thắng''), nhưng vì không ràng buộc nào có điểm quá 1 nên không dòng nào khác đạt được
-\ConstPriorWeight{} điểm của dòng đoán. Đây là trọng tâm của câu hỏi ``grounded hay guessed''.
+\ConstPriorWeight{} điểm của dòng đoán. Câu hỏi ``grounded hay guessed'' xuất phát từ thành phần này.
 Hình~\ref{fig:semloc-blend} đi qua từng bước trên \texttt{blend\_orders}. Ở
 \texttt{votes\_apportion} (Hình~\ref{fig:sbfl-mu}), không ràng buộc nào LLM viết bị vi phạm, nên mọi điểm phổ bằng 0 và
 hạng 1 của SemLoc (dòng 26, không phải dòng lỗi) hoàn toàn do điểm thưởng.
@@ -96,8 +96,7 @@ hạng 1 của SemLoc (dòng 26, không phải dòng lỗi) hoàn toàn do đi�
 Điểm xuất phát là ba bài giảng viên giao cho chương~10 ``Phát hiện lỗi và định vị lỗi''.
 Nhóm lần ngược tài liệu được trích dẫn và tìm xuôi nghiên cứu mới trên arXiv, ACM DL, IEEE Xplore và Google Scholar,
 chọn các phương pháp SemLoc so sánh hay kế thừa, bộ dữ liệu lỗi Python, và các bài về cách đánh giá, rủi ro khi dùng LLM,
-nhãn sai và bản sửa ``lách'' kiểm thử. Bảng~\ref{tab:tu-khoa} là bộ từ khóa song ngữ dùng để tìm và thống nhất thuật ngữ;
-chuỗi truy vấn, số kết quả, tiêu chí chọn và loại nằm ở đoạn ngay sau bảng.
+nhãn sai và bản sửa ``lách'' kiểm thử. Bảng~\ref{tab:tu-khoa} là bộ từ khóa song ngữ dùng để tìm và thống nhất thuật ngữ.
 
 \begin{table}[H]
 \centering
@@ -183,7 +182,7 @@ trình ở hai mức tải, coi hàm có chi phí tăng theo tải là điểm n
 đề thật). Nhóm học ý tưởng \emph{đối chiếu hai lần thực thi để lọc nhiễu} (nền của CovGate) và khuôn câu hỏi nghiên cứu.
 
 \textbf{Báo cáo sự cố kết hợp LLM}~\cite{medeiros2026crash} gom cụm vết ngăn xếp của hai hệ thống Java công nghiệp, xếp
-hạng phương thức đáng nghi rồi đưa vào prompt; trên 38 lỗi thật, cấu hình tốt nhất định vị được 27/38 lỗi. Bài học: đưa
+hạng phương thức đáng nghi rồi đưa vào prompt; trên 38 lỗi thật, cấu hình tốt nhất định vị được 27/38 lỗi. Nhóm lấy từ bài này hai ý: đưa
 bằng chứng đã khai thác vào prompt giúp LLM (ý tưởng của biến thể có độ phủ từng dòng), và đầu ra LLM cần được kiểm tra.
 
 \label{sec:khoang-trong}%
@@ -214,7 +213,7 @@ liệu~\cite{ramos2024memorize}. Trên SWE-bench, nhiều bản vá ``giải đ�
 yếu~\cite{aleithan2024swebenchplus}, và thêm kiểm thử sinh tự động làm đổi thứ hạng bảng xếp hạng~\cite{yu2025utboost};
 BetterBench~\cite{reuel2024betterbench} chấm các bộ đánh giá AI theo 46 tiêu chí và thấy phần lớn không báo ý nghĩa thống kê,
 còn Arcuri và Briand~\cite{arcuri2011practical} là hướng dẫn chuẩn về lặp và kiểm định cho thuật toán ngẫu nhiên.
-Bảng~\ref{tab:so-sanh-llm-fl} so các công trình định vị lỗi bằng LLM theo các trục mà đề tài quan tâm. FlexFL và FaR-Loc có tách đóng góp bằng cách bỏ từng đầu vào hoặc thành phần, nhưng mỗi cấu hình chỉ chạy một lần và không kèm khoảng tin cậy; trong các công trình được so, chỉ Wu và cộng sự lặp lại cả thí nghiệm để đo phương sai, và chỉ FuseFL tự xác định lại dòng lỗi thay vì dùng nhãn có sẵn. Phân rã Shapley kèm bootstrap và việc kiểm nhãn bằng thực thi của nhóm bổ sung đúng hai phần này. Bảng~\ref{tab:so-sanh-tai-lieu} đặt ba bài cạnh hướng của nhóm. Khoảng trống còn lại: chưa ai đo phần độ chính xác thật
+Bảng~\ref{tab:so-sanh-llm-fl} so các công trình định vị lỗi bằng LLM theo các trục mà đề tài quan tâm. FlexFL và FaR-Loc có tách đóng góp bằng cách bỏ từng đầu vào hoặc thành phần, nhưng mỗi cấu hình chỉ chạy một lần và không kèm khoảng tin cậy; trong các công trình được so, chỉ Wu và cộng sự lặp lại cả thí nghiệm để đo phương sai, và chỉ FuseFL tự xác định lại dòng lỗi thay vì dùng nhãn có sẵn. Phân rã Shapley kèm bootstrap và việc kiểm nhãn bằng thực thi của nhóm bổ sung đúng hai phần này. Bảng~\ref{tab:so-sanh-tai-lieu} đặt ba bài cạnh hướng của nhóm. Trong các công trình đã khảo sát còn ba khoảng trống: chưa công trình nào đo phần độ chính xác thật
 sự đến từ bằng chứng thực thi; kết quả SemLoc đến từ một lần chạy với cách chấm lạc quan trên nhãn chưa kiểm tra; và
 chưa có so sánh với cách làm đơn giản mà lập trình viên vẫn dùng, tức một prompt có kiểm thử thất bại. Năm câu hỏi nghiên
 cứu ở Chương~\ref{chap:mo-dau} lấp ba khoảng trống này.

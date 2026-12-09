@@ -1,7 +1,7 @@
 \chapter{Thực nghiệm và kết quả}
 \label{chap:ket-qua}
 
-Mọi con số trong chương là phần trăm (Acc@$k$) hoặc điểm phần trăm ($\Delta$), sinh tự động từ dữ liệu; khoảng trong
+Acc@$k$ tính bằng phần trăm, chênh lệch $\Delta$ bằng điểm phần trăm; mọi con số sinh tự động từ dữ liệu. Khoảng trong
 ngoặc vuông là khoảng tin cậy \ConstCiLevel\% bootstrap theo cụm khuôn mẫu, không hiệu chỉnh đa so sánh. Trừ khi ghi
 khác, kết quả là của Gemini 3.8 Flash, ba lần chạy, trên tập test.
 
@@ -28,8 +28,8 @@ và không có bước này trùng nhau ở cả 250 chương trình, dù nó ch
 BugsInPy công bố báo hạng của chính dòng LLM đoán và để lại \texttt{.pyc} của bản đã vá; nhóm đã khắc phục cả hai.
 
 \label{sec:overclaim}%
-Bài báo SemLoc có những chỗ \emph{diễn giải vượt bằng chứng}: khẳng định mạnh hơn mức dữ liệu của chính nó cho phép.
-Bản thân điểm thưởng cho dòng LLM đoán là một lựa chọn thiết kế hợp lý; chỗ diễn giải vượt bằng chứng là bài báo quy độ chính xác cho bằng
+Bài báo SemLoc có những chỗ \emph{diễn giải vượt bằng chứng}, tức khẳng định mạnh hơn mức dữ liệu của chính nó cho phép.
+Điểm thưởng cho dòng LLM đoán tự nó là một lựa chọn thiết kế hợp lý; vấn đề là bài báo quy độ chính xác cho bằng
 chứng thực thi trong khi phần phương pháp không mô tả điểm thưởng quyết định hạng 1 (bảng ablation của bài báo có dòng ``Fault-line prior only'' đạt Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%, bằng đúng hệ đầy đủ). Bảng~\ref{tab:overclaim} đặt từng khẳng định cạnh điều nhóm kiểm tra được.
 
 \begin{table}[H]
@@ -156,8 +156,8 @@ kết luận không đổi: FailLoc vẫn hơn SemLoc \RqtolRepairedLlmTestsDAcc
 điểm trên bộ đã chuẩn hóa. \textbf{Độ phủ từng dòng} không giúp: FailLoc+Cov thay đổi Acc@3
 \AblRepairedAllCoverageEffectDAccThree{} [\AblRepairedAllCoverageEffectDAccThreeLo; \AblRepairedAllCoverageEffectDAccThreeHi]
 và Acc@1 \AblRepairedAllCoverageEffectDAccOne{} [\AblRepairedAllCoverageEffectDAccOneLo;
-\AblRepairedAllCoverageEffectDAccOneHi] trên bộ đã chuẩn hóa. Giả thuyết H3 bị bác bỏ: LLM cần biết \emph{kiểm thử nào
-thất bại và vì sao}, không cần biết dòng nào được chạy qua.
+\AblRepairedAllCoverageEffectDAccOneHi] trên bộ đã chuẩn hóa. Giả thuyết H3 bị bác bỏ: trên bộ dữ liệu này, điều giúp LLM là biết \emph{kiểm thử nào
+thất bại và vì sao}; biết thêm dòng nào được chạy qua thì không giúp.
 
 \begin{figure}[H]
 \centering
@@ -170,7 +170,7 @@ Bảng~\ref{tab:inputs} tách phần kiểm thử thất bại đóng góp thàn
 gọi là \texttt{test\_1}, \texttt{test\_2}, \ldots). Trên SemFault-250 chỉ cần một trong hai: khi đã có tên thì dòng lỗi
 gần như không thêm gì, còn khi che tên thì dòng lỗi bù lại phần lớn, vì tên kiểm thử đã nói ý định bị vi phạm. Trên
 BugsInPy, nơi tên kiểm thử chung chung, dòng thông báo lỗi mới là tín hiệu chính.
-Tên kiểm thử giúp mô hình qua nghĩa chứ không qua việc trùng chữ: một mốc không dùng LLM xếp các dòng theo số từ
+Trùng chữ giữa tên kiểm thử và mã không giải thích được tác dụng này: một mốc không dùng LLM xếp các dòng theo số từ
 trong tên kiểm thử thất bại xuất hiện trong định danh của dòng (so khớp năm chữ cái đầu, bỏ từ chung như
 \texttt{test}, \texttt{should}) chỉ đạt Acc@1 \LeakRepairedAccOne\% và Acc@3 \LeakRepairedAccThree\% trên tập test với
 nhãn đã chuẩn hóa (\LeakReviewedAccThree\% với nhãn đã rà soát), so với \RqTwoRepairedAllLlmTestsAccOneMean\% và
@@ -193,7 +193,7 @@ nhãn đã chuẩn hóa (\LeakReviewedAccThree\% với nhãn đã rà soát), so
 \emph{FailLoc+AnyFix} kiểm ba dòng đầu và nhận bản sửa bất kỳ (thấp nhất trên tập dev). Trên tập dev với nhãn đã rà
 soát, FailLoc+MinFix đạt Acc@1 \PavDevChosenReviewedAccOne\% so với \PavDevStageReviewedAccOne\% của FailLoc, còn
 FailLoc+AnyFix chỉ đạt \PavDevWorstReviewedAccOne\%: bản sửa nhỏ làm mọi kiểm thử đạt ở \PavmechReviewedFaultLineFixable\% lần kiểm tại
-dòng lỗi thật nhưng cũng ở \PavmechReviewedOtherLineFixable\% lần tại dòng không lỗi, nên không phân biệt được (trên tập
+dòng lỗi thật nhưng cũng ở \PavmechReviewedOtherLineFixable\% lần tại dòng không lỗi, nên tiêu chí này tách dòng lỗi khỏi dòng không lỗi kém (trên tập
 test hai tỉ lệ này là \PavmechtestReviewedFaultLineFixable\% và \PavmechtestReviewedOtherLineFixable\%).
 Chạy lại trên tập test (ba lần, tham số giữ nguyên như trên dev), FailLoc+MinFix không đổi dòng đứng đầu nào
 nên Acc@1 và Acc@3 bằng đúng FailLoc (\PavtestChosenReviewedPavAccOne\% với nhãn đã rà soát); FailLoc+AnyFix đổi
@@ -234,7 +234,7 @@ Flash-Lite \FamRepairedGeminiThreeFiveFlashLiteLlmTestsAccOneMean\% so với
 \FamRepairedGeminiThreeFiveFlashLiteSemlocAccOneMean\%) và ngang SemLoc trên GPT-6 luna
 (\FamRepairedGptSixLunaLlmTestsAccOneMean\% so với \FamRepairedGptSixLunaSemlocAccOneMean\%) và DeepSeek V4.1 Flash
 (\FamRepairedDeepseekVFourOneFlashLlmTestsAccOneMean\% so với \FamRepairedDeepseekVFourOneFlashSemlocAccOneMean\%). Khoảng
-tin cậy xác nhận cả hai cách đọc: mức giảm Acc@1 khi bỏ điểm thưởng không chứa 0 ở \FamciBonusAccOneSigN{} trên
+tin cậy cho cùng kết luận: mức giảm Acc@1 khi bỏ điểm thưởng không chứa 0 ở \FamciBonusAccOneSigN{} trên
 \FamciBonusN{} mô hình; mức hơn Acc@1 của FailLoc không chứa 0 ở \FamciFaillocAccOneSigN{} trên \FamciFaillocN{} mô hình, còn
 với GPT-6 luna (\FamciRepairedGptSixLunaLlmTestsSemlocDAccOne{} [\FamciRepairedGptSixLunaLlmTestsSemlocDAccOneLo;
 \FamciRepairedGptSixLunaLlmTestsSemlocDAccOneHi]) và DeepSeek V4.1 Flash
@@ -242,7 +242,7 @@ với GPT-6 luna (\FamciRepairedGptSixLunaLlmTestsSemlocDAccOne{} [\FamciRepaire
 \FamciRepairedDeepseekVFourOneFlashLlmTestsSemlocDAccOneHi]) hai phương pháp ngang nhau. Với prompt FailLoc, luna
 thường trả ít hơn năm dòng, nên Acc@3 của nó (\FamRepairedGptSixLunaLlmTestsAccThreeMean\%) thấp hơn SemLoc
 (\FamRepairedGptSixLunaSemlocAccThreeMean\%). FailLoc trên luna được gọi qua OpenAI API; một
-lần chạy FailLoc+Cov qua cùng API trả đủ năm dòng và cho độ chính xác như khi qua Codex, nên đường gọi không phải nguyên nhân. \textbf{(d) Ba bộ nhãn}: FailLoc hơn SemLoc ở Acc@1 trên cả ba bộ; trên nhãn gốc, khoảng tin cậy ở
+lần chạy FailLoc+Cov qua cùng API trả đủ năm dòng và cho độ chính xác như khi qua Codex, nên nhiều khả năng đường gọi không phải nguyên nhân. \textbf{(d) Ba bộ nhãn}: FailLoc hơn SemLoc ở Acc@1 trên cả ba bộ; trên nhãn gốc, khoảng tin cậy ở
 Acc@3 chứa 0 và ở Acc@5 SemLoc cao hơn (Bảng~\ref{tab:ket-qua-chinh}).
 
 \begin{figure}[H]
@@ -255,7 +255,7 @@ Acc@3 chứa 0 và ở Acc@5 SemLoc cao hơn (Bảng~\ref{tab:ket-qua-chinh}).
 \section{Phân tích thất bại và thảo luận}
 \label{chap:that-bai}
 
-Mục này hỏi: khi SemLoc (hoặc dòng LLM tự đoán) sai, nó sai thế nào và vì sao? Phân tích dùng ba lần chạy
+Mục này phân tích các ca SemLoc (hoặc dòng LLM tự đoán) sai: sai thế nào và vì sao. Phân tích dùng ba lần chạy
 Gemini 3.8 Flash trên tập test với nhãn đã chuẩn hóa; tín hiệu của mỗi chương trình lấy theo đa số ba lần.
 
 \subsection{Sáu nhóm kết quả và năm mẫu nguyên nhân}
@@ -296,22 +296,21 @@ khác khuôn mẫu) cho năm mẫu nguyên nhân:
 \item \textbf{Nguyên nhân và triệu chứng trên cùng luồng dữ liệu}: nhãn ở nơi tính giá trị, LLM chỉ nơi dùng (hoặc ngược
   lại), hay lỗi là \emph{thiếu} một bước, không có ``dòng sai'' duy nhất.
 \item \textbf{Dòng lỗi chuẩn đáng ngờ}: nhãn gán cho dòng khai báo hàm lồng hay cho dòng ngay trên lỗi rõ ràng.\end{enumerate}
-Vì vậy không thể suy ra ``bỏ điểm thưởng thì tốt hơn'': các ca điểm thưởng ``gây hại'' gần như toàn là cặp đầu khối --
-thân khối hoặc khối lỗi nhiều dòng. Điều còn thiếu là cách đánh giá chấp nhận các vị trí sửa tương đương.
+Vì vậy không thể suy ra ``bỏ điểm thưởng thì tốt hơn'': các ca điểm thưởng ``gây hại'' đã đọc chủ yếu là cặp đầu khối --
+thân khối hoặc khối lỗi nhiều dòng. Cần một cách đánh giá chấp nhận các vị trí sửa tương đương.
 
 \subsection{Thảo luận}
 \label{sec:thao-luan}
 
 \textbf{Kiểm thử đủ để gợi ý lỗi nhưng quá yếu để làm trọng tài.} Bằng chứng thực thi có ích ở top-3
 (\FailRescuedBySpectrumN{} chương trình được phổ cứu, \FailCoverageOnlyWinsN{} chương trình SemLoc trượt nhưng FailLoc+Cov trúng), và
-phần có ích là kiểm thử thất bại chứ không phải độ phủ (mục~\ref{sec:rq4}). Nhưng ba hiện tượng có chung một tiêu chí: bước vá thử của SemLoc
-không đổi thứ hạng nào, bộ phán định dời \ReviewCorrectedOverturnedN{} nhãn tới dòng bị vòng rà soát bác, và FailLoc+Verify
-không cải thiện bước đề xuất. Tiêu chí đó là \emph{một bản sửa nhỏ tại dòng này làm mọi kiểm thử đạt}. Với
+phần có ích là kiểm thử thất bại; độ phủ không thêm gì (mục~\ref{sec:rq4}). Ba kết quả không có ích đều dựa trên cùng tiêu chí \emph{một bản sửa nhỏ tại dòng này làm mọi kiểm thử đạt}:
+bước vá thử của SemLoc không đổi thứ hạng nào, bộ phán định dời \ReviewCorrectedOverturnedN{} nhãn tới dòng bị vòng rà
+soát bác, và FailLoc+Verify không cải thiện bước đề xuất. Với
 khoảng mười kiểm thử mỗi chương trình, tiêu chí này thỏa ở \PavmechReviewedOtherLineFixable\% lần thử tại các dòng ứng
 viên không có lỗi (tập dev, nhãn đã rà soát), thường bằng cách đổi một hằng số để bù cho phép tính sai ở chỗ khác, nhưng chỉ
 \PavmechReviewedFaultLineFixable\% tại dòng lỗi thật (lỗi hai dòng hay lỗi thiếu mã không sửa được bằng một thay đổi nhỏ).
-Đây là hiện tượng ``bản vá hợp lệ bề ngoài''~\cite{qi2015kali,smith2015cure}, nhìn từ phía định vị lỗi: bộ kiểm thử đủ
-để \emph{gợi ý} lỗi ở đâu nhưng quá yếu để \emph{chứng minh} lỗi ở đâu.
+Đây là hiện tượng ``bản vá hợp lệ bề ngoài''~\cite{qi2015kali,smith2015cure}, nhìn từ phía định vị lỗi.
 
 \textbf{Bộ dữ liệu bão hòa.} Trên nhãn đã rà soát, FailLoc đạt Acc@3 \RqTwoReviewedAllLlmTestsAccThreeMean\%: hàm ngắn,
 lỗi nhỏ, tên kiểm thử nói gần như thẳng ý định bị vi phạm; trên 31 lỗi thật (mục~\ref{sec:rq5}) một prompt đã đạt Acc@3 \BipAllLlmTestsAccThreeMean\%, nên lỗi thật cũng chưa cho thấy cần pipeline phức tạp hơn.
