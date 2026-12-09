@@ -57,7 +57,7 @@ Full instructions, four reproduction levels and a result-to-script map: **[Code/
 
 ### Quick start
 
-Requirements: Linux, Python ≥ 3.10, [uv](https://github.com/astral-sh/uv), Docker (for the LLM proxy), TeX Live (report/paper).
+Requirements: Linux, Python ≥ 3.10, [uv](https://github.com/astral-sh/uv), Docker (for the LLM proxy and the optional offline check), TeX Live (report/paper).
 
 ```bash
 cd Code

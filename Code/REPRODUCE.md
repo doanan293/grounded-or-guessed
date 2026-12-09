@@ -26,8 +26,9 @@ The same check runs offline in Docker, with the package versions of the developm
 ```bash
 docker build -f Code/Dockerfile -t grounded-or-guessed .
 docker run --rm grounded-or-guessed                                    # unit tests
-docker run --rm -v "$PWD/Code/dist:/dist:ro" grounded-or-guessed bash -c \
-  "tar xzf /dist/grounded-or-guessed-runs-*.tar.gz && scripts/verify_regen.sh"
+RUNS=/path/to/grounded-or-guessed-runs-20261208.tar.gz             # the run archive downloaded from Zenodo
+docker run --rm -v "$(realpath "$RUNS"):/runs.tar.gz:ro" grounded-or-guessed bash -c \
+  "tar xzf /runs.tar.gz && scripts/verify_regen.sh"
 ```
 
 The image holds `Code/` (without `runs/`) and the three things outside it that the scripts read or write:

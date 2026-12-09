@@ -4,8 +4,8 @@
 # no report, paper or slide sources.
 #   docker build -f Code/Dockerfile -t grounded-or-guessed .
 #   docker run --rm grounded-or-guessed                                   # unit tests
-#   docker run --rm -v "$PWD/Code/dist:/dist:ro" grounded-or-guessed bash -c \
-#     "tar xzf /dist/grounded-or-guessed-runs-*.tar.gz && scripts/verify_regen.sh"   # rebuild and compare byte for byte
+#   docker run --rm -v "$(realpath path/to/grounded-or-guessed-runs-*.tar.gz):/runs.tar.gz:ro" grounded-or-guessed \
+#     bash -c "tar xzf /runs.tar.gz && scripts/verify_regen.sh"         # rebuild from the run archive, compare byte for byte
 # The image never calls an LLM: FLX_LLM_OFFLINE=1 replays answers from the cache in the run archive.
 FROM python:3.13-slim
 RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils && rm -rf /var/lib/apt/lists/* \
