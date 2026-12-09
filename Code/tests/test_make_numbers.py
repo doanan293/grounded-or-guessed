@@ -43,23 +43,22 @@ def test_vietnamese_numbers_use_a_true_minus_sign():
     assert mn.fmt("-0.091", "pp") == "-9.1"
 
 
-def test_cost_calls_per_program_macros():
-    import importlib.util
-    from pathlib import Path
+def _numbers_vi(tmp_path) -> str:
+    """Run make_numbers into tmp_path, so the test never rewrites ../Paper/generated."""
     root = Path(__file__).resolve().parents[1]
-    spec = importlib.util.spec_from_file_location("make_numbers", root / "scripts" / "make_numbers.py")
+    spec = importlib.util.spec_from_file_location("make_numbers_out", root / "scripts" / "make_numbers.py")
     mn = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mn)
-    import subprocess
-    subprocess.run([str(root / ".venv/bin/python"), str(root / "scripts/make_numbers.py")], check=True, capture_output=True)
-    tex = (root.parent / "Paper/generated/numbers-vi.tex").read_text()
+    mn.OUT = tmp_path
+    mn.main()
+    return (tmp_path / "numbers-vi.tex").read_text()
+
+
+def test_cost_calls_per_program_macros(tmp_path):
+    tex = _numbers_vi(tmp_path)
     assert "\\newcommand{\\CostSemlocCalls}" in tex and "\\newcommand{\\CostLlmTestsCalls}{1,0}" in tex
 
 
-def test_region_weight_macros_come_from_semloc():
-    import subprocess
-    from pathlib import Path
-    root = Path(__file__).resolve().parents[1]
-    subprocess.run([str(root / ".venv/bin/python"), str(root / "scripts/make_numbers.py")], check=True, capture_output=True)
-    tex = (root.parent / "Paper/generated/numbers-vi.tex").read_text()
+def test_region_weight_macros_come_from_semloc(tmp_path):
+    tex = _numbers_vi(tmp_path)
     assert "\\newcommand{\\ConstRegionWeightLine}{0,6}" in tex and "\\newcommand{\\ConstRegionWeightAnyReturn}{0,3}" in tex
