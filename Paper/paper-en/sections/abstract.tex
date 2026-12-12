@@ -4,7 +4,7 @@ far more elaborate pipelines that claim to ground the model's reasoning in progr
 SemLoc, a recent localizer for semantic faults that turns LLM-inferred constraints into a violation spectrum, and
 compare it with the everyday practice. We recompute every published configuration from the authors' logs, audit the
 evaluation, check the benchmark's labels by execution and by review, rerun everything three times with a current model,
-and ablate each signal. We report four findings. First, SemLoc's top-1 answer is guessed by design: a bonus that the paper lists only in an ablation
+and ablate each signal. Re-executing the authors' code on \GapRerunSemlocN{} programs gives an Acc@3 of \GapRerunSemlocAccThree\% against the published \GapPublishedSemlocAccThree\%, partly because their logs come from an older benchmark version. We report four findings. First, SemLoc's top-1 answer is guessed by design: a bonus that the paper lists only in an ablation
 always ranks the LLM's own guess first, and the counterfactual step never changes a ranking. Second,
 \LabaudAllMoved{} of the benchmark's \LabaudAllN{} fault labels move under review (\LabaudAllBlank{} sit on blank lines),
 and on the LLM-suggested reviewed labels SemLoc's Acc@3 lead over direct prompting vanishes, although it remains on the execution-repaired labels. Third, a single prompt with the failing tests beats the pipeline at Acc@1 on all
@@ -12,5 +12,5 @@ three label sets (\RqTwoRepairedAllLlmTestsDAccOne{} points on execution-repaire
 tokens, though at Acc@5 SemLoc stays ahead on the original labels; ablation shows that the failing tests, not per-line coverage, carry the signal. Fourth, none of the four additions we tried
 closes the gap: adding coverage to SemLoc helps it only slightly, and verifying candidate lines with test-passing
 patches, voting, and static analysis with ruff and pyrefly do not close it, because small test-passing patches exist at
-non-faulty lines (\PavmechReviewedOtherLineFixable\% of fix attempts at non-faulty candidate lines, dev split), so a passing patch does not confirm the location. Most analyses use one main model. Code, data, LLM logs and a replayable cache are public.
+non-faulty lines (\PavmechReviewedOtherLineFixable\% of fix attempts at non-faulty candidate lines, dev split), so a passing patch does not confirm the location. Most analyses use one main model, and the real-bug check covers a single project. Code, data, LLM logs and a replayable cache are public.
 \end{abstract}

@@ -26,8 +26,8 @@ bộ nhãn đã chuẩn hóa còn \GtRepairedN{} chương trình.
 \textbf{Bộ đã rà soát và duyệt mù.} Một LLM (Claude Fable 5.1) đọc chương trình, kiểm thử và nhãn gốc của cả 250
 chương trình và nhận định nhãn là đúng, sai (kèm dòng đề xuất) hay lỗi hai dòng. \ReviewReviewersN{} thành viên nhóm duyệt
 \ReviewHumanN{} nhãn (các nhãn đã dời và mọi nhãn LLM cho là sai), đồng ý với LLM ở \ReviewAgreeN{}/\ReviewHumanN{} ca;
-trưởng nhóm sửa \ReviewOverrideN{} ca có bằng chứng chạy kiểm thử (4 ca trong số đã duyệt và 1 nhãn ngoài vòng duyệt, nên 112 nhãn mang quyết định của người); \LabaudAllExtended{} nhãn được thêm dòng thứ hai
-chỉ theo LLM. Bộ \emph{đã rà soát} có đủ \LabaudAllN{} chương trình, \LabaudAllTwoLine{} nhãn hai dòng. Vòng \emph{duyệt
+sau đó trưởng nhóm sửa \ReviewOverrideN{} ca có bằng chứng chạy kiểm thử (4 ca trong số đã duyệt và 1 nhãn ngoài vòng duyệt, nên quyết định của người gồm \ReviewHumanN{} nhãn đã duyệt cộng nhãn ngoài vòng); \LabaudAllExtended{} nhãn được thêm dòng thứ hai
+chỉ theo LLM. Bộ \emph{đã rà soát} có đủ \LabaudAllN{} chương trình, \LabaudAllTwoLine{} nhãn hai dòng: \LabaudAllExtended{} do LLM thêm và 4 do quyết định của người. Vòng \emph{duyệt
 mù} trên \BlindBlindAllPrograms{} chương trình ngẫu nhiên kiểm tra lại bộ này: hai thành viên chưa từng xem chương trình
 duyệt độc lập, dòng ứng viên được xáo và không kèm nhận định của LLM; \BlindAnswersExcluded{}/\BlindAnswersTotal{} câu
 dẫn lại tệp duyệt cũ bị loại theo quy tắc đặt trước. Bộ đã chuẩn hóa chỉ do kiểm thử quyết định nên dùng cho kết quả
@@ -122,7 +122,7 @@ gọi, số token và thời gian mỗi chương trình.
 \textbf{Khối lượng tính toán.} Cả nghiên cứu gồm \SpendTotalCalls{} lượt gọi LLM thật (không tính lượt lấy từ bộ
 đệm và lượt lỗi), với \SpendTotalInM{} triệu token vào và \SpendTotalOutM{} triệu token ra; token ``suy nghĩ'' của mô hình
 được tính như token ra. Quy đổi theo giá API công khai của từng nhà cung cấp (tháng 12/2026), khối lượng này tương đương
-khoảng \SpendTotalUsdLo--\SpendTotalUsdHi{} USD (Bảng~\ref{tab:chi-phi-llm}). Gemini 3.8 Flash chiếm \SpendGeminiThreeEightFlashShare\%
+khoảng \SpendTotalUsdLo--\SpendTotalUsdHi{} USD (Bảng~\ref{tab:chi-phi-llm}), chưa tính các lượt Claude Fable 5.1 dùng để rà soát nhãn. Gemini 3.8 Flash chiếm \SpendGeminiThreeEightFlashShare\%
 vì là mô hình chính, chạy ba lần cho mọi cấu hình và sinh nhiều token suy nghĩ. Theo phương pháp, FailLoc+Verify (sinh
 bản sửa thử rồi chạy kiểm thử) chiếm \SpendFaillocVerifyShare\%, SemLoc \SpendSemlocShare\%, FailLoc cùng các biến thể
 \SpendFaillocShare\% và bước kiểm chứng nhãn \SpendLabelCheckShare\%. Con số gồm cả các lần chạy thử và chọn tham số trên

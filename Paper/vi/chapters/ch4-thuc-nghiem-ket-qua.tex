@@ -75,7 +75,7 @@ nguyên), nơi nhãn cấp dòng vốn mơ hồ.
 
 Nhãn lệch có thể đã có lợi cho SemLoc, vốn xếp nhiều dòng liền nhau: hơn LLM-Direct ở Acc@3 trên nhãn gốc
 (\RqTwoOriginalAllSemlocAccThreeMean\% so với \RqTwoOriginalAllLlmDirectAccThreeMean\%) nhưng ngang trên nhãn đã rà soát
-($\Delta$ \RqTwoReviewedAllLlmDirectDAccThree{} [\RqTwoReviewedAllLlmDirectDAccThreeLo; \RqTwoReviewedAllLlmDirectDAccThreeHi]).
+($\Delta$ LLM-Direct trừ SemLoc \RqTwoReviewedAllLlmDirectDAccThree{} [\RqTwoReviewedAllLlmDirectDAccThreeLo; \RqTwoReviewedAllLlmDirectDAccThreeHi]).
 
 \section{Bằng chứng, mốc đơn giản và tín hiệu (RQ3, RQ4)}
 \label{sec:rq3}
@@ -114,7 +114,7 @@ SBFL (Ochiai) thấp nhất ở Acc@1 và Acc@3 trên mọi bộ nhãn. Ở Acc@
 (\RqTwoOriginalAllSemlocAccFiveMean\% so với \RqTwoOriginalAllLlmTestsAccFiveMean\%); FailLoc chỉ trả về năm dòng. Trên một tập con
 (\ParetoSemlocGeminiThreeEightFlashN{} chương trình), FailLoc+Cov tốn ít token hơn SemLoc ở cả sáu mô hình và có Acc@3 cao hơn ở năm mô hình; với DeepSeek V4.1 Flash thì thấp hơn khoảng hai điểm
 nhưng chỉ dùng chưa đến nửa số token (Hình~\ref{fig:pareto}; chưa có khoảng tin cậy). Trên bộ đã rà soát FailLoc đạt Acc@3 \RqTwoReviewedAllLlmTestsAccThreeMean\%:
-SemFault-250 gần như bão hòa với một prompt đơn giản (Mục~\ref{chap:that-bai}). Trên \RqTwoVerifiedStrictAllLlmTestsN{} chương trình của tập test có nhãn được một bản sửa nhỏ xác nhận hoặc dời, FailLoc đạt Acc@1 \RqTwoVerifiedStrictAllLlmTestsAccOneMean\% so với \RqTwoVerifiedStrictAllSemlocAccOneMean\% của SemLoc (\RqTwoVerifiedStrictAllLlmTestsDAccOne{} [\RqTwoVerifiedStrictAllLlmTestsDAccOneLo; \RqTwoVerifiedStrictAllLlmTestsDAccOneHi] điểm). Với tám so sánh FailLoc--SemLoc (Acc@1 và Acc@3 trên ba bộ nhãn và tập con đã kiểm chứng), p đã hiệu chỉnh Holm đều vẫn có ý nghĩa thống kê, trừ Acc@3 trên nhãn gốc (\HolmOriginalAccThreePHolm).
+SemFault-250 gần như bão hòa với một prompt đơn giản (Mục~\ref{chap:that-bai}). Trên \RqTwoVerifiedStrictAllLlmTestsN{} chương trình của tập test có nhãn được một bản sửa nhỏ xác nhận hoặc dời, FailLoc đạt Acc@1 \RqTwoVerifiedStrictAllLlmTestsAccOneMean\% so với \RqTwoVerifiedStrictAllSemlocAccOneMean\% của SemLoc (\RqTwoVerifiedStrictAllLlmTestsDAccOne{} [\RqTwoVerifiedStrictAllLlmTestsDAccOneLo; \RqTwoVerifiedStrictAllLlmTestsDAccOneHi] điểm). Với tám so sánh FailLoc--SemLoc (Acc@1 và Acc@3 trên ba bộ nhãn và tập con đã kiểm chứng), p đã hiệu chỉnh Holm đều vẫn có ý nghĩa thống kê, trừ Acc@3 trên nhãn gốc (\HolmOriginalAccThreePHolm). Khoảng tin cậy của chênh lệch FailLoc trừ SemLoc ở Acc@1 và Acc@3 trên bộ đã chuẩn hóa không nằm dưới 0, nên giả thuyết H2 không bị bác bỏ.
 
 \begin{table}[H]
 \centering
@@ -281,7 +281,7 @@ trình đoán sai, \FailRelationHeaderBodyN{} ca có dòng đoán và dòng lỗ
 vệ. Chấp nhận cả hai dòng của cặp này thì Acc@1 của SemLoc tăng từ \TolSemlocAccOneExact\% lên
 \TolSemlocAccOneGuardStrict\%--\TolSemlocAccOneGuardOrBody\%, của FailLoc+Cov từ \TolLlmCoverageAccOneExact\% lên
 \TolLlmCoverageAccOneGuardStrict\%--\TolLlmCoverageAccOneGuardOrBody\%: quy ước gán nhãn ảnh hưởng tới Acc@1 nhiều hơn
-mọi khác biệt giữa các phương pháp dùng LLM và đủ để đảo thứ tự giữa chúng (LLM-Direct từ đầu xuống cuối), dù FailLoc+Cov
+mọi khác biệt giữa các phương pháp dùng LLM và đủ để đảo thứ tự giữa SemLoc và LLM-Direct (LLM-Direct trên SemLoc khi chấm dòng chính xác, dưới SemLoc khi chấp nhận dòng đầu khối), dù FailLoc+Cov
 vẫn hơn SemLoc. Đọc mười chín ca (tối đa bốn ca mỗi nhóm,
 khác khuôn mẫu) cho năm mẫu nguyên nhân:
 \begin{enumerate}

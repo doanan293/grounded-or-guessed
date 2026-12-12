@@ -57,8 +57,7 @@ Table~\ref{tab:labaud} compares the original labels with the reviewed ones: only
 unchanged, \LabaudAllExtended{} keep the line and gain a second one, and \LabaudAllMoved{} move: \LabaudAllBlank{} from a
 blank line, \LabaudAllNonCode{} from a log call, \texttt{def} header or comment, \LabaudAllOffByOne{} by one line and
 \LabaudAllFarther{} by more. Moves follow patterns: a label on a guard whose guarded statement holds the fault (or vice
-versa), or an omission fault labeled at its insertion point, a blank line. We suspect a labeling tool rather than human
-annotators but cannot check without the generator. In the blind re-review, the two reviewers chose the same line in
+versa), or an omission fault labeled at its insertion point, a blank line. The benchmark's generator is not available, so we cannot tell how the labels were assigned. In the blind re-review, the two reviewers chose the same line in
 \BlindBlindAllPairsAgree{} of \BlindBlindAllPairs{} fully blind pairs, and \BlindBlindAllMatchReviewed{} of
 \BlindBlindAllNReviewed{} blind answers match the reviewed label against \BlindBlindAllMatchOriginal{} for the original
 label. Every blind answer on relocated or LLM-rejected labels picks the reviewed line
@@ -93,7 +92,7 @@ the first line: guess only, and SemLoc, both reach \RqTwoRepairedAllSemlocAccOne
 reaches \RqTwoRepairedAllSemlocNoPriorAccOneMean\%; on the reviewed labels the figures are
 \RqTwoReviewedAllSemlocAccOneMean\% and \RqTwoReviewedAllSemlocNoPriorAccOneMean\%. The Shapley value of the spectrum at
 Acc@1 (\DecSemlocRepairedAllAccOnePhiSpectrum, Table~\ref{tab:dec}) is credit for what the spectrum would achieve without
-the guess, not a contribution to SemLoc's top line. At Acc@3 the spectrum matters: the guess alone stays at
+the guess; it does not add to SemLoc's top line. At Acc@3 the spectrum matters: the guess alone stays at
 \RqTwoRepairedAllSemlocAccOneMean\% and together they reach \RqTwoRepairedAllSemlocAccThreeMean\%, but the single prompt reaches
 higher without it. On the authors' logs (Claude) the split is \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOneFull{} =
 \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiGuess{} + \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiSpectrum.

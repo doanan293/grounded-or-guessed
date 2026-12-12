@@ -12,23 +12,22 @@ rejected; and propose-and-verify does not improve on its proposer. All three acc
 every test pass. With about ten tests per program, that criterion holds in \PavmechReviewedOtherLineFixable\% of
 fix attempts at non-faulty candidate lines, usually through a compensating constant or subtraction, and in only
 \PavmechReviewedFaultLineFixable\% at faulty ones (dev split, the proposer's top candidates; test split: \PavmechtestReviewedOtherLineFixable\% vs.\ \PavmechtestReviewedFaultLineFixable\%), which two-line faults, omissions and larger edits put out of reach. This is the plausible-patch
-problem~\cite{qi2015kali,smith2015cure} seen from localization: the tests suggest where the bug is but cannot
-prove it.
+problem~\cite{qi2015kali,smith2015cure} seen from localization: the tests suggest where the bug is without proving it.
 
 \textbf{Saturation and practice.} With the reviewed (LLM-suggested) labels one prompt reaches \RqTwoReviewedAllLlmTestsAccThreeMean\% Acc@3.
 SemFault-250's programs are single short functions, its faults are small local mutations, and its test names state the
-violated intent (e.g., \texttt{test\_fee\_deducted\_once\_not\_per\_participant}); much of the difficulty the original paper
-measured came from mislabels. The benchmark can no longer show that an elaborate pipeline is needed, and the 31 real bugs do not show it either:
+violated intent (e.g., \texttt{test\_fee\_deducted\_once\_not\_per\_participant}); part of the difficulty the original paper
+measured may come from mislabels, judged here on LLM-suggested labels. The benchmark can no longer show that an elaborate pipeline is needed, and the 31 real bugs do not show it either:
 one prompt already reaches \BipAllLlmTestsAccThreeMean\% Acc@3 there. For practitioners, the best investment is tests that state intent, as
 test-driven development produces; and an AI agent that stops when the tests pass should have its patch reviewed, since
 about a quarter of fix attempts at plausible but non-faulty lines yield a test-passing patch on suites of this size.
 
 \textbf{What SemLoc gets right.} Its constraints are readable, so a flagged line comes with a reason, and its violation
 spectrum carries signal beyond the first position (Table~\ref{tab:dec}): at Acc@3 most of SemLoc's accuracy is
-grounded. A guess prior is a reasonable design; we question how the top-1 number is read.
+grounded.
 
 \textbf{Methodological stance.} The study follows critical rationalism: every hypothesis and contribution was
-written with a refutation condition before the test split was run~\cite{popper1959logic}, and refuted ones (coverage
+written with a refutation condition before the test split was run (the tolerant metric of Appendix~\ref{app:tolerant} was chosen afterwards)~\cite{popper1959logic}, and refuted ones (coverage
 helps; verification, voting and static analysis close the gap) are reported as results. A headline accuracy is a weak
 test of grounding, since it stays high when grounding is absent~\cite{mayo2018statistical}; ablation, per-program
 Shapley decomposition, renaming and execution-checked labels are tests that could have failed. A multi-step pipeline must
@@ -68,7 +67,7 @@ labels are LLM-suggested; in the first round reviewers saw the suggestion and ag
 cases, so that round may be anchored on it. The blind re-review supports the labels, but it covers a sample of \BlindBlindAllPrograms{} programs, excludes
 \BlindAnswersExcluded{} non-blind answers and limits choices to the listed candidates. All reviewers are authors of this paper. The reviewed labels are
 therefore not fully independent of LLM judgment and may favor LLM-based methods, so we state main results on the original and
-repaired labels, which involve no LLM judgment of location. Two-line labels (\LabaudAllTwoLine{} programs) make the reviewed
+repaired labels, where no LLM decides the final line. Two-line labels (\LabaudAllTwoLine{} programs) make the reviewed
 Acc@$k$ slightly easier. Line-level Acc@1 depends on whether a guard or the guarded statement is labeled; we report tolerant
 variants. The single prompt is ours, fixed before seeing test results. The knobs of propose-and-verify were selected on the
 dev split and then applied unchanged to the test split. An earlier version of our scorer removed SemLoc's prior by

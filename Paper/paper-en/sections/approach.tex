@@ -37,11 +37,11 @@ read each program, its tests and its label, and judged the label right, wrong (p
 a two-line fault; it ran the tests on its own fixes for many cases. Then \ReviewReviewersN{} team members reviewed
 \ReviewHumanN{} labels (the \GtCorrectedN{} the oracle had moved and every label the LLM judged wrong) with links to the
 code and tests, the candidate lines and the LLM's verdict as a suggestion; they agreed with the suggestion in all
-\ReviewHumanN{} cases, so the review may be anchored on the suggestion (Section~\ref{sec:discussion}). The first author overrode \ReviewOverrideN{} cases on test evidence (two-line
+\ReviewHumanN{} cases, so the review may be anchored on the suggestion (Section~\ref{sec:discussion}). One author later overrode \ReviewOverrideN{} cases on test evidence (two-line
 faults that one-line fixes cannot repair, omission faults placed on the \texttt{return} statement as in sibling programs,
-and one mis-numbered LLM citation); four of these replace a team answer and one is outside the review, so 112 labels carry
-a person's decision. The result covers all \LabaudAllN{} programs, none on a blank line, with
-\LabaudAllTwoLine{} two-line labels.
+and one mis-numbered LLM citation); four of these replace a team answer and one is outside the review, so
+the human decision covers the \ReviewHumanN{} reviewed labels plus that one. The result covers all \LabaudAllN{} programs, none on a blank line, with
+\LabaudAllTwoLine{} two-line labels: \LabaudAllExtended{} added by the LLM pre-review and four by human decisions.
 
 The \LabaudAllExtended{} two-line extensions and the labels the LLM judged right rest on the LLM pre-review alone; no human
 reviewed them in the first round.
@@ -54,7 +54,7 @@ no LLM text. Sample and assignment were fixed in code before any answer. \BlindA
 answers cite the earlier, non-blind review files in their notes; they are excluded from the blind statistics by a rule
 recorded in code before computing agreement.
 
-The repaired labels involve no LLM judgment of location (an LLM proposes edits, the tests decide) and carry
+In the repaired labels no LLM decides the final line (an LLM proposes edits, the tests decide; a label that no passing edit confirmed keeps its original line), and they carry
 the main results. The reviewed labels are complete but LLM-suggested, which may favor LLM-based methods, so we use them
 as a sensitivity check. Every main result is also given on the original labels.
 
