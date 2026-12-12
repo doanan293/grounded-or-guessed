@@ -8,7 +8,7 @@
 
 Toàn bộ mã nguồn, dữ liệu dẫn xuất và hướng dẫn nằm tại \url{https://github.com/doanan293/grounded-or-guessed}
 (tệp \texttt{Code/REPRODUCE.md}); bản lưu trữ kèm kết quả các lượt chạy, nhật ký và bộ đệm LLM lưu trên
-Zenodo: \url{https://doi.org/10.5281/zenodo.24969419}. Bốn mức, từ rẻ đến đắt:
+Zenodo: \url{https://doi.org/10.5281/zenodo.24969419}. Bốn mức tái hiện, từ rẻ đến đắt:
 \begin{enumerate}
 \item \textbf{Mức 0}: sinh lại bảng, hình và macro số liệu từ các tệp CSV đã có: \texttt{python Code/scripts/make\_tables.py}
 và \texttt{python Code/scripts/make\_numbers.py}.
@@ -23,8 +23,7 @@ hình PDF chỉ khác ngày tạo nhúng trong tệp.
 \subsection{Môi trường}
 
 Môi trường Python tạo bằng uv (\texttt{uv venv}, cài gói \texttt{Code} và bản SemLoc kèm theo trong
-\texttt{Code/third\_party/semloc}); bộ kiểm thử đơn vị chạy bằng pytest, không cần mạng. Có thể kiểm tra cùng việc đó
-trong Docker (\texttt{docker build -f Code/Dockerfile -t grounded-or-guessed .}): ảnh ghim đúng phiên bản thư viện của môi
+\texttt{Code/third\_party/semloc}); bộ kiểm thử đơn vị chạy bằng pytest, không cần mạng. Cũng có thể kiểm tra trong Docker (\texttt{docker build -f Code/Dockerfile -t grounded-or-guessed .}): ảnh ghim đúng phiên bản thư viện của môi
 trường phát triển, không gọi LLM; lệnh mặc định chạy bộ kiểm thử, còn \texttt{scripts/verify\_regen.sh} sinh lại mọi tệp
 CSV, bảng và macro số liệu rồi so từng byte với bản đã công bố. Ảnh chỉ chứa \texttt{Code/} cùng ba thứ mã đọc hoặc ghi
 bên ngoài nó (\texttt{Paper/generated}, câu trả lời duyệt nhãn trong \texttt{Paper/analysis} và tệp bảng kiểm tra), không

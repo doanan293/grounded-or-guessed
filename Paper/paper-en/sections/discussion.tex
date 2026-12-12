@@ -3,8 +3,8 @@
 
 \textbf{Reading ``guessed'' correctly.} SemLoc's top line is the LLM's guess by design, and the failure analysis shows the
 guess is often semantically right and one line off the label. Removing the bonus changes Acc@1 by \RqTwoRepairedAllSemlocNoPriorDAccOne{} points on our runs, so we do not argue for removing it. A tool that claims to be
-grounded should state that its first answer is the model's, and that line-level labels need to accept equivalent fix
-locations before small differences between methods mean much.
+grounded should state that its first answer is the model's, and line-level labels should accept equivalent fix
+locations before small differences between methods are interpreted.
 
 \textbf{Why tests make poor arbiters of location.} Three results share one cause. SemLoc's counterfactual step changes no
 ranking; our minimal-fix oracle moved \ReviewCorrectedOverturnedN{} of its \GtCorrectedN{} relocated labels to lines the review
@@ -12,25 +12,25 @@ rejected; and propose-and-verify does not improve on its proposer. All three acc
 every test pass. With about ten tests per program, that criterion holds in \PavmechReviewedOtherLineFixable\% of
 fix attempts at non-faulty candidate lines, usually through a compensating constant or subtraction, and in only
 \PavmechReviewedFaultLineFixable\% at faulty ones (dev split, the proposer's top candidates; test split: \PavmechtestReviewedOtherLineFixable\% vs.\ \PavmechtestReviewedFaultLineFixable\%), which two-line faults, omissions and larger edits put out of reach. This is the plausible-patch
-problem~\cite{qi2015kali,smith2015cure} seen from localization: the tests suffice to \emph{suggest} where the bug is, not to
-\emph{prove} it.
+problem~\cite{qi2015kali,smith2015cure} seen from localization: the tests suggest where the bug is but cannot
+prove it.
 
 \textbf{Saturation and practice.} With the reviewed (LLM-suggested) labels one prompt reaches \RqTwoReviewedAllLlmTestsAccThreeMean\% Acc@3.
 SemFault-250's programs are single short functions, its faults are small local mutations, and its test names state the
 violated intent (e.g., \texttt{test\_fee\_deducted\_once\_not\_per\_participant}); much of the difficulty the original paper
 measured came from mislabels. The benchmark can no longer show that an elaborate pipeline is needed, and the 31 real bugs do not show it either:
-one prompt already reaches \BipAllLlmTestsAccThreeMean\% Acc@3 there. For practitioners, the strongest investment is tests that state intent, as
+one prompt already reaches \BipAllLlmTestsAccThreeMean\% Acc@3 there. For practitioners, the best investment is tests that state intent, as
 test-driven development produces; and an AI agent that stops when the tests pass should have its patch reviewed, since
 about a quarter of fix attempts at plausible but non-faulty lines yield a test-passing patch on suites of this size.
 
 \textbf{What SemLoc gets right.} Its constraints are readable, so a flagged line comes with a reason, and its violation
-spectrum carries real signal beyond the first position (Table~\ref{tab:dec}): at Acc@3 most of SemLoc's accuracy is
+spectrum carries signal beyond the first position (Table~\ref{tab:dec}): at Acc@3 most of SemLoc's accuracy is
 grounded. A guess prior is a reasonable design; we question how the top-1 number is read.
 
 \textbf{Methodological stance.} The study follows critical rationalism: every hypothesis and contribution was
 written with a refutation condition before the test split was run~\cite{popper1959logic}, and refuted ones (coverage
-helps; verification, voting and static analysis close the gap) are reported as results. A headline accuracy is not a
-severe test of grounding, since it stays high when grounding is absent~\cite{mayo2018statistical}; ablation, per-program
+helps; verification, voting and static analysis close the gap) are reported as results. A headline accuracy is a weak
+test of grounding, since it stays high when grounding is absent~\cite{mayo2018statistical}; ablation, per-program
 Shapley decomposition, renaming and execution-checked labels are tests that could have failed. A multi-step pipeline must
 beat the simplest practice that does the same job~\cite{fu2017easy}. Accuracy measures localization only if labels, the
 denominator and tie handling are valid~\cite{shadish2002experimental}, so we treat the benchmark itself as a hypothesis.
@@ -39,7 +39,7 @@ RQ2--RQ4 keep the artifact but change the model and the labels, and RQ5 moves to
 code, six models); intervals
 resample programs by template cluster~\cite{arcuri2011practical}.
 
-Table~\ref{tab:checklist} collects seven checks for evaluating LLM-based fault localization; each changed at least one number in
+Table~\ref{tab:checklist} lists seven checks for evaluating LLM-based fault localization; each changed at least one number in
 this study.
 
 \begin{table}[!t]
@@ -65,9 +65,9 @@ Single prompt with failing tests & beats the pipeline at Acc@1 on all label sets
 \textbf{Threats to validity.} Internally, the minimal-fix oracle can accept compensating fixes and never searches
 alternatives for reachable labels; the review overturned \ReviewCorrectedOverturnedN{} of its relocations. The reviewed
 labels are LLM-suggested; in the first round reviewers saw the suggestion and agreed in all \ReviewHumanN{}
-cases, so that round may be anchored on the suggestion. The blind re-review supports them, but on a sample of \BlindBlindAllPrograms{} programs, with
-\BlindAnswersExcluded{} non-blind answers excluded and choices limited to the listed candidates, so the reviewed labels are
-still not fully independent of LLM judgment and may favor LLM-based methods; we therefore state main results on the original and
+cases, so that round may be anchored on it. The blind re-review supports the labels, but it covers a sample of \BlindBlindAllPrograms{} programs, excludes
+\BlindAnswersExcluded{} non-blind answers and limits choices to the listed candidates. All reviewers are authors of this paper. The reviewed labels are
+therefore not fully independent of LLM judgment and may favor LLM-based methods, so we state main results on the original and
 repaired labels, which involve no LLM judgment of location. Two-line labels (\LabaudAllTwoLine{} programs) make the reviewed
 Acc@$k$ slightly easier. Line-level Acc@1 depends on whether a guard or the guarded statement is labeled; we report tolerant
 variants. The single prompt is ours, fixed before seeing test results. The knobs of propose-and-verify were selected on the
@@ -78,9 +78,9 @@ ranks now treat scores within $10^{-9}$ as tied, a unit test pins this, and ever
 Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
 single prompt's advantage may shrink. Hiding the names from FailLoc (Table~\ref{tab:inputs}) costs little on SemFault-250
 when the error line is kept, but on BugsInPy the error line carries the signal, and matching name words to code reaches only
-Acc@3 \LeakRepairedAccThree\%, so the names do not leak the faulty line literally; we did not hide names from SemLoc. Every program is one function, and
+Acc@3 \LeakRepairedAccThree\%, so the names do not leak the faulty line literally. We did not hide names from SemLoc. Every program is one function, and
 for real bugs the target function is taken from the developer fix, so localizing the function within a project, the
 hard part on large code bases, is not evaluated. Real bugs come from one project (31 youtube-dl bugs). The main comparison, the signal ablations, the
-decomposition and the renaming study use one model; the model-family subset is small (48--50 programs), so its CIs are wide, and GPT-6 luna's FailLoc runs used the OpenAI API rather than Codex; models run at provider-default
+decomposition and the renaming study use one model; the model-family subset is small (48--50 programs), so its CIs are wide; models run at provider-default
 reasoning. Renaming changes identifiers and comments but not structure or test names, so memorization of templates is
 not fully excluded.

@@ -1,0 +1,9 @@
+gt,metric,p_raw,p_holm,family_size
+original,acc1,0.0108,0.0216,8
+original,acc3,0.1649,0.1649,8
+repaired,acc1,0.0012,0.0036,8
+repaired,acc3,0.0001,0.0006,8
+reviewed,acc1,0,0,8
+reviewed,acc3,0.0001,0.0006,8
+verified_strict,acc1,0,0,8
+verified_strict,acc3,0.0002,0.0008,8

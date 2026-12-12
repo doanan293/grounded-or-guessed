@@ -1,10 +1,10 @@
 model,name,calls,in_m,out_m,usd_lo,usd_hi,share
-gemini-3.8-flash,Gemini 3.8 Flash,13914,18.45,50.86,204.57,204.57,0.9089
+gemini-3.8-flash,Gemini 3.8 Flash,13914,18.45,50.86,204.57,204.57,0.9092
 claude-sonnet-5-5,Claude Sonnet 5.5,1448,2.83,0.67,12.33,12.33,0.0548
 claude-opus-5-5,Claude Opus 5.5,292,0.5,0.15,4.91,4.91,0.0218
-gpt-6-luna,GPT-6 luna,3102,3.52,0.71,0.71,1.56,0.0032
-deepseek-v4.1-flash,DeepSeek V4.1 Flash,627,0.91,0.99,0.59,1.46,0.0026
+deepseek-v4.1-flash,DeepSeek V4.1 Flash,627,0.91,0.99,0.73,1.46,0.0032
 claude-sonnet-4-6,Claude Sonnet 4.6,74,0.18,0.03,1.01,1.01,0.0045
+gpt-6-luna,GPT-6 luna,3102,3.52,0.71,0.71,0.71,0.0032
 gemini-3.5-flash-lite,Gemini 3.5 Flash-Lite,826,1.28,0.08,0.59,0.59,0.0026
-gpt-oss-120b,gpt-oss-120b,813,1.16,0.59,0.37,0.41,0.0016
-total,Total,21096,28.83,54.08,225.08,226.84,1.0
+gpt-oss-120b,gpt-oss-120b,813,1.16,0.59,0.15,0.53,0.0007
+total,Total,21096,28.83,54.08,225.0,226.11,1.0

@@ -4,10 +4,10 @@
 SemLoc's published numbers recompute exactly from its logs, but its top-1 answer is, by a design choice the paper's method section does not describe,
 the LLM's own guess, and \LabaudAllMoved{} of its benchmark's \LabaudAllN{} labels move under review (\LabaudAllBlank{} of them off blank lines).
 Handing the failing tests to the model in one prompt, close to the common practice of pasting a test failure into an AI assistant, is more accurate at Acc@1 on all three
-label sets (at Acc@5, SemLoc stays ahead on the original labels) and about seven times cheaper; the failing tests carry the signal, per-line coverage does not, and no more
-elaborate addition we tried closes the gap (CovGate helps SemLoc only slightly; the others and static analysis do not help), because small test-passing patches also exist at non-faulty lines. These results come from one main model, single-function programs with intent-revealing tests, and
-31 real bugs from one project. We suggest that every evaluation of LLM-based fault localization apply the seven checks of
-Table~\ref{tab:checklist}, with the plain failing-tests prompt as a mandatory baseline. Future work includes
+label sets (at Acc@5, SemLoc stays ahead on the original labels) and about seven times cheaper; the failing tests carry the signal, per-line coverage does not, and none of
+the four additions we tried closes the gap (CovGate helps SemLoc only slightly; the others and static analysis do not help), because small test-passing patches also exist at non-faulty lines. These results come from one main model, single-function programs with intent-revealing tests, and
+31 real bugs from one project. We recommend that evaluations of LLM-based fault localization apply the seven checks of
+Table~\ref{tab:checklist} and include the plain failing-tests prompt as a baseline. Future work includes
 project-level localization (narrowing a repository to a function before asking the model), hiding test names from SemLoc as well as from FailLoc,
 stronger test suites that make execution a usable arbiter of location, and more datasets, including real bugs from more
 projects and languages other than Python, with the failing-tests prompt as the baseline.
@@ -18,20 +18,12 @@ Dockerfile for an offline check are at
 \url{https://github.com/doanan293/grounded-or-guessed}, archived with the run outputs at
 \url{https://doi.org/10.5281/zenodo.24969419}; \texttt{Code/REPRODUCE.md} maps every table to its script.
 
-\textbf{Model access.} The LLM runs were made between 8 November and 3 December 2026 through a self-hosted
-OpenAI-compatible gateway (CLIProxyAPI) backed by consumer subscription accounts, not through the providers' paid APIs:
-Gemini~3.8 Flash (requested \texttt{gemini-3.8-flash-high}, served \texttt{gemini-3.8-flash-n}; the last calls on 2
-December used the renamed endpoint \texttt{gemini-3.8-flash-tiered}), Gemini~3.5 Flash-Lite
-(\texttt{gemini-3.5-flash-lite}) and gpt-oss-120b (\texttt{gpt-oss-120b-medium}) through Google Antigravity; Claude Sonnet~5.5
-(\texttt{claude-sonnet-5-5}) and Claude Sonnet~4.6 (\texttt{claude-sonnet-4-6}) through a Claude subscription; GPT-6 luna
-(\texttt{gpt-6-luna}) through ChatGPT Codex and, for its FailLoc runs, the OpenAI API; DeepSeek V4.1 Flash
-(\texttt{deepseek/deepseek-v4.1-flash:free}) through free OpenAI-compatible endpoints. The gateway logged the served model
-of every call, and runs whose served model differed from the requested one were discarded. This route cannot be
-replayed by others and may conflict with some providers' terms; every reported number can instead be recomputed offline
-from the released response cache and logs. The whole study made \SpendTotalCalls{} fresh LLM calls (\SpendTotalInM{}M input
+\textbf{Models.} The LLM runs were made between 8 November and 3 December 2026 with Gemini~3.8 Flash (primary), Gemini~3.5 Flash-Lite,
+gpt-oss-120b, Claude Sonnet~5.5, Claude Sonnet~4.6, GPT-6 luna and DeepSeek V4.1 Flash. Every reported number can be
+recomputed offline from the released response cache and logs. The whole study made \SpendTotalCalls{} fresh LLM calls (\SpendTotalInM{}M input
 and \SpendTotalOutM{}M output tokens, thinking included); at the providers' public API prices of December 2026 this is
 about \SpendTotalUsdLo--\SpendTotalUsdHi{} USD, \SpendGeminiThreeEightFlashShare\% of it for Gemini~3.8 Flash
-(\texttt{Code/data/llm\_spend.csv}).
+(\texttt{Code/data/llm\_spend.csv}); Gemini~3.8 Flash is at an introductory price until 31 December 2026 and costs twice as much from 1 January 2027.
 
 \section*{Author Contributions (CRediT)}
 Doan Van An: conceptualization, methodology, software, investigation, formal analysis, data curation, writing (original

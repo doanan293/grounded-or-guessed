@@ -9,8 +9,8 @@ always ranks the LLM's own guess first, and the counterfactual step never change
 \LabaudAllMoved{} of the benchmark's \LabaudAllN{} fault labels move under review (\LabaudAllBlank{} sit on blank lines),
 and on the LLM-suggested reviewed labels SemLoc's Acc@3 lead over direct prompting vanishes, although it remains on the execution-repaired labels. Third, a single prompt with the failing tests beats the pipeline at Acc@1 on all
 three label sets (\RqTwoRepairedAllLlmTestsDAccOne{} points on execution-repaired labels) at about a seventh of the
-tokens, though at Acc@5 SemLoc stays ahead on the original labels; ablation shows the failing tests, not per-line coverage, carry the signal. Fourth, nothing more elaborate
+tokens, though at Acc@5 SemLoc stays ahead on the original labels; ablation shows that the failing tests, not per-line coverage, carry the signal. Fourth, none of the four additions we tried
 closes the gap: adding coverage to SemLoc helps it only slightly, and verifying candidate lines with test-passing
 patches, voting, and static analysis with ruff and pyrefly do not close it, because small test-passing patches exist at
-non-faulty lines (\PavmechReviewedOtherLineFixable\% of fix attempts at non-faulty candidate lines, dev split), so a passing patch does not confirm the location. Code, data, LLM logs and a replayable cache are public.
+non-faulty lines (\PavmechReviewedOtherLineFixable\% of fix attempts at non-faulty candidate lines, dev split), so a passing patch does not confirm the location. Most analyses use one main model. Code, data, LLM logs and a replayable cache are public.
 \end{abstract}

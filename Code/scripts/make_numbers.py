@@ -104,6 +104,8 @@ def all_specs() -> list[Spec]:
                          {"full": "pct", "phi_guess": "pct", "phi_spectrum": "pct"},
                          {"source": ["semloc_claude_T0.8", "semloc_gemini_T0.8"], "game": ["semloc"],
                           "gt": ["original"], "subset": ["all"]})
+    if (DATA / "holm_main.csv").exists():
+        specs += table_specs("holm", DATA / "holm_main.csv", ["gt", "metric"], {"p_raw": "p", "p_holm": "p"})
     specs += table_specs("tol", DATA / "failure_tolerance.csv", ["method"],
                          {"acc1_exact": "pct", "acc1_guard_strict": "pct", "acc1_guard_or_body": "pct"})
     if (DATA / "rq2_tolerant.csv").exists():

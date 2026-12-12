@@ -8,27 +8,29 @@ Ngày đánh giá: 07/12/2026
 > đã làm theo các đề xuất của thầy (commit `fbc2cca`, `2d43268`, `ae1fdc2` và bản cập nhật ngày 08/12). Bảng dưới tóm tắt việc đã làm theo từng
 > tiêu chí và điểm nhóm tự dự kiến; điểm chính thức do thầy chấm lại.
 >
-> | # | Tiêu chí | Điểm 07/12 | Đã làm theo đề xuất | Dự kiến hiện tại | Khi có DOI Zenodo và bản arXiv |
-> |---|---|---|---|---|---|
-> | 1 | Tài liệu, từ khóa | 7,5 | Sửa cách trích Bảng 4 của SemLoc (prior được liệt kê trong ablation, độ lớn và việc không bị vượt qua thì không được mô tả) và nêu mâu thuẫn worst-case tie-breaking; nhật ký tìm kiếm chạy lại bằng script (`Code/scripts/lit_search.py`) trên hai nguồn arXiv và OpenAlex, có chuỗi truy vấn, ngày, số kết quả từng nguồn, sơ đồ lọc 583 bản ghi → 402 bài sau bỏ trùng → 12 bài được trích, và ghi rõ bài nào đến từ tìm ngược; thêm FuseFL, LLMAO, 2504.04372, 2510.20521, FaR-Loc, AutoCodeRover, LocAgent, SWE-Bench+, UTBoost, Fu và Menzies, BetterBench, Arcuri và Briand; một tệp `.bib` chung (báo cáo và bài báo cùng 50 tài liệu); bảng so sánh các công trình LLM-FL theo đơn vị, tín hiệu, việc tách đóng góp, số lần lặp thí nghiệm và cách kiểm nhãn | 9 | 9 |
-> | 2 | RQ, cách làm, thử nghiệm | 8,5 | Sửa lỗi phá hòa số thực (dung sai 10⁻⁹, có test đơn vị), sinh lại mọi bảng; sửa C4 thành "ở Acc@1", thống nhất README với `numbers.tex`; chuyển sang 5 RQ theo đề xuất; khoảng tin cậy bootstrap theo cụm cho so sánh các họ mô hình; giải thích vì sao chạy lại SemLoc không khớp nhật ký (chạy lại bằng chính ràng buộc của tác giả, không gọi LLM: khoảng 14 trong 24 điểm Acc@3 chênh lệch có ngay với ràng buộc gốc; nhật ký công bố có 44 test fail mà mã phát hành cho pass); ablation ẩn tên test cho FailLoc; mốc không dùng LLM so khớp chữ giữa tên test và dòng mã (Acc@1 0%, Acc@3 5,8% so với 64,2% và 90,9% của FailLoc), cho thấy tên test không "lộ" dòng lỗi theo nghĩa đen; đoạn đường truy cập mô hình (mã mô hình, ngày, đường gọi); bỏ đường dẫn tuyệt đối; bảng chi phí gọi LLM | 9 | 9 |
-> | 3 | Đóng góp, triết lý | 8,5 | Mục triết lý khoa học viết lại khoảng một trang, gọi tên lập trường và chỉ chỗ thể hiện trong thiết kế; 6 đóng góp C1–C6, tách C2 (bộ nhãn) khỏi C1; bỏ chữ "undocumented", nay viết "not described in its method", thêm đoạn "What SemLoc gets right"; phân rã Shapley đóng gói thành hàm dùng lại được | 9 | 9,5 (bộ nhãn và gói tái hiện có DOI, trích dẫn được) |
-> | 4 | Mức công bố | 8,0 | Bản thảo v2 với số đã sửa; CRediT, khai báo dùng AI, Data availability, `.zenodo.json`, `CITATION.cff`; gói tái hiện kiểm tra từ bản sạch (mọi bảng sinh lại giống từng byte); lệnh chấm `flx-score`; `make arxiv` tạo gói nộp arXiv (đã thử biên dịch độc lập từ gói: 13 trang, không lỗi tham chiếu); thư gửi tác giả SemLoc đã soạn; **mã, dữ liệu và kết quả chạy đã lưu trên Zenodo, DOI [10.5281/zenodo.24969419](https://doi.org/10.5281/zenodo.24969419)** (08/12/2026) | 9 | 10 (đã đăng arXiv, dữ liệu có DOI theo đúng đề xuất) |
-> | | **Trung bình** | **≈ 8,1** | | **9** | **9,5** |
+> | # | Tiêu chí | Điểm 07/12 | Đã làm theo đề xuất | Dự kiến hiện tại (đã có DOI Zenodo) |
+> |---|---|---|---|---|
+> | 1 | Tài liệu, từ khóa | 7,5 | Sửa cách trích Bảng 4 của SemLoc (prior được liệt kê trong ablation, độ lớn và việc không bị vượt qua thì không được mô tả) và nêu mâu thuẫn worst-case tie-breaking; nhật ký tìm kiếm chạy lại bằng script (`Code/scripts/lit_search.py`) trên hai nguồn arXiv và OpenAlex, có chuỗi truy vấn, ngày, số kết quả từng nguồn, sơ đồ lọc 583 bản ghi → 402 bài sau bỏ trùng → 12 bài được trích, và ghi rõ bài nào đến từ tìm ngược; thêm FuseFL, LLMAO, 2504.04372, 2510.20521, FaR-Loc, AutoCodeRover, LocAgent, SWE-Bench+, UTBoost, Fu và Menzies, BetterBench, Arcuri và Briand; một tệp `.bib` chung (báo cáo và bài báo cùng 50 tài liệu); bảng so sánh các công trình LLM-FL theo đơn vị, tín hiệu, việc tách đóng góp, số lần lặp thí nghiệm và cách kiểm nhãn | 9 |
+> | 2 | RQ, cách làm, thử nghiệm | 8,5 | Sửa lỗi phá hòa số thực (dung sai 10⁻⁹, có test đơn vị), sinh lại mọi bảng; sửa C4 thành "ở Acc@1", thống nhất README với `numbers.tex`; chuyển sang 5 RQ theo đề xuất; khoảng tin cậy bootstrap theo cụm cho so sánh các họ mô hình; giải thích vì sao chạy lại SemLoc không khớp nhật ký (chạy lại bằng chính ràng buộc của tác giả, không gọi LLM: khoảng 14 trong 24 điểm Acc@3 chênh lệch có ngay với ràng buộc gốc; nhật ký công bố có 44 test fail mà mã phát hành cho pass); ablation ẩn tên test cho FailLoc; mốc không dùng LLM so khớp chữ giữa tên test và dòng mã (Acc@1 0%, Acc@3 5,8% so với 64,2% và 90,9% của FailLoc), cho thấy tên test không "lộ" dòng lỗi theo nghĩa đen; đoạn đường truy cập mô hình (mã mô hình, ngày, đường gọi); bỏ đường dẫn tuyệt đối; bảng chi phí gọi LLM | 9 |
+> | 3 | Đóng góp, triết lý | 8,5 | Mục triết lý khoa học viết lại khoảng một trang, gọi tên lập trường và chỉ chỗ thể hiện trong thiết kế; 6 đóng góp C1–C6, tách C2 (bộ nhãn) khỏi C1; bỏ chữ "undocumented", nay viết "not described in its method", thêm đoạn "What SemLoc gets right"; phân rã Shapley đóng gói thành hàm dùng lại được | 9,5 (bộ nhãn và gói tái hiện có DOI, trích dẫn được) |
+> | 4 | Mức công bố | 8,0 | Bản thảo v2 với số đã sửa; CRediT, khai báo dùng AI, Data availability, `.zenodo.json`, `CITATION.cff`; gói tái hiện kiểm tra từ bản sạch (mọi bảng sinh lại giống từng byte); lệnh chấm `flx-score`; `make arxiv` tạo gói nộp arXiv (đã thử biên dịch độc lập từ gói: 13 trang, không lỗi tham chiếu); thư gửi tác giả SemLoc đã soạn; **mã, dữ liệu và kết quả chạy đã lưu trên Zenodo, DOI [10.5281/zenodo.24969419](https://doi.org/10.5281/zenodo.24969419)** (08/12/2026; bản 1.2 ngày 09/12 có Docker chạy được) | 9,5 (dữ liệu đã có DOI theo đề xuất, còn thiếu bản arXiv) |
+> | | **Trung bình** | **≈ 8,1** | | **9,25** |
 >
-> Cột cuối: trung bình 9,375, làm tròn theo bậc 0,5 thành 9,5.
+> Dự kiến hiện tại: (9 + 9 + 9,5 + 9,5) / 4 = 9,25.
 >
 > **Chưa làm, vì cần gọi LLM mà nhóm đã hết kinh phí:** ablation ẩn tên test cho SemLoc (FailLoc đã làm), thêm 2–3 dự án
 > BugsInPy, mô hình thứ hai trên toàn tập test, định vị cấp dự án. Quy theo giá API công khai, toàn bộ thực nghiệm đã chạy
 > tương đương khoảng 225–227 USD cho 21.096 lượt gọi LLM (báo cáo Bảng 3.3); riêng phần SemLoc ẩn tên test ước khoảng 26 USD.
 > Các hạn chế này được nêu trong mục Hạn chế của báo cáo (kèm lý do chi phí), trang Hướng phát triển của slide bảo vệ, và Threats to validity của bài báo.
 >
-> **Sửa ngày 09/12/2026 về Docker:** đánh giá bên dưới có khen "Docker offline", nhưng khi kiểm lại, nhóm thấy
-> `Code/Dockerfile` cũ không chạy được (ảnh chỉ có `Code/`, thiếu các tệp mã đọc và ghi bên ngoài nó). Nhóm đã làm lại:
-> ảnh build từ thư mục gốc, chứa `Code/`, `Paper/generated`, `Paper/analysis` và tệp bảng kiểm tra, ghim đúng phiên bản thư
-> viện; trong ảnh, 225 kiểm thử chạy qua và `scripts/verify_regen.sh` sinh lại 508 tệp CSV, JSON, bảng và macro số liệu
-> trùng từng byte. Cách làm tương tự với `uv venv` trên máy cho cùng kết quả. Gói code trên Zenodo bản 1.0 thiếu bản
-> SemLoc kèm theo; bản 1.1 bổ sung.
+> **Ghi chú ngày 09/12/2026 về Docker:** nhận xét "Docker offline" trong đánh giá bên dưới vẫn đúng với bản hiện tại.
+> Khi kiểm lại, nhóm thấy `Code/Dockerfile` bản lúc nộp không chạy được (ảnh chỉ có `Code/`, thiếu các tệp
+> mã đọc và ghi bên ngoài nó), nên đã làm lại: ảnh build từ thư mục gốc (`docker build -f Code/Dockerfile .`), chứa
+> `Code/`, `Paper/generated`, `Paper/analysis` và tệp bảng kiểm tra, ghim đúng phiên bản thư viện (`requirements-lock.txt`),
+> không gọi LLM (trả lời lấy từ bộ đệm). Trong ảnh, 225 kiểm thử chạy qua, và với gói kết quả tải từ Zenodo,
+> `scripts/verify_regen.sh` sinh lại 508 tệp CSV, JSON, bảng và macro số liệu trùng từng byte. Chạy bằng `uv venv` trên máy
+> cho cùng kết quả. Trên Zenodo, gói code bản 1.0 thiếu bản SemLoc kèm theo, bản 1.1 bổ sung; bản 1.2 (09/12/2026, DOI
+> chung trỏ tới bản này) có Dockerfile mới, `requirements-lock.txt` và `scripts/verify_regen.sh`.
 
 ## Tổng quan và bảng điểm
 

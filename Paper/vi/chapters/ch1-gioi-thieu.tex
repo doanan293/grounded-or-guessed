@@ -18,7 +18,7 @@ chứng. Bài báo quy độ chính xác (Acc@1 \RqOneSemlocClaudeTZeroEightAuth
 \begin{figure}[H]
 \centering
 \input{figures/tong-quan}
-\caption{Hai cách định vị lỗi bằng LLM được so sánh. Trên: SemLoc viết ràng buộc ngữ nghĩa, chạy kiểm thử để lấy phổ vi phạm, vá thử để kiểm chứng; khung nét đứt là điểm thưởng cho dòng LLM tự đoán, có trong mã nguồn, bài báo chỉ nêu trong bảng ablation. Dưới: FailLoc đưa thẳng kiểm thử thất bại cho LLM trong một lượt gọi. Chi phí là trung bình trên tập test với Gemini 3.8 Flash}
+\caption{Hai cách định vị lỗi bằng LLM. Trên: SemLoc viết ràng buộc ngữ nghĩa, chạy kiểm thử lấy phổ vi phạm rồi vá thử để kiểm chứng; khung nét đứt là điểm thưởng cho dòng LLM tự đoán, chỉ có trong mã nguồn và bảng ablation của bài báo. Dưới: FailLoc đưa kiểm thử thất bại cho LLM trong một lượt gọi. Chi phí là trung bình trên tập test (Gemini 3.8 Flash)}
 \label{fig:tong-quan}
 \end{figure}
 
@@ -54,15 +54,15 @@ báo tuyên bố; và chạy lại không khớp nhật ký một phần vì nh�
 lỗi (nhãn trên dòng trống, lệch một dòng, cặp điều kiện và câu lệnh); nhóm công bố bộ nhãn đã chuẩn hóa (kiểm thử quyết
 định) và bộ nhãn đã rà soát (có vòng duyệt mù).
 \item \textbf{C3 (RQ3). Phân rã ``bằng chứng hay phỏng đoán'':} phép phân rã Shapley theo từng chương trình, có khoảng tin
-cậy theo cụm, cho thấy ở Acc@1 phần lớn độ chính xác của SemLoc là của dòng đoán (bỏ điểm thưởng, Acc@1 đổi
+cậy theo cụm, cho thấy ở Acc@1 phần lớn độ chính xác của SemLoc đến từ dòng đoán (bỏ điểm thưởng, Acc@1 đổi
 \RqTwoRepairedAllSemlocNoPriorDAccOne{} điểm trên nhãn đã chuẩn hóa, và giảm ở cả sáu họ mô hình), còn ở Acc@3 phần lớn là
 của bằng chứng thực thi; phép phân rã áp dụng được cho các hệ khác theo khuôn ``LLM đề xuất, bằng chứng thực thi xếp hạng''.
 \item \textbf{C4 (RQ4). Phương pháp FailLoc làm mốc bắt buộc:} một lượt gọi LLM với mã nguồn, tên kiểm thử thất bại và
 thông báo lỗi hơn SemLoc ở Acc@1 trên cả ba bộ nhãn với chi phí thấp hơn nhiều (Bảng~\ref{tab:cai-tien}; đủ ba bộ nhãn ở Bảng~\ref{tab:ket-qua-chinh}); kiểm thử thất bại
-là tín hiệu chính (Acc@3 \AblRepairedAllTestsEffectDAccThree{} điểm so với LLM-Direct), trên lỗi thật thông báo lỗi là phần
-quan trọng nhất, còn độ phủ thì không giúp.
+là tín hiệu chính (Acc@3 \AblRepairedAllTestsEffectDAccThree{} điểm so với LLM-Direct); trên lỗi thật, thông báo lỗi
+đóng góp nhiều nhất, còn độ phủ không giúp.
 \item \textbf{C5 (RQ5). Kết quả âm tính có cơ chế và độ bền:} kiểm thử đủ để gợi ý lỗi nhưng quá yếu để \emph{làm trọng
-tài}, vì bản sửa nhỏ làm mọi kiểm thử đạt ở \PavmechReviewedOtherLineFixable\% lần thử tại dòng không có lỗi (tập dev, nhãn
+tài}: bản sửa nhỏ làm mọi kiểm thử đạt ở \PavmechReviewedOtherLineFixable\% lần thử tại dòng không có lỗi (tập dev, nhãn
 đã rà soát), nên FailLoc+Verify, FailLoc+Vote, CovGate và phân tích tĩnh không thu hẹp được khoảng cách; FailLoc vẫn thắng
 SemLoc trên lỗi thật BugsInPy (Acc@3 \BipAllLlmTestsAccThreeMean\% so với \BipAllSemlocPriorAccThreeMean\%), gần như không
 đổi khi mã bị đổi tên (Acc@3 \RenRepairedLlmTestsDAccThree{} điểm), và ở Acc@1 hơn SemLoc rõ trên bốn trong sáu họ mô hình,
@@ -90,8 +90,7 @@ Lặp và kiểm định & bài báo gốc: một lần chạy & ba lần, kho�
 \end{tabularx}}
 \end{table}
 
-Chương~\ref{chap:co-so} trình bày cơ sở lý thuyết và nghiên cứu liên quan; Chương~\ref{chap:phuong-phap} trình bày
-phương pháp và thiết kế thực nghiệm; Chương~\ref{chap:ket-qua} trình bày kết quả và phân tích thất bại;
-Chương~\ref{chap:ket-luan} tổng kết đóng góp, triết lý khoa học, hạn chế và hướng phát triển. Mã nguồn, dữ
-liệu và nhật ký: \url{https://github.com/doanan293/grounded-or-guessed}, lưu trữ lâu dài tại
+Chương~\ref{chap:co-so} trình bày cơ sở lý thuyết và nghiên cứu liên quan, Chương~\ref{chap:phuong-phap} phương pháp
+và thiết kế thực nghiệm, Chương~\ref{chap:ket-qua} kết quả và phân tích thất bại, Chương~\ref{chap:ket-luan} đóng góp,
+triết lý khoa học, hạn chế và hướng phát triển. Mã nguồn, dữ liệu và nhật ký: \url{https://github.com/doanan293/grounded-or-guessed}, lưu trữ lâu dài tại
 Zenodo, \url{https://doi.org/10.5281/zenodo.24969419}.

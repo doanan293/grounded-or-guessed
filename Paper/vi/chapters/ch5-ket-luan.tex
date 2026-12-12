@@ -4,21 +4,10 @@
 \section{Kết luận và đóng góp}
 \label{sec:ket-luan}\label{sec:dong-gop}\label{chap:dong-gop}
 
-Tiểu luận đặt câu hỏi ``grounded hay guessed?'' cho SemLoc~\cite{yang2026semloc} và so nó với cách làm đơn giản của nhiều
+Tiểu luận hỏi ``grounded hay guessed?'' đối với SemLoc~\cite{yang2026semloc} và so nó với cách làm đơn giản của nhiều
 lập trình viên: chạy kiểm thử rồi đưa kết quả thất bại cho LLM. Nhóm tính lại từ nhật ký, chạy lại mã của tác giả, kiểm
-tra lại nhãn, lặp ba lần có kiểm định và tách đóng góp của từng tín hiệu. Câu trả lời cho năm câu hỏi nghiên cứu như sau;
-Hình~\ref{fig:cai-tien} tóm tắt mức hơn của FailLoc so với SemLoc trên mọi bộ nhãn và trên lỗi thật.
-\begin{itemize}
-\item \textbf{RQ1}: tính lại từ nhật ký khớp; chạy lại thì không, một phần vì nhật ký được tạo trên phiên bản benchmark
-cũ hơn; điểm thưởng (chỉ có trong bảng ablation của bài báo, không mô tả trong phương pháp) quyết định dòng đầu; kiểm
-chứng phản thực tế không đổi thứ hạng; mã chấm điểm lạc quan với gỡ lỗi chia đôi, bi quan với SBFL (Mục~\ref{sec:overclaim}).
-\item \textbf{RQ2}: gần một nửa nhãn bị dời khi rà soát, và nhãn lệch có lợi cho phương pháp xếp nhiều dòng liền nhau.
-\item \textbf{RQ3}: ở Acc@1, độ chính xác của SemLoc là của dòng đoán; ở Acc@3 phổ vi phạm có đóng góp riêng.
-\item \textbf{RQ4}: FailLoc thắng SemLoc ở Acc@1 trên cả ba bộ nhãn và rẻ hơn nhiều; kiểm thử thất bại là tín hiệu chính,
-độ phủ không giúp.
-\item \textbf{RQ5}: kiểm thử quá yếu để làm trọng tài, nên FailLoc+Verify, FailLoc+Vote, CovGate và phân tích tĩnh không
-thu hẹp được khoảng cách; kết luận giữ trên lỗi thật, mã đổi tên và sáu họ mô hình.
-\end{itemize}
+tra lại nhãn, lặp ba lần có kiểm định và tách đóng góp của từng tín hiệu. Hình~\ref{fig:cai-tien} cho thấy FailLoc hơn SemLoc trên mọi bộ nhãn và trên lỗi thật;
+câu trả lời cho từng câu hỏi nghiên cứu nằm trong C1--C5 dưới đây.
 
 \begin{figure}[H]
 \centering
@@ -27,12 +16,12 @@ thu hẹp được khoảng cách; kết luận giữ trên lỗi thật, mã đ
 \label{fig:cai-tien}
 \end{figure}
 
-Mỗi đóng góp có bằng chứng là tệp dữ liệu trong kho mã (\texttt{Code/data/}) và điều kiện bác bỏ đi kèm.
+Mỗi đóng góp có bằng chứng là tệp dữ liệu trong kho mã (\texttt{Code/data/}) và điều kiện bác bỏ.
 \begin{itemize}
 \item \textbf{C1 (RQ1). Kiểm toán tái hiện SemLoc.} Một điểm thưởng mà bài báo chỉ nêu trong bảng ablation, không mô
   tả trong phương pháp, đặt dòng tự đoán lên hạng 1; bước vá thử chiếm \CostCfSharePct\% lượt gọi LLM mà không đổi thứ hạng
   nào; cách phá hòa trong mã trái với bài báo; nhật ký có \GapExtraFailuresAllFailingTests{} kiểm thử thất bại mà
-  benchmark đã công bố không tái tạo được. Điểm thưởng là một lựa chọn thiết kế; phần diễn giải vượt bằng chứng là việc gọi thứ hạng
+  benchmark đã công bố không tái tạo được. Điểm thưởng là một lựa chọn thiết kế; chỗ vượt bằng chứng là gọi thứ hạng
   đó là neo vào bằng chứng thực thi.
 \item \textbf{C2 (RQ2). Tài nguyên nhãn.} \LabaudAllMoved{}/\LabaudAllN{} nhãn bị dời khi rà soát; nhóm công bố hai bộ
   nhãn: đã chuẩn hóa (\GtConfirmedN{} xác nhận, \GtCorrectedN{} dời, chỉ kiểm thử quyết định) và đã rà soát (vòng duyệt mù:
@@ -54,80 +43,78 @@ Mỗi đóng góp có bằng chứng là tệp dữ liệu trong kho mã (\textt
 \item \textbf{C6. Bảng kiểm tra và gói tái hiện}: bảng kiểm tra bảy mục (phá hòa, mẫu số, dòng lỗi kiểm chứng, loại bỏ
   thành phần ẩn, lặp và kiểm định, chi phí, so với một prompt có kiểm thử thất bại) và gói tái hiện (Docker chạy không cần
   mạng, bộ đệm lượt gọi LLM để phát lại, tệp duyệt nhãn và macro sinh tự động cho mọi con số). Nhóm đề xuất mọi đánh giá
-  định vị lỗi bằng LLM áp dụng bảng kiểm tra này.
+  định vị lỗi bằng LLM áp dụng bảng này.
 \end{itemize}
 
-Nội dung chính của báo cáo được viết lại thành bài báo tiếng Anh (mã nguồn \LaTeX{} ở \texttt{Paper/paper-en} trong kho
-mã) để nộp arXiv, cùng gói tái hiện.
+Nội dung chính của báo cáo được viết lại thành bài báo tiếng Anh (mã nguồn \LaTeX{} ở \texttt{Paper/paper-en}) để nộp arXiv, cùng gói tái hiện.
 
 \section{Triết lý khoa học}
 \label{sec:triet-ly}
 
-Lập trường của nhóm là chủ nghĩa duy lý phê phán áp dụng vào nghiên cứu thực nghiệm: một khẳng định chỉ có giá trị khi
-nó đã đứng vững trước một phép thử có thể bác bỏ nó. Lập trường này được thể hiện qua năm nguyên tắc, mỗi nguyên tắc ứng
-với một lựa chọn cụ thể trong thiết kế của đề tài.
+Nhóm theo chủ nghĩa duy lý phê phán trong nghiên cứu thực nghiệm: một khẳng định chỉ có giá trị khi
+đã đứng vững trước một phép thử có thể bác bỏ nó. Lập trường này gồm năm nguyên tắc, mỗi nguyên tắc ứng
+với một lựa chọn cụ thể trong thiết kế đề tài.
 
 \textbf{Khẳng định phải bác bỏ được.} Theo Popper~\cite{popper1959logic}, một giả thuyết khoa học phải nêu được quan sát
-nào sẽ chứng minh nó sai. Ba giả thuyết H1--H3 và sáu đóng góp C1--C6 đều được viết kèm điều kiện bác bỏ trước khi chạy
-trên tập test, và nhóm báo cáo đúng những chỗ giả thuyết bị bác: thêm độ phủ không giúp FailLoc (H3), FailLoc+Verify,
-FailLoc+Vote và phân tích tĩnh đều không thu hẹp được khoảng cách.
+nào sẽ chứng minh nó sai. Ba giả thuyết H1--H3 và sáu đóng góp C1--C6 đều có điều kiện bác bỏ viết trước khi chạy
+trên tập test, và nhóm báo cáo cả những giả thuyết bị bác: thêm độ phủ không giúp FailLoc (H3); FailLoc+Verify,
+FailLoc+Vote và phân tích tĩnh không thu hẹp được khoảng cách.
 
 \textbf{Phép thử phải nghiêm ngặt.} Theo Mayo~\cite{mayo2018statistical}, dữ liệu chỉ là bằng chứng cho một khẳng định nếu
 phép thử có khả năng cao phát hiện ra khẳng định đó sai trong trường hợp nó sai. Acc@1 tổng là phép thử yếu cho khẳng định
-``thứ hạng được neo vào bằng chứng thực thi'', vì con số đó vẫn cao khi không có bằng chứng thực thi. Vì vậy nhóm dùng các phép thử có thể thất bại: loại bỏ từng thành phần, phân rã Shapley theo từng chương trình,
-đổi tên định danh, và chấm trên nhãn do thực thi quyết định.
+``thứ hạng được neo vào bằng chứng thực thi'', vì con số đó vẫn cao khi không có bằng chứng thực thi. Nhóm dùng các phép thử có thể thất bại: loại bỏ từng thành phần, phân rã Shapley theo từng chương trình,
+đổi tên định danh và chấm trên nhãn do thực thi quyết định.
 
-\textbf{Mốc đơn giản là bắt buộc.} Nguyên tắc tiết kiệm (dao cạo Occam) trong kỹ nghệ phần mềm thực nghiệm được Fu và
-Menzies~\cite{fu2017easy} phát biểu thành ``easy over hard'': một phương pháp phức tạp chỉ được chấp nhận khi nó thắng
-phương pháp đơn giản nhất làm được cùng việc. Với định vị lỗi bằng LLM, phương pháp đơn giản nhất là việc lập trình viên
-vẫn làm hằng ngày: dán kiểm thử thất bại cho trợ lý AI. FailLoc chính là mốc đó, và nhóm đề nghị mọi quy trình nhiều bước
+\textbf{Mốc đơn giản là bắt buộc.} Fu và
+Menzies~\cite{fu2017easy} phát biểu dao cạo Occam trong kỹ nghệ phần mềm thực nghiệm thành ``easy over hard'': một phương pháp phức tạp chỉ được chấp nhận khi thắng
+phương pháp đơn giản nhất làm được cùng việc. Với định vị lỗi bằng LLM, đó là việc lập trình viên
+vẫn làm hằng ngày: dán kiểm thử thất bại cho trợ lý AI. FailLoc là mốc này, và nhóm đề nghị mọi quy trình nhiều bước
 phải so với nó.
 
 \textbf{Phép đo phải hợp lệ trước khi so sánh.} Theo lý thuyết tính hợp lệ của Shadish, Cook và
 Campbell~\cite{shadish2002experimental}, một chỉ số chỉ đo đúng khái niệm cần đo (tính hợp lệ cấu trúc) khi cách tính và dữ
 liệu gốc của nó đúng. Acc@k chỉ đo được ``định vị đúng'' khi nhãn đúng, mẫu số cố định và cách phá hòa không thiên vị.
-Vì vậy bộ dữ liệu cũng được coi là một giả thuyết cần kiểm: nhóm để kiểm thử quyết định nhãn, LLM chỉ đề xuất bản sửa;
+Vì vậy bộ dữ liệu cũng là một giả thuyết cần kiểm: kiểm thử quyết định nhãn, LLM chỉ đề xuất bản sửa;
 khi kiểm thử không đủ (lỗi hai dòng, lỗi thiếu mã, bản sửa bù trừ), người duyệt quyết định và nhóm ghi rõ phần nào do ai
-quyết định. Cách chấm của chính nhóm cũng được kiểm: một lỗi phá hòa do sai số số thực trong mã chấm đã được sửa, có kiểm thử đơn vị riêng, và mọi bảng được sinh lại.
+quyết định. Cách chấm của nhóm cũng được kiểm: một lỗi phá hòa do sai số số thực trong mã chấm đã được sửa, có kiểm thử đơn vị riêng, và mọi bảng được sinh lại.
 
 \textbf{Phân biệt các mức tái hiện.} Theo thuật ngữ của ACM~\cite{acm2020badging}, \emph{tái hiện} (reproducibility)
 là một nhóm khác đạt cùng kết quả bằng chính artifact của tác giả, còn \emph{nhân rộng} (replicability) là đạt cùng kết
-luận bằng thiết lập khác. RQ1 là tái hiện: tính lại từ nhật ký và chạy lại mã của tác giả. RQ2--RQ4 tiếp tục dùng mã của
+luận bằng thiết lập khác. RQ1 là tái hiện: tính lại từ nhật ký và chạy lại mã của tác giả. RQ2--RQ4 dùng mã của
 tác giả nhưng đổi mô hình và bộ nhãn, ở giữa hai mức. RQ5 gần với nhân rộng: lỗi thật, mã đổi tên và sáu họ mô hình. Mục
-tiêu tái hiện ở đây là khớp con số công bố và giải thích vì sao bài gốc ra con số đó. Mỗi khẳng định đi kèm khoảng tin cậy với đơn vị
+tiêu tái hiện là khớp con số công bố và giải thích vì sao bài gốc ra con số đó. Mỗi khẳng định có khoảng tin cậy với đơn vị
 lấy mẫu là chương trình (theo cụm khuôn mẫu), theo hướng dẫn kiểm định cho thuật toán ngẫu nhiên trong kỹ nghệ phần
 mềm~\cite{arcuri2011practical}, và toàn bộ dữ liệu, bộ đệm lượt gọi LLM và câu trả lời duyệt nhãn được công bố để người
 khác bác bỏ được kết luận của chính nhóm.
 
-Lập trường này cũng áp dụng khi nhận xét bài gốc. SemLoc làm đúng nhiều điều: ràng buộc có thể đọc được nên giải thích
-được vì sao một dòng bị nghi, và phổ vi phạm thật sự có ích ở Acc@3. Nhóm phê phán cách diễn giải con số và chấp nhận
-lựa chọn thiết kế: điểm thưởng hợp lý, nhưng khi hạng 1 là phỏng đoán của mô hình thì công cụ nên nói rõ điều đó.
+Nhóm áp dụng cùng lập trường khi nhận xét bài gốc. SemLoc làm đúng nhiều điều: ràng buộc đọc được nên giải thích
+được vì sao một dòng bị nghi, và phổ vi phạm có ích ở Acc@3. Nhóm phê phán cách diễn giải con số, còn điểm thưởng
+là lựa chọn thiết kế hợp lý; khi hạng 1 là phỏng đoán của mô hình thì công cụ nên nói rõ điều đó.
 
 \section{Hạn chế và hướng phát triển}
 \label{sec:moi-de-doa}\label{sec:huong-phat-trien}
 
-Các kết luận đến từ một mô hình chính, chương trình một hàm có kiểm thử rõ ý định, và 31 lỗi thật của một dự án. Cụ thể,
-bốn nhóm hạn chế sau có thể ảnh hưởng tới tính hợp lệ của kết quả.
+Các kết luận đến từ một mô hình chính, chương trình một hàm có kiểm thử rõ ý định, và 31 lỗi thật của một dự án. Bốn nhóm hạn chế sau có thể ảnh hưởng tới tính hợp lệ của kết quả.
 
 \begin{itemize}
 \item \textbf{Nhãn}: bộ phán định chấp nhận bản sửa bù trừ và có thể thiên về phương pháp dùng độ phủ; Acc@1 chặt phụ thuộc
   quy ước đầu khối/thân khối; nhãn đã rà soát do LLM đề xuất nên có nguy cơ vòng tròn (duyệt mù chỉ trên
-  \BlindBlindAllPrograms{} chương trình, \BlindAnswersExcluded{} câu bị loại). Mọi kết quả chính vì vậy được báo cáo cả
+  \BlindBlindAllPrograms{} chương trình, \BlindAnswersExcluded{} câu bị loại). Vì vậy mọi kết quả chính được báo cáo cả
   trên bộ gốc và bộ đã chuẩn hóa. Bản trước của bộ chấm bỏ điểm thưởng của SemLoc bằng phép trừ số thực rồi so sánh
   bằng nhau tuyệt đối, nên sai số làm tròn phá các nhóm hòa và thổi phồng Acc@1 của SemLoc−Bonus; nay điểm chênh dưới
   $10^{-9}$ được coi là hòa, có test đơn vị giữ quy tắc này, và mọi bảng đã được sinh lại.
 \item \textbf{Prompt và tên kiểm thử}: prompt của FailLoc do nhóm viết, không tinh chỉnh; tên kiểm thử của SemFault-250
   ``nói hộ'' ý định; giấu tên kiểm thử khỏi FailLoc làm kết quả giảm ít nếu giữ dòng thông báo lỗi (Bảng~\ref{tab:inputs}), và so khớp chữ giữa tên kiểm thử với dòng mã chỉ đạt Acc@3 \LeakRepairedAccThree\%, nên tên không
-  ``lộ'' dòng lỗi theo nghĩa đen; nhóm chưa giấu tên kiểm thử khỏi SemLoc.
+  lộ dòng lỗi theo nghĩa đen; nhóm chưa giấu tên kiểm thử khỏi SemLoc.
 \item \textbf{Lỗi thật và số bộ dữ liệu}: chỉ 31 lỗi của một dự án (youtube-dl), hàm đích lấy từ bản sửa nên định vị cấp hàm chưa được đánh giá.
   Nhóm chưa chạy thêm bộ dữ liệu hay dự án khác vì chi phí lớn: quy theo giá API công khai, thực nghiệm hiện tại đã tương
   đương khoảng \SpendTotalUsdLo{} USD cho \SpendTotalCalls{} lượt gọi LLM (Bảng~\ref{tab:chi-phi-llm}), và mỗi bộ dữ liệu
   thêm cần chạy lại mọi phương pháp ba lần, vượt kinh phí của nhóm.
 \item \textbf{Mô hình}: một mô hình chính; nghiên cứu sáu mô hình chạy trên một tập con 48--50 chương trình nên khoảng tin cậy
-  rộng, và FailLoc trên GPT-6 luna gọi qua OpenAI API.
+  rộng.
 \end{itemize}
 
-Các hướng phát triển đi ra từ chính những hạn chế này: (i) định vị lỗi cấp dự án: thu hẹp từ kho mã xuống một hàm trước khi hỏi LLM; (ii) giấu tên kiểm thử cả với SemLoc để so hai phương pháp khi
+Các hướng phát triển xuất phát từ những hạn chế này: (i) định vị lỗi cấp dự án: thu hẹp từ kho mã xuống một hàm trước khi hỏi LLM; (ii) giấu tên kiểm thử cả với SemLoc để so hai phương pháp khi
 tên kiểm thử không ``nói hộ''; (iii) bộ kiểm thử chặt hơn (sinh kiểm thử phân biệt các bản sửa) để kiểm chứng vị trí lỗi
 bằng thực thi có ý nghĩa; (iv) thêm nhiều bộ dữ liệu, gồm lỗi thật từ nhiều dự án và ngôn ngữ khác ngoài Python, để chạy các phương pháp trên quy mô
 lớn hơn, với FailLoc làm mốc.

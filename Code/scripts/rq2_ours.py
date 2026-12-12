@@ -69,8 +69,6 @@ def main() -> None:
     reps = [i for i in (1, 2, 3) if (ROOT / "runs" / f"semloc_test_gemini_r{i}" / "results_cf_base" / "summary.json").exists()]  # finished runs only
     rows = []
     for gname, gt in load_variants().items():
-        if gname == "verified_strict":
-            continue
         progs = [p for p in test if p in gt]
         params = chosen_params(gname)
         per = {}  # method -> list of (rep, ranks)

@@ -1,10 +1,13 @@
-# make vi | paper | all | check | arxiv | clean   (one final report: vi/main.pdf; the paper: paper-en/main.pdf)
-.PHONY: all vi paper check arxiv clean
+# make vi | paper | tmlr | all | check | arxiv | clean   (one final report: vi/main.pdf; the paper: paper-en/main.pdf)
+.PHONY: all vi paper tmlr check arxiv clean
 all: vi paper
 vi:
 	cd vi && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 paper:
 	cd paper-en && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+tmlr:
+	python3 tmlr/make_sections.py
+	cd tmlr && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 # build both, fail on undefined citations/references or hand-typed numbers in the text (not the preamble)
 check: vi paper
 	! grep -E "(Citation|Reference) .* undefined" vi/main.log paper-en/main.log

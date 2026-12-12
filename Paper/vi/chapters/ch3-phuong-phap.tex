@@ -13,25 +13,25 @@ thử thất bại nào chạy tới dòng lỗi chuẩn. Nhóm xây một \emph
 dòng là vị trí lỗi nếu một thay đổi nhỏ tại dòng đó làm \emph{mọi} kiểm thử đạt. LLM chỉ đề xuất bản sửa, kiểm thử quyết
 định (GPT-6 luna đề xuất, các lượt sau dùng Claude Sonnet 5.5 và Claude Opus 5.5); dòng lân cận chỉ được tìm khi
 dòng gốc không chạy tới được. Bản sửa ``nhỏ'' thay một dòng và đổi tối đa bốn token hoặc một phần ba dòng. Chỉ bản thay thế
-mới xác nhận được một câu lệnh; điền dòng trống hay chèn thêm một dòng (cách sửa lỗi thiếu mã) chỉ được chấp nhận khi không
+xác nhận được một câu lệnh. Điền dòng trống hay chèn thêm một dòng (cách sửa lỗi thiếu mã) chỉ được chấp nhận khi không
 câu lệnh nào gần đó sửa được, vì dòng điền hay chèn thêm thường chỉ ghi đè câu lệnh lỗi ở chỗ khác. Bộ phán định xác nhận \GtConfirmedN{} nhãn,
 dời \GtCorrectedN{} nhãn, để \GtUnverifiedN{} nhãn chưa kiểm chứng được ở vị trí gốc và loại \GtUnverifiableN{} nhãn;
 bộ nhãn đã chuẩn hóa còn \GtRepairedN{} chương trình.
 
 \begin{figure}[H]\centering
 \input{figures/sua-nhan}
-\caption{Bộ phán định sửa tối thiểu: LLM chỉ đề xuất bản sửa, kiểm thử quyết định dòng nào là dòng lỗi. Nhãn được xác nhận hoặc dời vị trí khi một bản sửa nhỏ làm mọi kiểm thử đạt; nhãn chưa kiểm chứng giữ nguyên vị trí gốc}\label{fig:sua-nhan}
+\caption{Bộ phán định sửa tối thiểu. LLM chỉ đề xuất bản sửa; kiểm thử quyết định dòng lỗi. Nhãn được xác nhận hoặc dời khi một bản sửa nhỏ làm mọi kiểm thử đạt, các nhãn còn lại chưa kiểm chứng và giữ vị trí gốc}\label{fig:sua-nhan}
 \end{figure}
 
 \textbf{Bộ đã rà soát và duyệt mù.} Một LLM (Claude Fable 5.1) đọc chương trình, kiểm thử và nhãn gốc của cả 250
-chương trình và nhận định nhãn đúng, sai (kèm dòng đề xuất) hay lỗi hai dòng. \ReviewReviewersN{} thành viên nhóm duyệt
+chương trình và nhận định nhãn là đúng, sai (kèm dòng đề xuất) hay lỗi hai dòng. \ReviewReviewersN{} thành viên nhóm duyệt
 \ReviewHumanN{} nhãn (các nhãn đã dời và mọi nhãn LLM cho là sai), đồng ý với LLM ở \ReviewAgreeN{}/\ReviewHumanN{} ca;
 trưởng nhóm sửa \ReviewOverrideN{} ca có bằng chứng chạy kiểm thử (4 ca trong số đã duyệt và 1 nhãn ngoài vòng duyệt, nên 112 nhãn mang quyết định của người); \LabaudAllExtended{} nhãn được thêm dòng thứ hai
 chỉ theo LLM. Bộ \emph{đã rà soát} có đủ \LabaudAllN{} chương trình, \LabaudAllTwoLine{} nhãn hai dòng. Vòng \emph{duyệt
 mù} trên \BlindBlindAllPrograms{} chương trình ngẫu nhiên kiểm tra lại bộ này: hai thành viên chưa từng xem chương trình
 duyệt độc lập, dòng ứng viên được xáo và không kèm nhận định của LLM; \BlindAnswersExcluded{}/\BlindAnswersTotal{} câu
 dẫn lại tệp duyệt cũ bị loại theo quy tắc đặt trước. Bộ đã chuẩn hóa chỉ do kiểm thử quyết định nên dùng cho kết quả
-chính; bộ đã rà soát có nhãn do LLM đề xuất nên có thể có lợi cho phương pháp dùng LLM (Mục~\ref{sec:moi-de-doa}) và
+chính. Bộ đã rà soát có nhãn do LLM đề xuất, có thể có lợi cho phương pháp dùng LLM (Mục~\ref{sec:moi-de-doa}), nên
 chỉ là góc nhìn độ nhạy (Bảng~\ref{tab:ba-bo-nhan}, Hình~\ref{fig:ra-soat}).
 
 \begin{table}[H]\centering
@@ -58,7 +58,7 @@ kiểm thử thất bại chạy qua. Để kiểm tra ghi nhớ~\cite{ramos2024
 \section{Các phương pháp so sánh}
 \label{sec:phuong-phap-so-sanh}
 
-Bảng~\ref{tab:phuong-phap} tóm tắt năm phương pháp của so sánh chính, Hình~\ref{fig:thiet-ke} là thiết kế thực nghiệm.
+Bảng~\ref{tab:phuong-phap} tóm tắt năm phương pháp của so sánh chính (thiết kế thực nghiệm ở Hình~\ref{fig:thiet-ke}).
 LLM-Direct là chế độ dự đoán trực tiếp của SemLoc; SemLoc chạy bằng mã nguồn gốc của tác giả, chỉ thay lớp gọi LLM.
 
 \begin{table}[H]\centering
@@ -76,14 +76,15 @@ SemLoc−Bonus & Như SemLoc, bỏ điểm thưởng cho dòng LLM tự đoán &
 
 \begin{figure}[H]\centering
 \input{figures/thiet-ke}
-\caption{Thiết kế thực nghiệm của so sánh chính: mọi phương pháp chạy trên cùng các chương trình của tập test, cùng mô hình, trên ba bộ nhãn (gốc, đã chuẩn hóa, đã rà soát), mỗi cấu hình có LLM chạy ba lần}\label{fig:thiet-ke}
+\caption{Thiết kế của so sánh chính: mọi phương pháp chạy trên cùng chương trình của tập test, cùng mô hình, với ba bộ nhãn (gốc, chuẩn hóa, rà soát); mỗi cấu hình có LLM chạy ba lần}\label{fig:thiet-ke}
 \end{figure}
 
 \textbf{FailLoc} (Failure-guided Localization), phương pháp đề xuất của nhóm, là một lượt gọi LLM
 ($T = \ConstTemperature$) với mã nguồn đánh số dòng, số kiểm thử đạt/không đạt, câu ``chương trình có đúng một dòng
 lỗi'', tên và dòng thông báo lỗi đầu tiên của mỗi kiểm thử thất bại; LLM trả về năm dòng nghi ngờ nhất
 (Hình~\ref{fig:failloc-vd}; prompt trong kho mã, tệp \texttt{Code/src/flx/direct\_cov.py}, cố định trước khi xem tập test).
-Ý tưởng lấy từ thực tế công nghiệp~\cite{medeiros2026crash} và từ kết quả cho thấy nhật ký lỗi giúp LLM định vị~\cite{wu2023llmfl}. Biến thể \textbf{FailLoc+Cov} chú thích thêm cho mỗi dòng số kiểm thử thất bại và thành công
+Ý tưởng lấy từ thực tế công nghiệp~\cite{medeiros2026crash} và từ kết quả cho thấy nhật ký lỗi giúp LLM định vị~\cite{wu2023llmfl}.
+Biến thể \textbf{FailLoc+Cov} chú thích thêm cho mỗi dòng số kiểm thử thất bại và thành công
 chạy qua nó. So FailLoc với LLM-Direct đo tác dụng của kiểm thử thất bại, so FailLoc+Cov với FailLoc đo tác dụng của độ phủ.
 
 \begin{figure}[H]\centering
@@ -101,7 +102,7 @@ giá offline trên tập dev với quy tắc chọn cố định trước. \emph
 
 \begin{figure}[H]\centering
 \input{figures/de-xuat-kiem-chung}
-\caption{FailLoc+Verify (đề xuất rồi kiểm chứng): kiểm thử được dùng làm trọng tài cho vị trí lỗi; trên bộ dữ liệu này kiểm thử yếu nên bản sửa nhỏ ở dòng không lỗi cũng nhiều khi làm mọi kiểm thử đạt}\label{fig:verify}
+\caption{FailLoc+Verify (đề xuất rồi kiểm chứng): kiểm thử làm trọng tài cho vị trí lỗi. Kiểm thử của bộ dữ liệu này yếu, nên bản sửa nhỏ ở dòng không lỗi cũng thường làm mọi kiểm thử đạt}\label{fig:verify}
 \end{figure}
 
 \textbf{Phân tích tĩnh.} Ruff và pyrefly (phiên bản cố định) chạy trên cả 250 chương trình; một chương trình ``trúng''
@@ -112,29 +113,22 @@ khi có cảnh báo đúng dòng lỗi chuẩn, và số trúng được so vớ
 
 Mô hình chính là Gemini 3.8 Flash; RQ5 thêm GPT-6 luna, Claude Sonnet 5.5, gpt-oss-120b, Gemini 3.5 Flash-Lite và DeepSeek V4.1 Flash trên
 một tập con cố định 50 chương trình của tập test (\ParetoSemlocGeminiThreeEightFlashN{} trên nhãn đã chuẩn hóa). SemLoc chạy ở $T = \ConstTemperature$ như bài báo; mọi lượt gọi LLM được ghi nhật ký
-và lưu đệm nên phát lại được. Các lượt gọi diễn ra từ 08/11 đến 03/12/2026 qua một cổng tương thích OpenAI tự dựng
-(CLIProxyAPI) dùng tài khoản đăng ký, không qua API trả phí của nhà cung cấp: Gemini 3.8 Flash (mã yêu cầu
-\texttt{gemini-3.8-flash-high}, mã phục vụ \texttt{gemini-3.8-flash-n}; các lượt cuối ngày 02/12 dùng tên mới
-\texttt{gemini-3.8-flash-tiered}), Gemini 3.5 Flash-Lite và gpt-oss-120b qua Google Antigravity; Claude Sonnet 5.5 và Claude Sonnet 4.6 qua
-tài khoản Claude; GPT-6 luna qua ChatGPT Codex và, với FailLoc, qua OpenAI API; DeepSeek V4.1 Flash qua các cổng miễn phí
-tương thích OpenAI. Cổng ghi lại mô hình thực sự phục vụ từng lượt gọi, lượt chạy nào bị phục vụ bằng mô hình khác thì bị
-loại. Người khác không gọi lại được theo cùng đường này, và đường này có thể trái điều khoản của một số nhà cung cấp; thay
-vào đó, mọi con số đều tính lại được không cần mạng từ bộ đệm câu trả lời và nhật ký đã công bố. Mỗi cấu hình có LLM chạy 3 lần, chỉ dùng lượt qua kiểm tra sức khỏe: mọi lượt gọi LLM trong lần
-chạy cuối của quy trình đều thành công và không có lỗi ở bước kiểm chứng phản thực tế. Với DeepSeek miễn phí, một số lượt
-gọi lỗi 503/429; sau khi gọi lại thành công, SemLoc không hỏi lại các câu nằm trên nhánh lỗi nên các lượt đó không bị tính. Kết quả là trung bình $\pm$ độ lệch chuẩn qua 3 lần; so sánh cặp dùng
+và lưu đệm nên phát lại được. Các lượt gọi diễn ra từ 08/11 đến 03/12/2026; mọi con số tính lại được không cần mạng từ bộ đệm câu trả lời và nhật ký đã công bố. Mỗi cấu hình có LLM chạy 3 lần, chỉ dùng lượt qua kiểm tra sức khỏe: mọi lượt gọi LLM trong lần
+chạy cuối của quy trình đều thành công và không có lỗi ở bước kiểm chứng phản thực tế. Với DeepSeek, một số lượt
+gọi lỗi 503/429; sau khi gọi lại thành công, SemLoc không hỏi lại các câu nằm trên nhánh lỗi nên các lượt đó không bị tính. Kết quả báo cáo là trung bình $\pm$ độ lệch chuẩn qua 3 lần; so sánh cặp dùng
 $\Delta$ kèm khoảng tin cậy bootstrap theo cụm, McNemar và Wilcoxon (xem dưới). Chi phí đo bằng số lượt
 gọi, số token và thời gian mỗi chương trình.
 
-\textbf{Khối lượng tính toán.} Toàn bộ nghiên cứu gồm \SpendTotalCalls{} lượt gọi LLM thật (không tính lượt lấy từ bộ
+\textbf{Khối lượng tính toán.} Cả nghiên cứu gồm \SpendTotalCalls{} lượt gọi LLM thật (không tính lượt lấy từ bộ
 đệm và lượt lỗi), với \SpendTotalInM{} triệu token vào và \SpendTotalOutM{} triệu token ra; token ``suy nghĩ'' của mô hình
 được tính như token ra. Quy đổi theo giá API công khai của từng nhà cung cấp (tháng 12/2026), khối lượng này tương đương
-khoảng \SpendTotalUsdLo--\SpendTotalUsdHi{} USD (Bảng~\ref{tab:chi-phi-llm}). Gemini 3.8 Flash chiếm \SpendGeminiThreeEightFlashShare\%,
-vì đây là mô hình chính chạy ba lần cho mọi cấu hình và sinh nhiều token suy nghĩ. Theo phương pháp, FailLoc+Verify (sinh
+khoảng \SpendTotalUsdLo--\SpendTotalUsdHi{} USD (Bảng~\ref{tab:chi-phi-llm}). Gemini 3.8 Flash chiếm \SpendGeminiThreeEightFlashShare\%
+vì là mô hình chính, chạy ba lần cho mọi cấu hình và sinh nhiều token suy nghĩ. Theo phương pháp, FailLoc+Verify (sinh
 bản sửa thử rồi chạy kiểm thử) chiếm \SpendFaillocVerifyShare\%, SemLoc \SpendSemlocShare\%, FailLoc cùng các biến thể
 \SpendFaillocShare\% và bước kiểm chứng nhãn \SpendLabelCheckShare\%. Con số gồm cả các lần chạy thử và chọn tham số trên
-tập dev, nên gần với chi phí để chạy lại toàn bộ thực nghiệm qua API trả phí; bộ đệm câu trả lời đi kèm cho phép tính lại
-mọi kết quả mà không tốn chi phí này. Với GPT-6 luna, DeepSeek V4.1 Flash và gpt-oss-120b, các bảng giá công bố lệch nhau
-nên bảng ghi khoảng.
+tập dev, nên gần với chi phí chạy lại toàn bộ thực nghiệm qua API trả phí; bộ đệm câu trả lời đi kèm cho phép tính lại
+mọi kết quả mà không tốn chi phí này. Với DeepSeek V4.1 Flash (giá cao điểm và thấp điểm) và gpt-oss-120b (giá khác nhau giữa các nhà cung cấp), bảng ghi khoảng.
+Gemini 3.8 Flash đang ở giá giới thiệu đến hết 31/12/2026; từ 01/01/2027 giá gấp đôi nên chi phí chạy lại sau ngày đó gần gấp đôi.
 
 \begin{table}[H]
 \centering
@@ -147,7 +141,7 @@ Mô hình & Lượt gọi & Token vào (triệu) & Token ra (triệu) & Chi phí
 Gemini 3.8 Flash & \SpendGeminiThreeEightFlashCalls & \SpendGeminiThreeEightFlashInM & \SpendGeminiThreeEightFlashOutM & \SpendGeminiThreeEightFlashUsdLo \\
 Claude Sonnet 5.5 & \SpendClaudeSonnetFiveFiveCalls & \SpendClaudeSonnetFiveFiveInM & \SpendClaudeSonnetFiveFiveOutM & \SpendClaudeSonnetFiveFiveUsdLo \\
 Claude Opus 5.5 & \SpendClaudeOpusFiveFiveCalls & \SpendClaudeOpusFiveFiveInM & \SpendClaudeOpusFiveFiveOutM & \SpendClaudeOpusFiveFiveUsdLo \\
-GPT-6 luna & \SpendGptSixLunaCalls & \SpendGptSixLunaInM & \SpendGptSixLunaOutM & \SpendGptSixLunaUsdLo--\SpendGptSixLunaUsdHi \\
+GPT-6 luna & \SpendGptSixLunaCalls & \SpendGptSixLunaInM & \SpendGptSixLunaOutM & \SpendGptSixLunaUsdLo \\
 DeepSeek V4.1 Flash & \SpendDeepseekVFourOneFlashCalls & \SpendDeepseekVFourOneFlashInM & \SpendDeepseekVFourOneFlashOutM & \SpendDeepseekVFourOneFlashUsdLo--\SpendDeepseekVFourOneFlashUsdHi \\
 Claude Sonnet 4.6 & \SpendClaudeSonnetFourSixCalls & \SpendClaudeSonnetFourSixInM & \SpendClaudeSonnetFourSixOutM & \SpendClaudeSonnetFourSixUsdLo \\
 Gemini 3.5 Flash-Lite & \SpendGeminiThreeFiveFlashLiteCalls & \SpendGeminiThreeFiveFlashLiteInM & \SpendGeminiThreeFiveFlashLiteOutM & \SpendGeminiThreeFiveFlashLiteUsdLo \\
@@ -159,7 +153,7 @@ gpt-oss-120b & \SpendGptOssOneTwoZeroBCalls & \SpendGptOssOneTwoZeroBInM & \Spen
 \end{table}
 
 \label{sec:thong-ke}%
-Mọi so sánh giữa hai phương pháp là so sánh \emph{cặp} trên cùng các chương trình: McNemar (bản chính xác khi số ca
+Mọi so sánh giữa hai phương pháp là so sánh \emph{cặp} trên cùng chương trình: McNemar (bản chính xác khi số ca
 bất đồng nhỏ) cho trúng/trượt top-$k$, Wilcoxon dấu hạng cho hạng nghịch đảo kèm hệ số tương quan hạng hai chuỗi
 $r_{rb}$ làm độ lớn hiệu ứng. Kết quả mỗi chương trình được lấy trung bình qua ba lần chạy; vì nhiều chương trình
 sinh từ cùng khuôn mẫu, khoảng tin cậy \ConstCiLevel\% được tính bằng bootstrap \emph{theo cụm khuôn mẫu} với
@@ -169,7 +163,7 @@ chỉ bật các tín hiệu trong $S$; vì Acc@$k$ là trung bình theo chươn
 
 Từ nhật ký công bố của tác giả, nhóm tính lại mọi cấu hình theo \emph{cách chấm của tác giả} (phá hòa theo thứ tự dòng,
 chương trình chạy lỗi bị loại khỏi mẫu số) và \emph{cách chấm công bằng} (công thức~\eqref{eq:acck}), rồi bỏ lần lượt
-các thành phần không được mô tả trong phần phương pháp. Cách phá hòa trong mã trái với bài báo: bài báo ghi dùng phá hòa
-xấu nhất, tức xếp dòng lỗi cuối nhóm hòa~\cite{yang2026semloc}, còn mã lấy vị trí trong danh sách sắp xếp ổn định nên
+các thành phần không được mô tả trong phần phương pháp. Cách phá hòa trong mã trái với bài báo, vốn ghi dùng phá hòa
+xấu nhất, tức xếp dòng lỗi cuối nhóm hòa~\cite{yang2026semloc}; mã lấy vị trí trong danh sách sắp xếp ổn định nên
 dòng đứng trước thắng. Để phân rã ``grounded hay guessed'', giá trị Shapley~\eqref{eq:shapley} chia Acc@$k$
 của SemLoc cho hai tín hiệu \{dòng đoán, phổ\} (bản mở rộng thêm Ochiai và kiểm chứng phản thực tế).

@@ -6,21 +6,21 @@ test (run locally, in a pre-commit hook or on continuous integration) and, incre
 failure into an AI assistant: most developers now use or plan to use such assistants~\cite{stackoverflow2025,jetbrains2025},
 debugging is among the tasks they bring to them~\cite{xiao2024devgpt}, and error information measurably helps LLMs
 localize faults~\cite{wu2023llmfl}. With test-driven development~\cite{beck2003tdd}, those tests are
-written first and state what the code is meant to do. Linters and type checkers do not help at this point when the fault
-is in the logic: the code is well formed and well typed; it just computes the wrong value.
+written first and state what the code is meant to do. Linters and type checkers do not help when the fault
+is in the logic: the code is well formed and well typed but computes the wrong value.
 
 Research tools take a more elaborate route. Spectrum-based fault localization
 (SBFL)~\cite{jones2002,abreu2009,wong2016survey} ranks statements by how often failing and passing tests execute them,
 but it collapses on \emph{semantic} faults, where both kinds of test run the same lines. SemLoc~\cite{yang2026semloc}
-targets exactly these faults: it asks an LLM for executable semantic constraints, instruments the program, runs the tests,
+targets these faults: it asks an LLM for executable semantic constraints, instruments the program, runs the tests,
 ranks lines by a constraint-violation spectrum, and patches suspicious lines to verify them. Its promise is
 \emph{structured grounding}: the model proposes, execution decides. It reports \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%
 Acc@1 on its SemFault-250 benchmark, far above SBFL.
 
 \textbf{This paper asks whether that accuracy is grounded or guessed, and whether the pipeline beats the everyday
-practice.} Answering requires more than rerunning the tool: one must check how results are scored, whether the
+practice.} Answering requires checking how results are scored, whether the
 benchmark's labels point at the faults, how much each signal contributes, and whether conclusions survive real bugs,
-renamed code and other models. We therefore ask five research questions.
+renamed code and other models. We ask five research questions.
 \textbf{RQ1 (reproduction and transparency):} Do SemLoc's published results recompute from the artifact, and which
 under-described implementation choices (the guess bonus, tie-breaking, denominators, the delta-debugging scoring) decide them?
 \textbf{RQ2 (label validity):} How trustworthy are SemFault-250's fault-line labels, and how do wrong labels change the
@@ -46,9 +46,9 @@ off-by-one, guard and guarded statement); we release an execution-repaired label
 (with a blind review round).
 \item \textbf{C3 (RQ3), a grounded-vs-guessed decomposition:} a per-program Shapley decomposition with cluster-bootstrap
 intervals shows SemLoc's Acc@1 is mostly the guess (dropping the bonus moves it by \RqTwoRepairedAllSemlocNoPriorDAccOne{}
-points and lowers it on all six models) while its Acc@3 is mostly evidence; the same decomposition can be applied to other ``LLM proposes, execution
-evidence ranks'' localizers (\texttt{flx.decompose}).
-\item \textbf{C4 (RQ4), a mandatory baseline:} one prompt with failing tests beats SemLoc at Acc@1 by
+points and lowers it on all six models) while its Acc@3 is mostly evidence; the decomposition is designed to apply to other ``LLM proposes, execution
+evidence ranks'' localizers, though we apply it only to SemLoc (\texttt{flx.decompose}).
+\item \textbf{C4 (RQ4), a baseline we recommend:} one prompt with failing tests beats SemLoc at Acc@1 by
 \RqTwoRepairedAllLlmTestsDAccOne{} [\RqTwoRepairedAllLlmTestsDAccOneLo, \RqTwoRepairedAllLlmTestsDAccOneHi] and at Acc@3
 by \RqTwoRepairedAllLlmTestsDAccThree{} points on repaired labels, at about a seventh of the cost; failing tests carry the
 signal, error messages matter most on real bugs, and per-line coverage does not help.
@@ -63,5 +63,5 @@ replayable artifact (offline Docker check, LLM response cache, every reviewer's 
 Code, data and LLM logs: \url{https://github.com/doanan293/grounded-or-guessed}.
 
 Section~\ref{sec:related} reviews related work, Section~\ref{sec:background} introduces SBFL and SemLoc,
-Section~\ref{sec:approach} describes the audit, the label sets, the grounded-vs-guessed decomposition and the methods, Section~\ref{sec:eval} answers the five
+Section~\ref{sec:approach} describes the audit, the label sets, the decomposition and the methods, Section~\ref{sec:eval} answers the five
 research questions, Section~\ref{sec:discussion} discusses the findings and threats, and Section~\ref{sec:conclusion} concludes.
