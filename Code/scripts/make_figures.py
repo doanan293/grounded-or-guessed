@@ -477,7 +477,7 @@ def fig_rq3(path: Path) -> None:
             ax.text(a + 3, i, "FailLoc: chưa chạy", va="center", fontsize=8, color=st.GREY)
     ax.set_yticks(range(len(fams)), fams, fontsize=10)
     ax.invert_yaxis()
-    ax.set_title(f"(c) Năm họ mô hình ({d['n_families']} chương trình), Acc@1\n● SemLoc   ○ SemLoc−Bonus   hình thoi: FailLoc", fontsize=11, loc="left")
+    ax.set_title(f"(c) Sáu họ mô hình ({d['n_families']} chương trình), Acc@1\n● SemLoc   ○ SemLoc−Bonus   hình thoi: FailLoc", fontsize=11, loc="left")
     ax.set_xlim(0, 100)
     for a_ in axes:
         a_.tick_params(labelsize=10)

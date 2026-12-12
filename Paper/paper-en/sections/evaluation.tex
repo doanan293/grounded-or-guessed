@@ -34,7 +34,7 @@ programs, which gave the spectrum more failing tests to work with.
 Scoring matters (Table~\ref{tab:rq1}). The released scoring script credits delta debugging with
 \RqOneDdAuthorAllAccOne\% (any hit counts as rank one), although the paper reports zero and fair scoring gives
 \RqOneDdFairAllAccOne\%, since it ranks no line; SBFL's Acc@5 rises from \RqOneSbflOchiaiAuthorAllAccFive\% to
-\RqOneSbflOchiaiFairAllAccFive\% under average-rank ties. SemLoc is stable under fair scoring, but without the
+\RqOneSbflOchiaiFairAllAccFive\% under average-rank ties. SemLoc's Acc@1 is unchanged under fair scoring (Acc@3 drops slightly), but without the
 guess bonus its Acc@1 falls from \RqOneSemlocClaudeTZeroEightFairAllAccOne\% to
 \RqOneSemlocClaudeTZeroEightNoPriorFairAllAccOne\% (Claude) and from \RqOneSemlocGeminiTZeroEightFairAllAccOne\% to
 \RqOneSemlocGeminiTZeroEightNoPriorFairAllAccOne\% (Gemini). In the released code the counterfactual step never changes a
@@ -128,7 +128,7 @@ Acc@1 on all three label sets: \RqTwoOriginalAllLlmTestsDAccOne{} [\RqTwoOrigina
 \RqTwoOriginalExecutableLlmTestsDAccThreeHi]. It costs \CostLlmTestsTokensK{}k tokens per program against SemLoc's
 \CostSemlocTokensK{}k. At Acc@5 FailLoc leads on the repaired labels (\RqTwoRepairedAllLlmTestsAccFiveMean\% against
 \RqTwoRepairedAllSemlocAccFiveMean\%) but not on the original ones, where SemLoc is higher
-(\RqTwoOriginalAllSemlocAccFiveMean\% against \RqTwoOriginalAllLlmTestsAccFiveMean\%); FailLoc returns only five lines. On the reviewed (LLM-suggested) labels it reaches \RqTwoReviewedAllLlmTestsAccThreeMean\% Acc@3, so on the reviewed labels one prompt saturates the benchmark. On the \RqTwoVerifiedStrictAllLlmTestsN{} test programs whose label a passing minimal fix confirmed or moved, FailLoc reaches \RqTwoVerifiedStrictAllLlmTestsAccOneMean\% Acc@1 against SemLoc's \RqTwoVerifiedStrictAllSemlocAccOneMean\% (\RqTwoVerifiedStrictAllLlmTestsDAccOne{} [\RqTwoVerifiedStrictAllLlmTestsDAccOneLo, \RqTwoVerifiedStrictAllLlmTestsDAccOneHi] points). Over the eight FailLoc--SemLoc comparisons at Acc@1 and Acc@3 on the four label sets, Holm-adjusted $p$ values stay below 0.05 except for Acc@3 on the original labels (\HolmOriginalAccThreePHolm); Acc@1 on the original labels has \HolmOriginalAccOnePHolm.
+(\RqTwoOriginalAllSemlocAccFiveMean\% against \RqTwoOriginalAllLlmTestsAccFiveMean\%); FailLoc returns only five lines. On the reviewed (LLM-suggested) labels it reaches \RqTwoReviewedAllLlmTestsAccThreeMean\% Acc@3, so on the reviewed labels one prompt saturates the benchmark. On the \RqTwoVerifiedStrictAllLlmTestsN{} test programs whose label a passing minimal fix confirmed or moved, FailLoc reaches \RqTwoVerifiedStrictAllLlmTestsAccOneMean\% Acc@1 against SemLoc's \RqTwoVerifiedStrictAllSemlocAccOneMean\% (\RqTwoVerifiedStrictAllLlmTestsDAccOne{} [\RqTwoVerifiedStrictAllLlmTestsDAccOneLo, \RqTwoVerifiedStrictAllLlmTestsDAccOneHi] points). Over the eight FailLoc--SemLoc comparisons at Acc@1 and Acc@3 on the three label sets and the verified subset, Holm-adjusted $p$ values stay below 0.05 except for Acc@3 on the original labels (\HolmOriginalAccThreePHolm); Acc@1 on the original labels has \HolmOriginalAccOnePHolm.
 
 \begin{table*}[!t]
 \centering

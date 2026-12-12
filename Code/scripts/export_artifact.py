@@ -13,6 +13,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import sys
 import tarfile
 import time
@@ -56,16 +57,24 @@ def collect() -> dict[str, bytes]:
         ids.add(p.stem)
     # the whole call log (token counts, cache keys, errors; no prompt text): data/llm_cost.csv and data/llm_spend.csv
     # count every call, including pilots and label checks; the cache holds the answers of the runs kept above
-    log = (ROOT / "runs" / "llm_log.jsonl").read_text()
+    raw = (ROOT / "runs" / "llm_log.jsonl").read_text()
     keys = set()
-    for line in log.splitlines():
+    lines = []
+    for line in raw.splitlines():
         try:
             rec = json.loads(line)
         except json.JSONDecodeError:
+            lines.append(line)
             continue
+        # keep only the exception class of a provider error: the message carries provider-side text, and every
+        # reader of the log (llm_spend.py, run_health.py) tests only whether the call failed
+        if isinstance(rec.get("error"), str) and re.match(r"^\w+(Error|Exception):", rec["error"]):
+            rec["error"] = rec["error"].split(":")[0]
+            line = json.dumps(rec)
+        lines.append(line)
         if rec.get("run_id") in ids and not rec.get("error"):
             keys.add(rec["key"])
-    files["runs/llm_log.jsonl"] = log.encode()
+    files["runs/llm_log.jsonl"] = ("\n".join(lines) + "\n").encode()
     for k in sorted(keys):
         c = ROOT / "runs" / "llm_cache" / f"{k}.json"
         if c.exists():

@@ -114,7 +114,7 @@ SBFL (Ochiai) thấp nhất ở Acc@1 và Acc@3 trên mọi bộ nhãn. Ở Acc@
 (\RqTwoOriginalAllSemlocAccFiveMean\% so với \RqTwoOriginalAllLlmTestsAccFiveMean\%); FailLoc chỉ trả về năm dòng. Trên một tập con
 (\ParetoSemlocGeminiThreeEightFlashN{} chương trình), FailLoc+Cov tốn ít token hơn SemLoc ở cả sáu mô hình và có Acc@3 cao hơn ở năm mô hình; với DeepSeek V4.1 Flash thì thấp hơn khoảng hai điểm
 nhưng chỉ dùng chưa đến nửa số token (Hình~\ref{fig:pareto}; chưa có khoảng tin cậy). Trên bộ đã rà soát FailLoc đạt Acc@3 \RqTwoReviewedAllLlmTestsAccThreeMean\%:
-SemFault-250 gần như bão hòa với một prompt đơn giản (Mục~\ref{chap:that-bai}). Trên \RqTwoVerifiedStrictAllLlmTestsN{} chương trình của tập test có nhãn được một bản sửa nhỏ xác nhận hoặc dời, FailLoc đạt Acc@1 \RqTwoVerifiedStrictAllLlmTestsAccOneMean\% so với \RqTwoVerifiedStrictAllSemlocAccOneMean\% của SemLoc (\RqTwoVerifiedStrictAllLlmTestsDAccOne{} [\RqTwoVerifiedStrictAllLlmTestsDAccOneLo; \RqTwoVerifiedStrictAllLlmTestsDAccOneHi] điểm). Với tám so sánh FailLoc--SemLoc (Acc@1 và Acc@3 trên bốn bộ nhãn), p đã hiệu chỉnh Holm đều vẫn có ý nghĩa thống kê, trừ Acc@3 trên nhãn gốc (\HolmOriginalAccThreePHolm).
+SemFault-250 gần như bão hòa với một prompt đơn giản (Mục~\ref{chap:that-bai}). Trên \RqTwoVerifiedStrictAllLlmTestsN{} chương trình của tập test có nhãn được một bản sửa nhỏ xác nhận hoặc dời, FailLoc đạt Acc@1 \RqTwoVerifiedStrictAllLlmTestsAccOneMean\% so với \RqTwoVerifiedStrictAllSemlocAccOneMean\% của SemLoc (\RqTwoVerifiedStrictAllLlmTestsDAccOne{} [\RqTwoVerifiedStrictAllLlmTestsDAccOneLo; \RqTwoVerifiedStrictAllLlmTestsDAccOneHi] điểm). Với tám so sánh FailLoc--SemLoc (Acc@1 và Acc@3 trên ba bộ nhãn và tập con đã kiểm chứng), p đã hiệu chỉnh Holm đều vẫn có ý nghĩa thống kê, trừ Acc@3 trên nhãn gốc (\HolmOriginalAccThreePHolm).
 
 \begin{table}[H]
 \centering
@@ -167,7 +167,7 @@ thất bại và vì sao}, không phải dòng nào được chạy qua.
 \end{figure}
 
 Bảng~\ref{tab:inputs} tách phần kiểm thử thất bại đóng góp thành tên và dòng thông báo lỗi đầu tiên (che tên nghĩa là
-gọi là \texttt{test\_1}, \texttt{test\_2}, \ldots). Trên SemFault-250 chỉ cần một trong hai: khi đã có tên thì dòng lỗi
+đổi thành \texttt{test\_1}, \texttt{test\_2}, \ldots). Trên SemFault-250 chỉ cần một trong hai: khi đã có tên thì dòng lỗi
 gần như không thêm gì, còn khi che tên thì dòng lỗi bù lại phần lớn, vì tên kiểm thử đã nói ý định bị vi phạm. Trên
 BugsInPy, nơi tên kiểm thử chung chung, dòng thông báo lỗi mới là tín hiệu chính.
 Trùng chữ giữa tên kiểm thử và mã không giải thích được tác dụng này: một mốc không dùng LLM xếp các dòng theo số từ

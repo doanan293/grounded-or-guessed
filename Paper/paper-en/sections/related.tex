@@ -21,7 +21,7 @@ whose fault an LLM had localized and find that the LLMs then miss most of those 
 (Section~\ref{sec:rq5}) checks for FailLoc and SemLoc. An industrial study of crash
 reports~\cite{medeiros2026crash} finds that mined rankings in the prompt help LLMs localize, and EffiHolmes~\cite{yang2026effiholmes}
 contrasts two executions (normal vs.\ scaled workload) before LLM reasoning for performance faults. SemLoc~\cite{yang2026semloc}
-is the first to rank lines by violations of LLM-inferred executable constraints. Wu et al.~\cite{wu2023llmfl} find that
+is, to our knowledge, the first to rank lines by violations of LLM-inferred executable constraints. Wu et al.~\cite{wu2023llmfl} find that
 error logs markedly improve ChatGPT's localization, which works at function level but degrades at class level. None of
 these works measures how much of the accuracy comes from execution evidence rather than from the model's own guess, or
 compares with the plain practice of handing the failing tests to the model.
