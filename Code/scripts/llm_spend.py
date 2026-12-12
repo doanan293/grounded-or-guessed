@@ -3,8 +3,8 @@
     python scripts/llm_spend.py
 Reads the gateway log runs/llm_log.jsonl (git-ignored; the CSVs are the committed record), drops cache hits and
 failed calls, and prices the tokens with data/llm_prices.csv (USD per million tokens; a low
-and a high price where sources disagree). Thinking tokens count as output. The calls themselves went through
-subscription accounts, not the paid APIs: this is what a rerun through the paid APIs would cost. Every call is
+and a high price where sources disagree). Thinking tokens count as output. The figures are what a rerun at those
+prices would cost. Every call is
 counted, including pilots, parameter search on the dev split and label checks.
 """
 import csv

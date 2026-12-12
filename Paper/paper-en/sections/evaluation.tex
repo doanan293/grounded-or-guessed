@@ -340,12 +340,7 @@ and the statement it guards, as here, where the injected fault is the \texttt{- 
 if cap is not None and counters[key] > cap:  # label
     counters[key] = cap - 1                  # guess
 \end{lstlisting}
-We measure two tolerant variants: \emph{strict} accepts the header and the first line of its body; the \emph{upper
-bound} accepts the header and any line of its first body statement (up to three lines, nested guards included). SemLoc's
-Acc@1 rises from \TolSemlocAccOneExact\% to \TolSemlocAccOneGuardStrict\% (strict) or \TolSemlocAccOneGuardOrBody\% (upper
-bound), and the single prompt's (with coverage) from \TolLlmCoverageAccOneExact\% to
-\TolLlmCoverageAccOneGuardStrict\%--\TolLlmCoverageAccOneGuardOrBody\%; it stays ahead of SemLoc under every
-variant. Reading the sample reveals three more patterns: multi-line injected blocks where either line fixes the bug, cause
+Counting a guard and the line it guards as one location raises Acc@1 for both methods, and the single prompt stays ahead of SemLoc under every variant (tolerant scoring is defined and reported in Appendix~\ref{app:tolerant}). Reading the sample reveals three more patterns: multi-line injected blocks where either line fixes the bug, cause
 and symptom on one data-flow path, and fixes our oracle accepted that compensate instead of repairing (e.g., subtracting one
 from \texttt{norm} instead of fixing \texttt{max\_norm / (norm + 1)}). Most cases where the bonus ``hurts'' are of the first
 two kinds: the guess is semantically right and one line off.

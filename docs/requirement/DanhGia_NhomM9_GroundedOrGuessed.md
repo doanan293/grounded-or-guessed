@@ -48,14 +48,6 @@ Ngày đánh giá: 07/12/2026
 2.  **Khẳng định “điểm thưởng không được mô tả trong bài báo” nói quá:** Bảng 4 của SemLoc có dòng “Fault-line prior only … Acc@1 = 42,8%” và gọi hệ đầy đủ là “All regions + prior”. Điều bài gốc không nói là *độ lớn* của prior và việc nó *không bao giờ bị phổ vi phạm vượt qua*. Cần sửa cách diễn đạt.
 3.  **Một số khẳng định vượt dữ liệu:** C4 nói FailLoc “không thua SemLoc ở cả năm họ mô hình” trong khi với GPT-6 luna Acc@3 của FailLoc thấp hơn (77,8% so với 85,4%); README còn số cũ khác bài báo; một mô hình chính, 31 lỗi thật từ một dự án.
 
-| **\#** | **Tiêu chí**                                                                       | **Điểm**  | **Nhận định ngắn**                                                                                                                                                                |
-|--------|------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1      | Nghiên cứu tài liệu, từ khóa chính, tìm thêm tài liệu                              | 7,5       | Bảng từ khóa song ngữ, 34 tài liệu đúng mảng, đọc cả mã nguồn bài gốc; chưa có quy trình tìm có số liệu; thiếu vài công trình LLM-FL 2024–2026 gần nhất; bỏ sót Bảng 4 của SemLoc |
-| 2      | ≥ 3 RQs, tài liệu tham khảo, cách thực hiện, cấu trúc theo RQs, thử nghiệm công cụ | 8,5       | 4 RQ + 3 giả thuyết có điều kiện bác bỏ, 3 bộ nhãn, 3 lần lặp, bootstrap theo cụm, duyệt mù; số chính tính lại khớp; trừ vì lỗi phá hòa số thực và vài khẳng định vượt dữ liệu    |
-| 3      | Đóng góp khoa học, triết lý khoa học                                               | 8,5       | 4 đóng góp gắn RQ, có điều kiện bác bỏ; 5 nguyên tắc triết lý thể hiện nhất quán trong cách làm; mục triết lý còn ngắn, chưa gọi tên và định vị lập trường                        |
-| 4      | Công bố khoa học đủ đăng hội nghị, tạp chí hoặc arXiv                              | 8,0       | Đã có bản LaTeX tiếng Anh khuôn IEEE, gói tái hiện có bộ đệm LLM; cần sửa lỗi số, giọng văn về “undocumented”, C4, và cách truy cập mô hình trước khi nộp                         |
-|        | **Trung bình**                                                                     | **≈ 8,1** | Bài có giá trị công bố thật; việc còn lại chủ yếu là sửa đúng, không phải làm thêm                                                                                                |
-
 # Phần I. Đánh giá theo 4 tiêu chí
 
 ## Tiêu chí 1. Nghiên cứu tài liệu, từ khóa, tìm thêm tài liệu — 7,5/10

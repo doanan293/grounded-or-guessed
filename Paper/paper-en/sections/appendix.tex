@@ -1,0 +1,10 @@
+\appendix
+\section{Tolerant scoring}
+\label{app:tolerant}
+We measure two tolerant variants: \emph{strict} accepts the header and the first line of its body; the \emph{upper
+bound} accepts the header and any line of its first body statement (up to three lines, nested guards included). SemLoc's
+Acc@1 rises from \TolSemlocAccOneExact\% to \TolSemlocAccOneGuardStrict\% (strict) or \TolSemlocAccOneGuardOrBody\% (upper
+bound), and the single prompt's (with coverage) from \TolLlmCoverageAccOneExact\% to
+\TolLlmCoverageAccOneGuardStrict\%--\TolLlmCoverageAccOneGuardOrBody\%; it stays ahead of SemLoc under every
+variant.
+These variants were chosen after reading the failure cases and serve only as a robustness check; the main results use exact lines.

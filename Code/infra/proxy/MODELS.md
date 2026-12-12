@@ -10,8 +10,8 @@ Checked 2026-11-08 against `cli-proxy-api` v8.0.28 (`scripts/proxy_smoke.py`).
 | Light Gemini (RQ3c) | `gemini-3.5-flash-lite` | Small/cheap end of the same family |
 | Claude (RQ3c, main Claude) | `claude-sonnet-5-5` | Newest Sonnet; chosen by the project owner |
 | Claude reproduction check (RQ1b, small subset only) | `claude-sonnet-4-6` | Same model as the SemLoc paper, to separate model drift from method |
-| GPT flagship (RQ3c) | `gpt-6-luna` | Newest luna; 3 free Codex accounts (round-robin). `gpt-5.6-luna` also offered |
-| OpenAI open-weight (RQ3c) | `gpt-oss-120b-medium` | OpenAI open-weight model via Antigravity: no Codex login, shares the 3 Antigravity quotas, re-runnable by anyone. Not a flagship GPT: claims stay "an open 120B model" |
+| GPT flagship (RQ3c) | `gpt-6-luna` | Newest luna. `gpt-5.6-luna` also offered |
+| OpenAI open-weight (RQ3c) | `gpt-oss-120b-medium` | OpenAI open-weight model, re-runnable by anyone. Not a flagship GPT: claims stay "an open 120B model" |
 
 ## All ids offered (2026-11-08)
 
