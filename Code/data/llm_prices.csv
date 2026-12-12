@@ -1,9 +1,9 @@
 model,name,in_lo,in_hi,out_lo,out_hi,source
-gemini-3.8-flash,Gemini 3.8 Flash,0.75,0.75,3.75,3.75,Google Gemini API price list (introductory price until 31/12/2026; 1.50/7.50 from 1/1/2027)
-claude-sonnet-5-5,Claude Sonnet 5.5,2,2,10,10,Anthropic API price list
-claude-opus-5-5,Claude Opus 5.5,4,4,20,20,Anthropic API price list
-claude-sonnet-4-6,Claude Sonnet 4.6,3,3,15,15,Anthropic API price list
-gpt-6-luna,GPT-6 luna,0.10,0.10,0.50,0.50,OpenAI API price list (GPT-6 luna; the 0.20/1.20 seen earlier is GPT-5.6 luna)
-deepseek-v4.1-flash,DeepSeek V4.1 Flash,0.15,0.30,0.60,1.20,DeepSeek API off-peak / peak price
-gemini-3.5-flash-lite,Gemini 3.5 Flash-Lite,0.30,0.30,2.50,2.50,Google Gemini API price list
-gpt-oss-120b,gpt-oss-120b,0.04,0.15,0.17,0.60,"hosted price (varies by provider: cheapest listed / Together, Fireworks, Groq)"
+gemini-3.8-flash,Gemini 3.8 Flash,0.75,0.75,3.75,3.75,ai.google.dev/gemini-api/docs/pricing, checked 12/12/2026 (introductory price until 31/12/2026; 1.50/7.50 from 1/1/2027)
+claude-sonnet-5-5,Claude Sonnet 5.5,2,2,10,10,platform.claude.com/docs/en/about-claude/pricing, checked 12/12/2026
+claude-opus-5-5,Claude Opus 5.5,4,4,20,20,platform.claude.com/docs/en/about-claude/pricing, checked 12/12/2026
+claude-sonnet-4-6,Claude Sonnet 4.6,3,3,15,15,platform.claude.com/docs/en/about-claude/pricing, checked 12/12/2026
+gpt-6-luna,GPT-6 luna,0.10,0.10,0.50,0.50,developers.openai.com/api/docs/pricing, checked 12/12/2026 (GPT-6 luna, up to 272K input; GPT-5.6 luna is 0.20/1.20)
+deepseek-v4.1-flash,DeepSeek V4.1 Flash,0.15,0.30,0.60,1.20,api-docs.deepseek.com/quick_start/pricing, checked 12/12/2026 (off-peak / peak)
+gemini-3.5-flash-lite,Gemini 3.5 Flash-Lite,0.30,0.30,2.50,2.50,ai.google.dev/gemini-api/docs/pricing, checked 12/12/2026
+gpt-oss-120b,gpt-oss-120b,0.03,0.35,0.15,0.75,"openrouter.ai/openai/gpt-oss-120b, checked 12/12/2026: cheapest to dearest listed provider (NEAR AI 0.03/0.15 to Cerebras 0.35/0.75; Together 0.15/0.60); no price on OpenAIs own pages"

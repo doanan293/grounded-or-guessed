@@ -75,7 +75,7 @@ dev split and then applied unchanged to the test split. An earlier version of ou
 floating-point subtraction and compared scores exactly, so rounding noise broke ties and inflated SemLoc$-$Bonus at Acc@1;
 ranks now treat scores within $10^{-9}$ as tied, a unit test pins this, and every table was regenerated.
 
-We evaluate the first version of SemLoc (31 March 2026) and its SemFault-250 benchmark; a second version (27 October 2026) reports on a different benchmark of 809 real bugs, so our numbers do not carry over to it. Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
+We evaluate the first version of SemLoc (31 March 2026) and its SemFault-250 benchmark; a second version (27 October 2026) reports on a different benchmark of 809 real bugs, so our numbers do not carry over to it. That version reports that an LLM given all of SemLoc's inputs in one question matches it at Acc@1, with a difference that is not significant for any model; this agrees with our single-prompt result, though on other data and models. Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
 single prompt's advantage may shrink. Hiding the names from FailLoc (Table~\ref{tab:inputs}) costs little on SemFault-250
 when the error line is kept, but on BugsInPy the error line carries the signal, and matching name words to code reaches only
 Acc@3 \LeakRepairedAccThree\%, so the names do not leak the faulty line literally. We did not hide names from SemLoc. Every program is one function, and
