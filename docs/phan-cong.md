@@ -5,29 +5,16 @@ Nhóm trưởng: **Doãn Văn An**, đầu mối liên hệ với giảng viên 
 
 Đây là nguồn duy nhất về thành viên và phân công; từ 18/11/2026 báo cáo và slide không chép lại phần này.
 
-## Thành viên
+## Thành viên và phần việc
 
-| STT | Họ và tên | Vai trò chính |
+Nhóm trưởng phụ trách phần lớn khối lượng; mỗi thành viên còn lại phụ trách chính một mảng. Cả nhóm cùng tham gia duyệt nhãn.
+
+| STT | Họ và tên | Phần việc |
 |---|---|---|
-| 1 | Doãn Văn An | Nhóm trưởng; điều phối, hạ tầng thực nghiệm, phương pháp và viết bài |
-| 2 | Tạ Công Nam | Bộ nhãn và duyệt nhãn; phân tích kết quả |
-| 3 | Nguyễn Hoàng Hải | Tổng quan tài liệu và bộ từ khóa |
-| 4 | Đỗ Xuân Tráng | Lỗi thật BugsInPy (RQ4) |
-| 5 | Hoàng Trung Kiên | Biến thể đổi tên và các họ mô hình (RQ4) |
-| 6 | Mai Văn Tùng | Slide |
-| 7 | Nguyễn Đức Tùng | Công cụ phân tích tĩnh; kiểm tra số liệu |
-
-## Phân công theo mảng việc
-
-Công việc của cả tiểu luận được chia thành bảy mảng lớn. Nhóm trưởng phụ trách phần lớn khối lượng (hạ tầng, tái hiện,
-phương pháp đề xuất và viết bài); mỗi thành viên còn lại phụ trách chính một mảng và cùng tham gia duyệt nhãn.
-
-| Mảng việc | Phụ trách chính | Cùng thực hiện |
-|---|---|---|
-| Tổng quan tài liệu, bộ từ khóa, phân tích ba bài báo được giao | Nguyễn Hoàng Hải | Doãn Văn An |
-| Hạ tầng gọi LLM, tái hiện SemLoc và kiểm tra cách đánh giá (RQ1) | Doãn Văn An | Tạ Công Nam |
-| Bộ nhãn: kiểm chứng bằng thực thi, rà soát nhãn, duyệt mù | Tạ Công Nam | Doãn Văn An; cả nhóm duyệt nhãn |
-| Phương pháp đề xuất, so sánh và vì sao thắng (RQ2, RQ3): prompt, thí nghiệm loại bỏ, các cách bổ sung, phân tích tĩnh | Doãn Văn An | Nguyễn Đức Tùng |
-| Độ bền (RQ4): lỗi thật BugsInPy, mã đổi tên, các họ mô hình | Đỗ Xuân Tráng, Hoàng Trung Kiên | Doãn Văn An |
-| Phân tích thất bại, đóng góp, triết lý khoa học, mối đe dọa | Doãn Văn An | Tạ Công Nam, Hoàng Trung Kiên |
-| Báo cáo, bài báo arXiv, slide, gói tái hiện | Doãn Văn An | Mai Văn Tùng, Nguyễn Đức Tùng |
+| 1 | Doãn Văn An | • Nhóm trưởng: điều phối, liên hệ giảng viên, giữ kho mã<br>• Rà soát toàn bộ bài: duyệt mọi giải pháp, mã nguồn, thực nghiệm, số liệu và phần viết của các thành viên trước khi đưa vào báo cáo, bài báo và slide<br>• Hạ tầng gọi LLM và chạy thực nghiệm<br>• RQ1: tái hiện SemLoc, phát hiện điểm thưởng 1,2 cho dòng LLM đoán, kiểm tra bước vá thử và nhật ký chạy<br>• RQ4: phương pháp FailLoc, so sánh với SBFL, LLM-Direct và SemLoc, thí nghiệm loại bỏ tên test và thông báo lỗi<br>• RQ5: lỗi thật BugsInPy (31 lỗi), mã đổi tên định danh, sáu họ mô hình, CovGate, FailLoc+Verify<br>• Phân tích thất bại của SemLoc; đóng góp C1–C6; triết lý khoa học; mối đe dọa<br>• Viết báo cáo, bài báo arXiv; gói tái hiện<br>• Thuyết trình slide 21–30: vì sao FailLoc thắng, RQ5, phân tích thất bại, đóng góp |
+| 2 | Hoàng Trung Kiên | • Cùng làm chuẩn hóa nhãn bằng thực thi<br>• Cùng làm phương pháp FailLoc và các hướng bổ sung: FailLoc+Cov, FailLoc+Vote<br>• Thiết kế thực nghiệm: SemFault-250 (dev 50, test 200), các phương pháp so sánh, ba bộ nhãn, ba lần chạy<br>• Tổng hợp kết quả RQ1–RQ4: điểm thưởng của SemLoc, nhãn bị dời, phân rã Shapley, bảng so sánh<br>• Thuyết trình slide 11–20: chuẩn hóa nhãn, cải tiến, thực nghiệm, kết quả RQ1–RQ4 |
+| 3 | Đỗ Xuân Tráng | • Bài toán định vị lỗi, độ đo Acc@k, ví dụ minh họa votes_apportion<br>• Phương pháp SBFL (Ochiai) và vì sao mọi dòng hòa điểm trên lỗi ngữ nghĩa<br>• Mô tả phương pháp SemLoc và phân rã Shapley<br>• Đặt năm câu hỏi nghiên cứu RQ1–RQ5<br>• Chỉ ra vấn đề của nhãn gốc: 56 nhãn nằm trên dòng trống, 65 chương trình không test fail nào chạy tới dòng nhãn<br>• Cùng làm tổng quan tài liệu<br>• Thuyết trình slide 1–10: cơ sở lý thuyết, câu hỏi nghiên cứu, vấn đề nhãn |
+| 4 | Mai Văn Tùng | • Dựng slide bốn lần báo cáo tiến độ (lần 1–4) và slide bảo vệ 30 trang theo mẫu template-vi<br>• Chia nội dung từng lần báo cáo: lần 1 tái hiện SemLoc, lần 2 sửa nhãn và FailLoc, lần 3 so sánh chính, lần 4 độ bền và đóng góp<br>• Vẽ sơ đồ luồng phương pháp trên slide: SemLoc, SemLoc−Bonus, FailLoc, FailLoc+Cov, FailLoc+Vote, FailLoc+Verify<br>• Vẽ biểu đồ kết quả trên slide: bảng sáu phương pháp trên ba bộ nhãn, phân rã Shapley, BugsInPy, mã đổi tên, các họ mô hình<br>• Đối chiếu số liệu trên slide với dữ liệu thực nghiệm và báo cáo<br>• Viết ghi chú thuyết trình cho từng trang slide bảo vệ<br>• Cùng làm báo cáo, bài báo arXiv, gói tái hiện |
+| 5 | Tạ Công Nam | • RQ2: kiểm chứng nhãn bằng thực thi (sửa nhỏ tại dòng nhãn rồi chạy lại test)<br>• Rà soát 250 nhãn gốc, phân loại nhãn bị dời: dòng trống, lệch một dòng, lỗi trải hai dòng<br>• Tổ chức vòng duyệt mù nhãn<br>• Phân tích kết quả trên ba bộ nhãn<br>• Cùng làm tái hiện SemLoc (RQ1) |
+| 6 | Nguyễn Hoàng Hải | • Xây dựng bộ từ khóa tìm kiếm: định vị lỗi, SBFL, lỗi ngữ nghĩa<br>• Tổng quan tài liệu<br>• Phân tích ba bài báo được giao: SemLoc, EffiHolmes, sự cố + LLM |
+| 7 | Nguyễn Đức Tùng | • Chạy ruff và pyrefly trên 250 chương trình, đối chiếu cảnh báo với dòng lỗi<br>• Kiểm tra số liệu trong báo cáo, bài báo và slide<br>• Cùng làm báo cáo, bài báo arXiv, gói tái hiện |

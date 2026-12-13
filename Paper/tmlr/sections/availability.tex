@@ -1,0 +1,15 @@
+\section*{Data Availability}
+Code, derived data, run outputs, LLM call logs, a replayable LLM response cache, every reviewer's answers and a
+Dockerfile for an offline check are at
+an anonymous repository, provided as supplementary material; \texttt{Code/REPRODUCE.md} maps every table to its script.
+
+\textbf{Models.} The LLM runs were made between 8 November and 3 December 2026 with Gemini~3.8 Flash (primary), Gemini~3.5 Flash-Lite,
+gpt-oss-120b, Claude Sonnet~5.5, Claude Sonnet~4.6, GPT-6 luna and DeepSeek V4.1 Flash. Every reported number can be
+recomputed offline from the released response cache and logs. The whole study made \SpendTotalCalls{} fresh LLM calls (\SpendTotalInM{}M input
+and \SpendTotalOutM{}M output tokens, thinking included); at the providers' public API prices of December 2026 this is
+about \SpendTotalUsdLo--\SpendTotalUsdHi{} USD, \SpendGeminiThreeEightFlashShare\% of it for Gemini~3.8 Flash
+(\texttt{Code/data/llm\_spend.csv}); Gemini~3.8 Flash is at an introductory price until 31 December 2026 and costs twice as much from 1 January 2027.
+
+\section*{Use of AI Tools}
+LLMs are the object of study. The authors also used Claude Code (Anthropic) as a coding and writing assistant; all
+code, numbers and text were checked by the authors, and every number in the paper is generated from the released data.

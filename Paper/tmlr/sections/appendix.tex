@@ -1,0 +1,107 @@
+\begin{table}[!t]
+\caption{FailLoc with and without each failing test's name and first error line (repaired labels on SemFault-250 test
+split, three runs).}
+\label{tab:inputs}
+\centering
+\resizebox{\columnwidth}{!}{\input{../generated/rq_inputs}}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../generated/pareto.pdf}
+\caption{Cost vs.\ Acc@3 on the same subset (\ParetoSemlocGeminiThreeEightFlashN{} programs, repaired labels); lines join
+the two methods of one model.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Static analysis on the 250 programs (reviewed labels)}
+\label{tab:static}
+\resizebox{\columnwidth}{!}{\input{../generated/rq_static}}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Additions compared with the method they extend: $\Delta$ in points (test rows: three repeats with
+\ConstCiLevel\% cluster-bootstrap CIs on the test split; FailLoc+MinFix is FailLoc+Verify with knobs selected on the dev split)}
+\label{tab:addons}
+\resizebox{0.85\textwidth}{!}{\input{../generated/rq_addons}}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{RQ5b: original vs.\ identifier-renamed programs (repaired labels, three paired repeats)}
+\label{tab:ren}
+\resizebox{0.8\textwidth}{!}{\input{../generated/rq3_renamed}}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{RQ5c: six models on the same subset (repaired labels, three repeats; CIs of the paired differences in the text)}
+\label{tab:fam}
+\resizebox{\columnwidth}{!}{\input{../generated/rq3_families}}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Per-program outcome categories (repaired labels, majority over three repeats); first match wins}
+\label{tab:fail}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Category & Definition & Programs \\
+\midrule
+gt\_suspect & unverified label, every method misses top-3 & \FailGtSuspectN \\
+guess\_right & the LLM's guess is a ground-truth line & \FailGuessRightN \\
+prior\_hurts & spectrum ranks the fault first, the bonus lifts a wrong guess above it & \FailPriorHurtsN \\
+rescued\_by\_spectrum & wrong guess, fault still in SemLoc's top-3 & \FailRescuedBySpectrumN \\
+coverage\_only\_wins & SemLoc misses top-3, the single prompt (with coverage) hits it & \FailCoverageOnlyWinsN \\
+all\_miss & everything else & \FailAllMissN \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{RQ5a: 31 youtube-dl bugs (BugsInPy), three repeats}
+\label{tab:bip}
+\resizebox{0.8\textwidth}{!}{\input{../generated/rq3_bugsinpy}}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Published configurations under the authors' and fair scoring (released logs, 250 programs)}
+\label{tab:rq1}
+\resizebox{\columnwidth}{!}{\input{../generated/rq1_audit}}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../generated/fig_improvement.pdf}
+\caption{FailLoc against SemLoc on the same programs and model: three label sets (test split) and real BugsInPy bugs.}
+\label{fig:improvement}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../generated/fig_ablation.pdf}
+\caption{Prompt ablation (test split, three runs): change when failing tests are added (LLM-Direct to FailLoc) and when per-line coverage is added (FailLoc to FailLoc+Cov), with \ConstCiLevel\% bootstrap intervals, on the three label sets.}
+\label{fig:ablation}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Original vs.\ reviewed labels (all 250 programs)}
+\label{tab:labaud}
+\scriptsize
+\input{../generated/rq_label_audit}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Shapley split of SemLoc's accuracy (our runs, three repeats; template-cluster CIs). Upper block: the game whose
+total is SemLoc as released; lower block: all four signals (a different system).}
+\label{tab:dec}
+\resizebox{\columnwidth}{!}{\input{../generated/rq_decomposition_ours}}
+\end{table}
