@@ -6,7 +6,7 @@ Ngày đánh giá: 07/12/2026
 
 > **Ghi chú của nhóm (08/12/2026): bản đánh giá dưới đây chấm phiên bản ngày 07/12 và nay đã cũ.** Sau đánh giá, nhóm
 > đã làm theo các đề xuất của thầy (commit `fbc2cca`, `2d43268`, `ae1fdc2` và bản cập nhật ngày 08/12). Bảng dưới tóm tắt việc đã làm theo từng
-> tiêu chí và điểm nhóm tự dự kiến; điểm chính thức do thầy chấm lại.
+> tiêu chí và điểm nhóm tự dự kiến.
 >
 > | # | Tiêu chí | Điểm 07/12 | Đã làm theo đề xuất | Dự kiến hiện tại (đã có DOI Zenodo) |
 > |---|---|---|---|---|
