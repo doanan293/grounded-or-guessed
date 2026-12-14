@@ -1,36 +1,57 @@
 # Đánh giá tiểu luận nhóm M9 – Grounded or Guessed (đề tài 02-KH)
 
-Chuyển từ `DanhGia_NhomM9_GroundedOrGuessed.docx`.
+Tệp gồm hai phần. **Phần A** do nhóm viết: những gì nhóm đã sửa theo đánh giá lần 1. **Phần B** là đánh giá lần 1 của thầy (07/12/2026), chuyển từ `DanhGia_NhomM9_GroundedOrGuessed.docx` và giữ nguyên văn.
+
+# Phần A. Nhóm đã sửa theo đánh giá lần 1 (cập nhật 14/12/2026)
+
+## A1. Việc đã làm theo từng tiêu chí
+
+Sau đánh giá ngày 07/12, nhóm đã làm theo các đề xuất của thầy (commit `fbc2cca`, `2d43268`, `ae1fdc2` và bản cập nhật ngày 08/12). Bảng sau tóm tắt việc đã làm theo từng
+tiêu chí và điểm nhóm tự dự kiến.
+
+| # | Tiêu chí | Điểm 07/12 | Đã làm theo đề xuất | Dự kiến hiện tại (đã có DOI Zenodo) |
+|---|---|---|---|---|
+| 1 | Tài liệu, từ khóa | 7,5 | Sửa cách trích Bảng 4 của SemLoc (prior được liệt kê trong ablation, độ lớn và việc không bị vượt qua thì không được mô tả) và nêu mâu thuẫn worst-case tie-breaking; nhật ký tìm kiếm chạy lại bằng script (`Code/scripts/lit_search.py`) trên hai nguồn arXiv và OpenAlex, có chuỗi truy vấn, ngày, số kết quả từng nguồn, sơ đồ lọc 583 bản ghi → 402 bài sau bỏ trùng → 12 bài được trích, và ghi rõ bài nào đến từ tìm ngược; thêm FuseFL, LLMAO, 2504.04372, 2510.20521, FaR-Loc, AutoCodeRover, LocAgent, SWE-Bench+, UTBoost, Fu và Menzies, BetterBench, Arcuri và Briand; một tệp `.bib` chung (báo cáo và bài báo cùng 50 tài liệu); bảng so sánh các công trình LLM-FL theo đơn vị, tín hiệu, việc tách đóng góp, số lần lặp thí nghiệm và cách kiểm nhãn | 9 |
+| 2 | RQ, cách làm, thử nghiệm | 8,5 | Sửa lỗi phá hòa số thực (dung sai 10⁻⁹, có test đơn vị), sinh lại mọi bảng; sửa C4 thành "ở Acc@1", thống nhất README với `numbers.tex`; chuyển sang 5 RQ theo đề xuất; khoảng tin cậy bootstrap theo cụm cho so sánh các họ mô hình; giải thích vì sao chạy lại SemLoc không khớp nhật ký (chạy lại bằng chính ràng buộc của tác giả, không gọi LLM: khoảng 14 trong 24 điểm Acc@3 chênh lệch có ngay với ràng buộc gốc; nhật ký công bố có 44 test fail mà mã phát hành cho pass); ablation ẩn tên test cho FailLoc; mốc không dùng LLM so khớp chữ giữa tên test và dòng mã (Acc@1 0%, Acc@3 5,8% so với 64,2% và 90,9% của FailLoc), cho thấy tên test không "lộ" dòng lỗi theo nghĩa đen; đoạn đường truy cập mô hình (mã mô hình, ngày, đường gọi); bỏ đường dẫn tuyệt đối; bảng chi phí gọi LLM | 9 |
+| 3 | Đóng góp, triết lý | 8,5 | Mục triết lý khoa học viết lại khoảng một trang, gọi tên lập trường và chỉ chỗ thể hiện trong thiết kế; 6 đóng góp C1–C6, tách C2 (bộ nhãn) khỏi C1; bỏ chữ "undocumented", nay viết "not described in its method", thêm đoạn "What SemLoc gets right"; phân rã Shapley đóng gói thành hàm dùng lại được | 9,5 (bộ nhãn và gói tái hiện có DOI, trích dẫn được) |
+| 4 | Mức công bố | 8,0 | Bản thảo v2 với số đã sửa; CRediT, khai báo dùng AI, Data availability, `.zenodo.json`, `CITATION.cff`; gói tái hiện kiểm tra từ bản sạch (mọi bảng sinh lại giống từng byte); lệnh chấm `flx-score`; `make arxiv` tạo gói nộp arXiv (đã thử biên dịch độc lập từ gói: 13 trang, không lỗi tham chiếu); thư gửi tác giả SemLoc đã soạn; **mã, dữ liệu và kết quả chạy đã lưu trên Zenodo, DOI [10.5281/zenodo.24969419](https://doi.org/10.5281/zenodo.24969419)** (08/12/2026; bản 1.2 ngày 09/12 có Docker chạy được) | 9,5 (dữ liệu đã có DOI theo đề xuất, còn thiếu bản arXiv) |
+| | **Trung bình** | **≈ 8,1** | | **9,25** |
+
+Dự kiến hiện tại: (9 + 9 + 9,5 + 9,5) / 4 = 9,25.
+
+## A2. Cập nhật sau ngày 09/12
+
+Sau bản ngày 09/12, nhóm tiếp tục sửa (không gọi thêm LLM):
+
+- Chi phí LLM tính lại theo giá API công khai, kiểm trên trang chính thức của từng hãng ngày 12/12/2026 (gpt-oss-120b không có giá chính thức nên lấy khoảng giá trên OpenRouter); tổng khoảng 225–226 USD, chưa tính các lượt Claude Fable 5.1 rà soát nhãn.
+- Bỏ mọi chỗ nêu nơi gọi mô hình trong báo cáo và bài báo, chỉ giữ tên mô hình.
+- Thêm kết quả trên tập con nhãn đã kiểm chứng bằng bản sửa nhỏ (101 chương trình của tập test) và hiệu chỉnh Holm cho 8 so sánh chính FailLoc–SemLoc (`Code/scripts/holm_main.py`).
+- Thu hẹp các khẳng định vượt bằng chứng ("none of the four additions we tried", "on the reviewed labels", "a baseline we recommend"); ghi rõ người duyệt nhãn đều là tác giả và đa số phân tích dùng một mô hình chính.
+- Ghi nhóm đánh giá SemLoc bản 1 (31/03/2026); bản 2 (27/10/2026) dùng bộ dữ liệu khác.
+- Độ đo dung sai chuyển sang phụ lục bài báo; rút gọn caption và câu lặp trong báo cáo.
+
+## A3. Docker và gói tái hiện trên Zenodo
+
+nhận xét "Docker offline" trong đánh giá bên dưới vẫn đúng với bản hiện tại.
+Khi kiểm lại, nhóm thấy `Code/Dockerfile` bản lúc nộp không chạy được (ảnh chỉ có `Code/`, thiếu các tệp
+mã đọc và ghi bên ngoài nó), nên đã làm lại: ảnh build từ thư mục gốc (`docker build -f Code/Dockerfile .`), chứa
+`Code/`, `Paper/generated`, `Paper/analysis` và tệp bảng kiểm tra, ghim đúng phiên bản thư viện (`requirements-lock.txt`),
+không gọi LLM (trả lời lấy từ bộ đệm). Trong ảnh, 225 kiểm thử chạy qua, và với gói kết quả tải từ Zenodo,
+`scripts/verify_regen.sh` sinh lại 508 tệp CSV, JSON, bảng và macro số liệu trùng từng byte. Chạy bằng `uv venv` trên máy
+cho cùng kết quả. Trên Zenodo, gói code bản 1.0 thiếu bản SemLoc kèm theo, bản 1.1 bổ sung; bản 1.2 (09/12/2026) có Dockerfile mới, `requirements-lock.txt` và `scripts/verify_regen.sh`. Bản 1.3 (12/12/2026) là bản DOI chung trỏ tới hiện nay: mã sinh từ commit mới nhất, nhật ký lượt gọi chỉ giữ tên lớp lỗi.
+
+## A4. Chưa làm vì cần gọi LLM (tốn chi phí)
+
+ablation ẩn tên test cho SemLoc (FailLoc đã làm), thêm 2–3 dự án
+BugsInPy, mô hình thứ hai trên toàn tập test, định vị cấp dự án. Quy theo giá API công khai, toàn bộ thực nghiệm đã chạy
+tương đương khoảng 225–226 USD cho 21.096 lượt gọi LLM (báo cáo Bảng 3.3); riêng phần SemLoc ẩn tên test ước khoảng 26 USD.
+Các hạn chế này được nêu trong mục Hạn chế của báo cáo (kèm lý do chi phí), trang Hướng phát triển của slide bảo vệ, và Threats to validity của bài báo.
+
+# Phần B. Đánh giá lần 1 của thầy (07/12/2026, nguyên văn)
+
+Nhóm ghi nhận toàn bộ nhận xét dưới đây; việc sửa theo từng điểm nằm ở Phần A.
 
 Ngày đánh giá: 07/12/2026
-
-> **Ghi chú của nhóm (08/12/2026): bản đánh giá dưới đây chấm phiên bản ngày 07/12 và nay đã cũ.** Sau đánh giá, nhóm
-> đã làm theo các đề xuất của thầy (commit `fbc2cca`, `2d43268`, `ae1fdc2` và bản cập nhật ngày 08/12). Bảng dưới tóm tắt việc đã làm theo từng
-> tiêu chí và điểm nhóm tự dự kiến.
->
-> | # | Tiêu chí | Điểm 07/12 | Đã làm theo đề xuất | Dự kiến hiện tại (đã có DOI Zenodo) |
-> |---|---|---|---|---|
-> | 1 | Tài liệu, từ khóa | 7,5 | Sửa cách trích Bảng 4 của SemLoc (prior được liệt kê trong ablation, độ lớn và việc không bị vượt qua thì không được mô tả) và nêu mâu thuẫn worst-case tie-breaking; nhật ký tìm kiếm chạy lại bằng script (`Code/scripts/lit_search.py`) trên hai nguồn arXiv và OpenAlex, có chuỗi truy vấn, ngày, số kết quả từng nguồn, sơ đồ lọc 583 bản ghi → 402 bài sau bỏ trùng → 12 bài được trích, và ghi rõ bài nào đến từ tìm ngược; thêm FuseFL, LLMAO, 2504.04372, 2510.20521, FaR-Loc, AutoCodeRover, LocAgent, SWE-Bench+, UTBoost, Fu và Menzies, BetterBench, Arcuri và Briand; một tệp `.bib` chung (báo cáo và bài báo cùng 50 tài liệu); bảng so sánh các công trình LLM-FL theo đơn vị, tín hiệu, việc tách đóng góp, số lần lặp thí nghiệm và cách kiểm nhãn | 9 |
-> | 2 | RQ, cách làm, thử nghiệm | 8,5 | Sửa lỗi phá hòa số thực (dung sai 10⁻⁹, có test đơn vị), sinh lại mọi bảng; sửa C4 thành "ở Acc@1", thống nhất README với `numbers.tex`; chuyển sang 5 RQ theo đề xuất; khoảng tin cậy bootstrap theo cụm cho so sánh các họ mô hình; giải thích vì sao chạy lại SemLoc không khớp nhật ký (chạy lại bằng chính ràng buộc của tác giả, không gọi LLM: khoảng 14 trong 24 điểm Acc@3 chênh lệch có ngay với ràng buộc gốc; nhật ký công bố có 44 test fail mà mã phát hành cho pass); ablation ẩn tên test cho FailLoc; mốc không dùng LLM so khớp chữ giữa tên test và dòng mã (Acc@1 0%, Acc@3 5,8% so với 64,2% và 90,9% của FailLoc), cho thấy tên test không "lộ" dòng lỗi theo nghĩa đen; đoạn đường truy cập mô hình (mã mô hình, ngày, đường gọi); bỏ đường dẫn tuyệt đối; bảng chi phí gọi LLM | 9 |
-> | 3 | Đóng góp, triết lý | 8,5 | Mục triết lý khoa học viết lại khoảng một trang, gọi tên lập trường và chỉ chỗ thể hiện trong thiết kế; 6 đóng góp C1–C6, tách C2 (bộ nhãn) khỏi C1; bỏ chữ "undocumented", nay viết "not described in its method", thêm đoạn "What SemLoc gets right"; phân rã Shapley đóng gói thành hàm dùng lại được | 9,5 (bộ nhãn và gói tái hiện có DOI, trích dẫn được) |
-> | 4 | Mức công bố | 8,0 | Bản thảo v2 với số đã sửa; CRediT, khai báo dùng AI, Data availability, `.zenodo.json`, `CITATION.cff`; gói tái hiện kiểm tra từ bản sạch (mọi bảng sinh lại giống từng byte); lệnh chấm `flx-score`; `make arxiv` tạo gói nộp arXiv (đã thử biên dịch độc lập từ gói: 13 trang, không lỗi tham chiếu); thư gửi tác giả SemLoc đã soạn; **mã, dữ liệu và kết quả chạy đã lưu trên Zenodo, DOI [10.5281/zenodo.24969419](https://doi.org/10.5281/zenodo.24969419)** (08/12/2026; bản 1.2 ngày 09/12 có Docker chạy được) | 9,5 (dữ liệu đã có DOI theo đề xuất, còn thiếu bản arXiv) |
-> | | **Trung bình** | **≈ 8,1** | | **9,25** |
->
-> Dự kiến hiện tại: (9 + 9 + 9,5 + 9,5) / 4 = 9,25.
->
-> **Chưa làm, vì cần gọi LLM mà nhóm đã hết kinh phí:** ablation ẩn tên test cho SemLoc (FailLoc đã làm), thêm 2–3 dự án
-> BugsInPy, mô hình thứ hai trên toàn tập test, định vị cấp dự án. Quy theo giá API công khai, toàn bộ thực nghiệm đã chạy
-> tương đương khoảng 225–227 USD cho 21.096 lượt gọi LLM (báo cáo Bảng 3.3); riêng phần SemLoc ẩn tên test ước khoảng 26 USD.
-> Các hạn chế này được nêu trong mục Hạn chế của báo cáo (kèm lý do chi phí), trang Hướng phát triển của slide bảo vệ, và Threats to validity của bài báo.
->
-> **Ghi chú ngày 09/12/2026 về Docker:** nhận xét "Docker offline" trong đánh giá bên dưới vẫn đúng với bản hiện tại.
-> Khi kiểm lại, nhóm thấy `Code/Dockerfile` bản lúc nộp không chạy được (ảnh chỉ có `Code/`, thiếu các tệp
-> mã đọc và ghi bên ngoài nó), nên đã làm lại: ảnh build từ thư mục gốc (`docker build -f Code/Dockerfile .`), chứa
-> `Code/`, `Paper/generated`, `Paper/analysis` và tệp bảng kiểm tra, ghim đúng phiên bản thư viện (`requirements-lock.txt`),
-> không gọi LLM (trả lời lấy từ bộ đệm). Trong ảnh, 225 kiểm thử chạy qua, và với gói kết quả tải từ Zenodo,
-> `scripts/verify_regen.sh` sinh lại 508 tệp CSV, JSON, bảng và macro số liệu trùng từng byte. Chạy bằng `uv venv` trên máy
-> cho cùng kết quả. Trên Zenodo, gói code bản 1.0 thiếu bản SemLoc kèm theo, bản 1.1 bổ sung; bản 1.2 (09/12/2026, DOI
-> chung trỏ tới bản này) có Dockerfile mới, `requirements-lock.txt` và `scripts/verify_regen.sh`.
 
 ## Tổng quan và bảng điểm
 
@@ -48,9 +69,9 @@ Ngày đánh giá: 07/12/2026
 2.  **Khẳng định “điểm thưởng không được mô tả trong bài báo” nói quá:** Bảng 4 của SemLoc có dòng “Fault-line prior only … Acc@1 = 42,8%” và gọi hệ đầy đủ là “All regions + prior”. Điều bài gốc không nói là *độ lớn* của prior và việc nó *không bao giờ bị phổ vi phạm vượt qua*. Cần sửa cách diễn đạt.
 3.  **Một số khẳng định vượt dữ liệu:** C4 nói FailLoc “không thua SemLoc ở cả năm họ mô hình” trong khi với GPT-6 luna Acc@3 của FailLoc thấp hơn (77,8% so với 85,4%); README còn số cũ khác bài báo; một mô hình chính, 31 lỗi thật từ một dự án.
 
-# Phần I. Đánh giá theo 4 tiêu chí
+## Phần I. Đánh giá theo 4 tiêu chí
 
-## Tiêu chí 1. Nghiên cứu tài liệu, từ khóa, tìm thêm tài liệu — 7,5/10
+### Tiêu chí 1. Nghiên cứu tài liệu, từ khóa, tìm thêm tài liệu — 7,5/10
 
 **Điểm mạnh**
 
@@ -69,7 +90,7 @@ Ngày đánh giá: 07/12/2026
 
 **Đề xuất:** làm Kịch bản 1 ở Phần II: sửa cách trích SemLoc theo Bảng 4, thêm nhật ký tìm kiếm và sơ đồ lọc, bổ sung khoảng 8–10 công trình trên và đồng bộ danh mục giữa báo cáo và bài báo.
 
-## Tiêu chí 2. RQs, tài liệu tham khảo, cách thực hiện, cấu trúc theo RQs, thử nghiệm công cụ — 8,5/10
+### Tiêu chí 2. RQs, tài liệu tham khảo, cách thực hiện, cấu trúc theo RQs, thử nghiệm công cụ — 8,5/10
 
 **Điểm mạnh**
 
@@ -90,7 +111,7 @@ Ngày đánh giá: 07/12/2026
 
 **Đề xuất:** làm Kịch bản 2 ở Phần II: sửa phá hòa, sinh lại toàn bộ bảng, sửa C4 và README, thêm ablation ẩn tên kiểm thử và khoảng tin cậy cho so sánh nhiều mô hình.
 
-## Tiêu chí 3. Đóng góp khoa học, triết lý khoa học — 8,5/10
+### Tiêu chí 3. Đóng góp khoa học, triết lý khoa học — 8,5/10
 
 **Điểm mạnh**
 
@@ -108,7 +129,7 @@ Ngày đánh giá: 07/12/2026
 
 **Đề xuất:** làm Kịch bản 3 ở Phần II: viết lại mục triết lý khoảng một trang, tách đóng góp tài nguyên, trình bày phân rã như một phương pháp dùng lại được.
 
-## Tiêu chí 4. Công bố khoa học đủ đăng hội nghị, tạp chí hoặc arXiv — 8,0/10
+### Tiêu chí 4. Công bố khoa học đủ đăng hội nghị, tạp chí hoặc arXiv — 8,0/10
 
 **Điểm mạnh**
 
@@ -127,7 +148,7 @@ Ngày đánh giá: 07/12/2026
 
 **Đề xuất:** làm Kịch bản 4 ở Phần II: sửa số, sửa giọng văn, thêm lỗi thật và ablation tên kiểm thử, đưa lên arXiv kèm DOI Zenodo rồi nộp track tái hiện/kết quả âm tính hoặc hội nghị kiểm thử.
 
-## Kiểm tra tính trung thực của số liệu
+### Kiểm tra tính trung thực của số liệu
 
 **Kết luận: không phát hiện bịa số liệu.** Mọi số chính tính lại từ dữ liệu thô đều khớp. Phát hiện một lỗi kỹ thuật (phá hòa bằng số thực) làm sai một nhóm số phụ theo hướng *bất lợi* cho luận điểm của chính nhóm, và một số chênh lệch giữa README và bài báo.
 
@@ -170,17 +191,17 @@ Hệ quả: kết luận “hạng 1 của SemLoc là dòng đoán” còn *mạ
 
 **Liêm chính và an toàn:** không thấy khóa API trong zip. Một số tệp dữ liệu (`bugsinpy_status.csv`, `static/ruff_default.json`, ma trận độ phủ) và log gốc của SemLoc chứa đường dẫn tuyệt đối của máy chạy (`/home/...`); nên làm sạch trước khi công bố. Bảy liên kết tượng trưng trong `third_party/semloc/results` trỏ ra ngoài thư mục; tôi không giải nén chúng thành liên kết. Có khai báo dùng Claude Code và các LLM là đối tượng thực nghiệm.
 
-## Đánh giá khả năng thành bài báo và công cụ
+### Đánh giá khả năng thành bài báo và công cụ
 
 **Bài báo: khả năng cao.** Đây là bài “reproducibility + evaluation audit” có kết quả âm tính rõ, đúng thời điểm, phương pháp chặt và gói tái hiện tốt. Ba thông điệp đủ làm xương sống: (1) ở hạng 1, độ chính xác của SemLoc là của dòng LLM đoán theo cấu tạo, và nhãn của SemFault-250 sai gần một nửa; (2) một prompt có kiểm thử thất bại là mốc bắt buộc và đang thắng; (3) kiểm thử đủ để gợi ý vị trí lỗi nhưng không đủ làm trọng tài, vì bản sửa nhỏ qua mọi kiểm thử ở nhiều dòng không lỗi. Thể loại phù hợp: track Reproducibility Studies and Negative Results (RENE) của SANER hoặc ICPC, hội nghị thực nghiệm (ESEM), hội nghị kiểm thử (ICST, ISSTA), hoặc tạp chí EMSE/TOSEM khi mở rộng lỗi thật. Rủi ro khi phản biện: khẳng định “undocumented” (đã nêu), lỗi phá hòa, bộ dữ liệu bão hòa và tên kiểm thử “nói hộ” lỗi, một mô hình chính, lỗi thật ít.
 
 **Công cụ và tài nguyên: tiềm năng tốt.** Ba thứ dùng lại được ngay: (a) SemFault-250-repaired và SemFault-250-reviewed kèm câu trả lời duyệt mù; (b) bộ công cụ chấm định vị lỗi có phá hòa tường minh (`first/average/worst`), mẫu số cố định, bootstrap theo cụm và phân rã Shapley theo từng chương trình; (c) FailLoc như một mốc chuẩn có prompt cố định. Cần: lệnh demo vài phút trên 10 chương trình, DOI Zenodo, tài liệu tiếng Anh cho từng mô-đun, và gói pip nhỏ cho phần chấm điểm.
 
-# Phần II. Kế hoạch hoàn thiện chi tiết theo 4 kịch bản
+## Phần II. Kế hoạch hoàn thiện chi tiết theo 4 kịch bản
 
 Mức ưu tiên: **P0** = bắt buộc trước khi nộp; **P1** = nên có; **P2** = điểm cộng.
 
-## Kịch bản 1. Tài liệu, từ khóa và tìm thêm tài liệu
+### Kịch bản 1. Tài liệu, từ khóa và tìm thêm tài liệu
 
 | **Mức** | **Việc**                                                                                                                                                                                                                                                                | **Đầu ra**                                 |
 |---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
@@ -193,7 +214,7 @@ Mức ưu tiên: **P0** = bắt buộc trước khi nộp; **P1** = nên có; **
 
 Bộ từ khóa nên bổ sung: *fault-line prior / LLM guess*, *tie-breaking*, *Shapley attribution / ablation*, *construct validity*, *test adequacy / weak oracle*, *project-level fault localization*, *semantic-preserving transformation*.
 
-## Kịch bản 2. RQs, cách thực hiện, cấu trúc và thử nghiệm
+### Kịch bản 2. RQs, cách thực hiện, cấu trúc và thử nghiệm
 
 **Bộ RQ đề xuất (viết lại, 5 câu, giữ dữ liệu hiện có):**
 
@@ -216,7 +237,7 @@ Tách nhãn thành RQ2 riêng làm rõ một đóng góp độc lập; đưa “
 | P1      | Chạy các lượt chính qua API chính thức với mã mô hình cụ thể, hoặc ghi rõ đường truy cập và lý do; làm sạch đường dẫn tuyệt đối                                                                          | Data availability đầy đủ                |
 | P2      | Định vị cấp dự án: hai bước (thu hẹp tới hàm rồi dòng) trên BugsInPy, so FailLoc với Agentless-localize                                                                                                  | Hướng mở rộng cho bản tạp chí           |
 
-## Kịch bản 3. Đóng góp khoa học và triết lý khoa học
+### Kịch bản 3. Đóng góp khoa học và triết lý khoa học
 
 **Bộ đóng góp đề xuất:**
 
@@ -242,7 +263,7 @@ Tách nhãn thành RQ2 riêng làm rõ một đóng góp độc lập; đưa “
 | P1      | Thay “overclaim/undocumented” bằng “under-specified/not described in the method section”; thêm đoạn “What SemLoc gets right” (ràng buộc có giải thích, phổ vi phạm giúp ở Acc@3) | Giọng văn xây dựng                              |
 | P2      | Đóng gói phân rã Shapley thành hàm dùng lại, minh họa trên một hệ khác (ví dụ AutoFL hoặc FlexFL nếu có log)                                                                     | Bằng chứng khái quát cho C3                     |
 
-## Kịch bản 4. Bài báo đủ đăng hội nghị, tạp chí hoặc arXiv
+### Kịch bản 4. Bài báo đủ đăng hội nghị, tạp chí hoặc arXiv
 
 **Dàn ý bài (giữ khuôn IEEE 10–12 trang):**
 
@@ -268,7 +289,7 @@ Tách nhãn thành RQ2 riêng làm rõ một đóng góp độc lập; đưa “
 | P1      | Mã mô hình chính xác, ngày truy cập, API chính thức                                | Mục Setup                        |
 | P2      | Định vị cấp dự án; gói pip cho bộ chấm; badge artifact                             | Bản tạp chí                      |
 
-## Lộ trình đề xuất (8 tuần)
+### Lộ trình đề xuất (8 tuần)
 
 | **Tuần** | **Việc**                                                                    | **Đầu ra**          |
 |----------|-----------------------------------------------------------------------------|---------------------|
@@ -281,7 +302,7 @@ Tách nhãn thành RQ2 riêng làm rõ một đóng góp độc lập; đưa “
 | 7        | Rà soát nội bộ, giảng viên đọc; Zenodo DOI; làm sạch artifact               | Bản thảo cuối + DOI |
 | 8        | Nộp arXiv; chọn hội nghị theo hạn gần nhất                                  | arXiv ID            |
 
-## Checklist trước khi nộp
+### Checklist trước khi nộp
 
 - [ ] Lỗi phá hòa số thực đã sửa và có test; mọi cột SemLoc−Bonus, Shapley, “−10,7” đã sinh lại
 - [ ] Không còn câu “không có trong bài báo”; đã dẫn Bảng 4 của SemLoc và mâu thuẫn worst-case tie-breaking
@@ -294,7 +315,7 @@ Tách nhãn thành RQ2 riêng làm rõ một đóng góp độc lập; đưa “
 - [ ] DOI Zenodo; xóa đường dẫn tuyệt đối; giữ liên kết tượng trưng an toàn
 - [ ] Khai báo công cụ AI, CRediT; giảng viên đồng ý đứng tên
 
-## Phụ lục: cách tôi tính lại
+### Phụ lục: cách tôi tính lại
 
 Ba script riêng (không nằm trong zip của nhóm), đọc dữ liệu bằng Python ở chế độ cô lập:
 
