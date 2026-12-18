@@ -1,15 +1,22 @@
-# Báo cáo và bài báo
+# Bài báo
 
-| Nguồn | Bản dựng (không đưa lên git) |
+| Nguồn | Bản chính thức | Nội dung |
+|---|---|---|
+| `paper-en/` | [`paper.pdf`](paper.pdf) | Bài báo tiếng Anh, khuôn TMLR (tùy chọn `preprint`, có tên tác giả). Phần chính khoảng 12 trang, phụ lục sau tài liệu tham khảo |
+
+Mỗi sản phẩm chỉ có **một nguồn**. Từ 17/12/2026 bản IEEE và thư mục `tmlr/` sinh tự động đã bị bỏ, để không tồn tại hai bản
+có số liệu khác nhau. Bản ẩn danh (dùng khi nộp OpenReview) dựng từ cùng nguồn `paper-en/`.
+
+| Lệnh (từ thư mục gốc) | Kết quả |
 |---|---|
-| `vi/` | `bao-cao.pdf`: báo cáo tiểu luận tiếng Việt, bản final (bài nộp cuối kỳ) |
-| `paper-en/` | `paper.pdf`: bài báo tiếng Anh (IEEEtran, bản arXiv) |
+| `make -C Paper paper` | `paper.pdf` |
+| `make -C Paper paper-anon` | `paper-en/main-anon.pdf`; báo lỗi nếu bản PDF còn tên thành viên, tên tài khoản GitHub hoặc Zenodo |
+| `make -C Paper vi` | báo cáo `Report/bao-cao.pdf` (nguồn trong `Report/`) |
+| `make -C Paper check` | dựng cả hai bản; báo lỗi nếu còn trích dẫn hoặc tham chiếu chưa định nghĩa, hoặc còn số gõ tay |
+| `make -C Paper arxiv` | gói nguồn cho arXiv (`make_arxiv.sh`). Chưa đăng khi chưa thống nhất với giảng viên |
 
-Chỉ có một báo cáo final. Ba lần báo cáo tiến độ chỉ trình bày bằng slide (`Presentation/slide-lan-1/2/3.pptx`),
-slide bảo vệ là `Presentation/slide-bao-ve.pptx`; dựng bằng `Presentation/build/make_decks.sh`. Các tệp PDF
-và PPTX này là sản phẩm dựng nên nằm trong `.gitignore`; muốn gửi ai thì dựng lại rồi gửi tệp, hoặc đính vào GitHub
-Release.
+Mọi con số là macro trong `generated/numbers.tex` (tiếng Anh) và `generated/numbers-vi.tex` (tiếng Việt), sinh từ `Code/data/`
+bởi `Code/scripts/make_numbers.py`. Các bảng nằm trong `generated/` và `generated/vi/`, sinh bởi `Code/scripts/make_tables.py`.
+`analysis/` chứa ghi chú đóng góp, phân tích thất bại và câu trả lời duyệt nhãn của từng thành viên.
 
-Dựng lại: `make -C Paper vi paper`; `make -C Paper check` dựng cả hai và báo lỗi nếu còn trích dẫn/tham
-chiếu chưa định nghĩa hoặc số gõ tay. Mọi con số là macro trong `generated/numbers-vi.tex` / `generated/numbers.tex`,
-sinh từ `Code/data/` bởi `Code/scripts/make_numbers.py`.
+Slide (bốn lần báo cáo tiến độ và bảo vệ) nằm trong `../Presentation/`.

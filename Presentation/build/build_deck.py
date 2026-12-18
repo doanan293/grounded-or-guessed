@@ -445,7 +445,7 @@ def group_pages() -> None:
     A("cong_cu_ai.svg", table("bang-cong-cu-ai", 84, 125, [220, 580], [
         ["Công cụ", "Dùng để làm gì"],
         ["Claude Code\n(Anthropic)", "Trợ lý chính: đọc tài liệu, viết mã và kiểm thử,\nchạy thực nghiệm, soạn LaTeX và slide"],
-        ["LLM thực nghiệm\n(qua proxy)", "Gemini 3.8 Flash (chính), Claude Sonnet 4.6 (đối chiếu bài gốc);\nRQ3: Gemini 3.5 Flash-Lite, Claude Sonnet 5.5, GPT-6 luna, gpt-oss-120b, DeepSeek V4.1 Flash"],
+        ["LLM thực nghiệm", "Gemini 3.8 Flash (chính), Claude Sonnet 4.6 (đối chiếu bài gốc);\nRQ3: Gemini 3.5 Flash-Lite, Claude Sonnet 5.5, GPT-6 luna, gpt-oss-120b, DeepSeek V4.1 Flash"],
         ["Kiểm soát", "Nhóm trưởng duyệt mọi thay đổi; số liệu sinh tự động\ntừ dữ liệu; mọi lượt gọi LLM có nhật ký và bộ đệm"],
     ], head_h=40, row_h=66, fs=15))
     early = EARLY()

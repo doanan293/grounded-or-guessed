@@ -1,4 +1,4 @@
-"""Bảo vệ (~25 phút, 28 trang, no progress part): the whole story. build_deck builds every story module's pages for
+"""Bảo vệ (~30 phút, 33 trang, no progress part): the whole story. build_deck builds every story module's pages for
 every deck (E/A calls are no-ops for pages a deck lacks), so the defence reuses the pages of lần 1–3; this module builds
 the three pages only the defence has: the agenda, FailLoc+Verify and why tests are too weak to be the arbiter, and the
 failure analysis. The contributions page also carries future
@@ -21,10 +21,12 @@ BAOVE = [("slide_01.svg", 1), ("muc_luc_bv.svg", 22),
          # 4. thực nghiệm
          ("thiet_ke_bv.svg", 22),
          # 5. kết quả
-         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("phan_ra.svg", 22), ("ba_bo_nhan.svg", 22),
+         ("overclaim.svg", 22), ("nhan_di_dau.svg", 22), ("phien_ban.svg", 22), ("phan_ra.svg", 22), ("ba_bo_nhan.svg", 22),
+         ("theo_tang.svg", 22),
          ("ablation_kq.svg", 22), ("thong_tin_test.svg", 22),
          ("bugsinpy.svg", 22), ("doi_ten.svg", 22), ("ho_mo_hinh.svg", 22),
          ("bo_sung_kq.svg", 22), ("verify_bv.svg", 22), ("that_bai_bv.svg", 22),
+         ("demo_bv.svg", 22),
          # đóng góp và kết luận
          ("dong_gop_2.svg", 22),
          ("slide_30.svg", 30)]
@@ -130,11 +132,74 @@ def pages(bd) -> None:
         ("Nguyên nhân sai", "Nhầm điều kiện với câu lệnh nó bảo vệ; lỗi trải nhiều dòng; nhãn đáng ngờ."),
     ], size=15, h=300))
 
+    # results by label status and program group (instructor's request for M9, final notice)
+    _title(bd, "theo_tang.svg", "FailLoc vẫn hơn SemLoc theo trạng thái nhãn và nhóm chương trình")
+    band(bd, "theo_tang.svg", 5, rq="RQ2")
+    rows = [["Nhóm chương trình", "Số chương\ntrình", "SemLoc", "FailLoc", "FailLoc − SemLoc"]]
+    for lab, grouping, gt, group in _STRATA_ROWS:
+        r = _stratum(grouping, gt, group)
+        rows.append([lab, r["n"], _p(100 * float(r["semloc_acc1"])), _p(100 * float(r["llm_tests_acc1"])),
+                     f"{_sg(r['failloc_vs_semloc_d1'])} ({_p(100 * float(r['failloc_vs_semloc_d1_lo']))}; "
+                     f"{_p(100 * float(r['failloc_vs_semloc_d1_hi']))})"])
+    bd.A("theo_tang.svg", bd.table("bang-theo-tang", 40, 100, [330, 150, 90, 90, 220], rows, highlight_col=4,
+                                   head_h=36, row_h=40, fs=14,
+                                   note="Acc@1 (%), tập test, 3 lần chạy; ngoặc: khoảng tin cậy 95% bootstrap theo cụm khuôn mẫu.\n"
+                                        "Theo độ dài, họ khuôn mẫu, số test fail: không chênh lệch nào khác nhau có ý nghĩa sau Holm."))
+
+    # SemLoc v1 vs v2 (instructor's request for M9)
+    _title(bd, "phien_ban.svg", "SemLoc v2: cơ chế dựa vào dòng LLM vẫn còn, nay được mô tả")
+    band(bd, "phien_ban.svg", 5, rq="RQ1")
+    bd.A("phien_ban.svg", bd.table("bang-phien-ban", 40, 100, [330, 330, 220], [
+        ["Phát hiện trên v1", "SemLoc v2 (27/10/2026)", "Kết luận"],
+        ["Điểm thưởng 1,2 đưa dòng LLM\nđoán lên hạng 1, không mô tả",
+         f"Xếp hạng ba tầng; chỉ dùng dòng ứng viên\ncủa LLM: {m('VerVTwoSemlocCandidateLinesAccOne')}% so với {m('VerVTwoSemlocAccOne')}% Acc@1",
+         "Cơ chế còn,\nnay được mô tả"],
+        ["Bước phản thực tế không\nđổi thứ hạng nào", f"Acc@1 {m('VerVTwoSemlocNoCfAccOne')}% lên {m('VerVTwoSemlocAccOne')}% khi có bước này",
+         "Khớp: tác dụng nhỏ"],
+        ["Một prompt có test fail\nthắng SemLoc ở Acc@1", f"Một lượt gọi đủ đầu vào: {m('VerVTwoSemlocNoSemanticIndexingAccOne')}%\nso với {m('VerVTwoSemlocAccOne')}% Acc@1",
+         "Khớp, trên dữ liệu\nvà mô hình khác"],
+        ["Delta debugging chấm theo hạng 1", f"{m('VerVTwoDeltaDebuggingAccOne')} / {m('VerVTwoDeltaDebuggingAccThree')} / {m('VerVTwoDeltaDebuggingAccFive')} (Acc@1/3/5)",
+         "Cách chấm đã sửa"],
+    ], head_h=36, row_h=58, fs=13,
+        note="v2 đánh giá trên bộ SemBugs (809 lỗi thật), không dùng SemFault-250; số v2 trích từ bài báo v2."))
+
+    # live demo (final notice: reproduce one main result from source data)
+    _title(bd, "demo_bv.svg", "Trình diễn: tái tạo kết quả chính từ dữ liệu, không gọi LLM")
+    band(bd, "demo_bv.svg", 5)
+    bd.A("demo_bv.svg", viz.pipeline("demo", 30, 110, ["Chấm lại xếp hạng\ncủa FailLoc", "Kiểm Mệnh đề 3.1\nvà Hệ quả 3.1",
+                                                        "Phát lại FailLoc\ntừ bộ đệm"], accent=0, box_w=270, gap=30, box_h=74))
+    bd.A("demo_bv.svg", bd.table("bang-demo", 40, 220, [300, 580], [
+        ["Lệnh (thư mục Code/)", "Kết quả phải thấy"],
+        ["scripts/demo.sh", "Chạy cả ba bước dưới đây, chưa đến 1 phút"],
+        ["flx-score …", "Acc@1 44,0 / 63,7 / 95,0 (nhãn gốc / chuẩn hóa / rà soát)"],
+        ["pytest test_prior_dominance", "3 passed: dòng đoán luôn hạng 1; phần Shapley của phổ = ½ độ chính xác"],
+        ["run_direct_cov (offline)", "5/5 chương trình, xếp hạng trùng với bản đã công bố"],
+    ], head_h=36, row_h=44, fs=14,
+        note="Toàn bộ kết quả: scripts/verify_regen.sh sinh lại 514 tệp, giống từng byte (khoảng 2 phút)."))
+
     # the closing page (conclusion per RQ, contributions, future work) is built in story_lan2
 
 
 def _pav_worst() -> dict:
     return next(r for r in _csv(ROOT / "data" / "pav_test.csv") if r["config"] == "worst" and r["gt"] == "reviewed")
+
+
+_STRATA_ROWS = [("Nhãn được thực thi xác nhận", "repair_status", "repaired", "confirmed"),
+                ("Nhãn được thực thi dời", "repair_status", "repaired", "corrected"),
+                ("Nhãn chưa kiểm chứng", "repair_status", "repaired", "unverified"),
+                ("Nhãn chưa kiểm chứng, đọc\ntrên nhãn rà soát", "repair_status", "reviewed", "unverified"),
+                ("Không chung khuôn mẫu với dev", "dev_overlap", "repaired", "test_only"),
+                ("Dòng lỗi chỉ lộ qua độ phủ", "coverage_category", "repaired", "coverage_revealed")]
+
+
+def _stratum(grouping: str, gt: str, group: str) -> dict:
+    return next(r for r in _csv(ROOT / "data" / "strata.csv")
+                if (r["grouping"], r["gt"], r["group"]) == (grouping, gt, group))
+
+
+def _sg(v) -> str:
+    v = 100 * float(v)
+    return ("+" if v > 0 else "−" if v < 0 else "") + _p(abs(v))
 
 
 def notes(bd) -> dict:
@@ -172,8 +237,29 @@ def notes(bd) -> dict:
                          "test không đủ làm trọng tài, các cách bổ sung khác cũng không giúp, và kết luận vẫn giữ trên lỗi thật. "
                          "C6: bảng kiểm tra và gói tái hiện, đã lưu trên Zenodo với DOI riêng.")
     out["dong_gop_2"] += (" Hướng phát triển là tìm thêm nhiều bộ dữ liệu, nhất là lỗi thật từ nhiều dự án, "
-                          "để chạy các phương pháp trên quy mô lớn hơn. Nhóm chưa chạy thêm được vì chi phí gọi LLM lớn: "
-                          f"thực nghiệm hiện tại đã tương đương khoảng {bd._m('SpendTotalUsdLo')} USD theo giá API.")
+                          "để chạy các phương pháp trên quy mô lớn hơn. Nhóm đã dùng hết kinh phí tự túc: thực nghiệm hiện tại "
+                          f"đã tương đương khoảng {bd._m('SpendTotalUsdLo')} USD theo giá API. Nếu muốn chạy tiếp, nhóm kính mong "
+                          "thầy hỗ trợ xin trường cấp kinh phí.")
+    st = {g: _stratum(*k) for g, k in (("conf", ("repair_status", "repaired", "confirmed")),
+                                       ("unv", ("repair_status", "repaired", "unverified")),
+                                       ("unv_rev", ("repair_status", "reviewed", "unverified")),
+                                       ("only", ("dev_overlap", "repaired", "test_only")))}
+    d = lambda k: _p(abs(100 * float(st[k]["failloc_vs_semloc_d1"])))
+    out["theo_tang"] = (f"Theo yêu cầu riêng của thầy, nhóm chia tập test theo trạng thái nhãn và theo nhóm chương trình. Ở nhãn "
+                        f"được thực thi xác nhận, FailLoc dẫn SemLoc {d('conf')} điểm Acc@1. Ở nhãn chưa kiểm chứng, lợi thế "
+                        f"gần như bằng không, chỉ {d('unv')} điểm, vì cả hai phương pháp cùng trượt các nhãn nhiều khả năng sai. "
+                        f"Đọc cùng các chương trình đó trên nhãn rà soát, FailLoc lại dẫn {d('unv_rev')} điểm. Bỏ các chương "
+                        f"trình có chung khuôn mẫu với tập dev, FailLoc vẫn dẫn {d('only')} điểm. Nhóm duy nhất FailLoc thua là "
+                        "khi dòng lỗi chỉ lộ qua độ phủ, và khoảng tin cậy ở đó vẫn chứa không.")
+    out["phien_ban"] = (f"Tác giả đã ra SemLoc phiên bản hai, đánh giá trên bộ dữ liệu mới. Nhóm đối chiếu từng phát hiện. Ở v2, "
+                        f"chỉ dùng dòng ứng viên của LLM đã đạt {m('VerVTwoSemlocCandidateLinesAccOne')}% so với "
+                        f"{m('VerVTwoSemlocAccOne')}% của cả hệ thống, nghĩa là phần lớn độ chính xác vẫn đến từ dòng LLM đưa ra, "
+                        "nhưng nay cơ chế này được mô tả trong bài. Một lượt gọi nhận mọi đầu vào cũng ngang SemLoc, khớp với kết "
+                        "luận FailLoc của nhóm. Các số liệu khác không so trực tiếp được vì v2 dùng bộ dữ liệu khác.")
+    out["demo_bv"] = ("Nhóm tái tạo một kết quả chính ngay tại chỗ, không gọi LLM. Lệnh demo chấm lại xếp hạng của FailLoc và "
+                      "cho đúng Acc@1 44,0, 63,7 và 95,0 trên ba bộ nhãn như trong bài. Sau đó nó kiểm Mệnh đề 3.1 trên dữ liệu, "
+                      "rồi phát lại FailLoc từ bộ đệm cho năm chương trình và so với xếp hạng đã công bố. Nếu thầy muốn, nhóm "
+                      "chạy lệnh sinh lại toàn bộ 514 tệp kết quả, mất khoảng 2 phút.")
     return out if bd.DECK == "baove" else {k: out[k] for k in ("verify_bv", "that_bai_bv")}
 
 

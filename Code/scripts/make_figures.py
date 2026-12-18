@@ -169,7 +169,7 @@ def _tex_code(line: str, limit: int | None = 46) -> str:
 
 def sbfl_matrix_tex(ex: dict, row_mm: float = 4.4) -> str:
     """Coverage matrix of the SBFL-blind example: code lines × tests, a dot where the test runs the line, Ochiai per
-    line. Uses \\covdot, \\testhead{label}{pass?}, \\gtrow{y} defined in ../Paper/vi/figures/sbfl-mu.tex."""
+    line. Uses \\covdot, \\testhead{label}{pass?}, \\gtrow{y} defined in ../Report/figures/sbfl-mu.tex."""
     import math
     tests = ex["tests"]
     n_fail = sum(not t["passed"] for t in tests)

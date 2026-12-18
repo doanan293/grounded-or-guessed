@@ -1,0 +1,28 @@
+\begin{tabular}{lrrrrrll}
+\toprule
+ & & \multicolumn{2}{c}{SemLoc} & \multicolumn{2}{c}{FailLoc} & \multicolumn{2}{c}{$\Delta$ FailLoc $-$ SemLoc} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Stratum & $n$ & Acc@1 & Acc@3 & Acc@1 & Acc@3 & Acc@1 & Acc@3 \\
+\midrule
+\multicolumn{8}{l}{\textit{Repaired labels, by repair status} (heterogeneity $p_\mathrm{Holm}$: Acc@1 0.009, Acc@3 1.000)} \\
+\quad Confirmed by execution & 59 & 65.0 & 84.2 & 89.3 & 98.3 & +24.3{\scriptsize\,[14.6, 34.5]} & +14.1{\scriptsize\,[7.0, 22.0]} \\
+\quad Moved by execution & 42 & 68.2 & 80.2 & 80.2 & 97.6 & +11.9{\scriptsize\,[3.5, 24.5]} & +17.5{\scriptsize\,[7.3, 32.4]} \\
+\quad Unverified & 89 & 39.7 & 68.5 & 40.1 & 82.8 & +0.4{\scriptsize\,[-6.6, 7.6]} & +14.2{\scriptsize\,[4.9, 23.5]} \\
+\multicolumn{8}{l}{\textit{Same programs, reviewed labels} (heterogeneity $p_\mathrm{Holm}$: Acc@1 1.000, Acc@3 1.000)} \\
+\quad Confirmed by execution & 59 & 80.8 & 89.3 & 97.7 & 100.0 & +17.0{\scriptsize\,[8.6, 26.0]} & +10.7{\scriptsize\,[4.5, 17.8]} \\
+\quad Moved by execution & 42 & 77.8 & 91.3 & 92.1 & 100.0 & +14.3{\scriptsize\,[4.9, 27.8]} & +8.7{\scriptsize\,[2.3, 18.6]} \\
+\quad Unverified & 89 & 86.9 & 90.6 & 95.9 & 99.2 & +9.0{\scriptsize\,[2.1, 17.0]} & +8.6{\scriptsize\,[2.8, 16.0]} \\
+\multicolumn{8}{l}{\textit{Reviewed labels, by source of the label} (heterogeneity $p_\mathrm{Holm}$: Acc@1 1.000, Acc@3 1.000)} \\
+\quad Original kept (LLM pre-review) & 82 & 80.1 & 88.6 & 93.9 & 99.2 & +13.8{\scriptsize\,[5.3, 22.8]} & +10.6{\scriptsize\,[3.9, 18.1]} \\
+\quad Either line (LLM pre-review) & 25 & 100.0 & 100.0 & 100.0 & 100.0 & +0.0{\scriptsize\,[0.0, 0.0]} & +0.0{\scriptsize\,[0.0, 0.0]} \\
+\quad Team review & 88 & 81.1 & 87.9 & 96.2 & 100.0 & +15.2{\scriptsize\,[8.4, 23.6]} & +12.1{\scriptsize\,[6.4, 19.4]} \\
+\quad Execution override & 5 & 80.0 & 100.0 & 100.0 & 100.0 & +20.0{\scriptsize\,[0.0, 60.0]} & +0.0{\scriptsize\,[0.0, 0.0]} \\
+\multicolumn{8}{l}{\textit{Repaired labels, by program length} (heterogeneity $p_\mathrm{Holm}$: Acc@1 1.000, Acc@3 1.000)} \\
+\quad Short third & 63 & 54.0 & 75.1 & 59.3 & 97.4 & +5.3{\scriptsize\,[-3.0, 14.5]} & +22.2{\scriptsize\,[12.1, 33.3]} \\
+\quad Middle third & 58 & 59.8 & 76.4 & 67.2 & 94.2 & +7.5{\scriptsize\,[2.2, 14.3]} & +17.8{\scriptsize\,[8.0, 28.3]} \\
+\quad Long third & 69 & 48.8 & 76.3 & 66.2 & 82.1 & +17.4{\scriptsize\,[8.4, 27.5]} & +5.8{\scriptsize\,[-0.9, 13.3]} \\
+\multicolumn{8}{l}{\textit{Repaired labels, by template family} (heterogeneity $p_\mathrm{Holm}$: Acc@1 1.000, Acc@3 1.000)} \\
+\quad Own template & 135 & 53.1 & 74.8 & 64.7 & 89.4 & +11.6{\scriptsize\,[5.9, 17.5]} & +14.6{\scriptsize\,[8.4, 21.0]} \\
+\quad Shared template & 55 & 55.8 & 78.8 & 63.0 & 94.5 & +7.3{\scriptsize\,[-0.0, 20.2]} & +15.8{\scriptsize\,[5.1, 28.3]} \\
+\bottomrule
+\end{tabular}

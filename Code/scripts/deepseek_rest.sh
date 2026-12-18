@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# DeepSeek V4.1 Flash, rest of the set on subset50 through SandBase's free model: FailLoc with per-line coverage x3,
+# DeepSeek V4.1 Flash, rest of the set on subset50 : FailLoc with per-line coverage x3,
 # then SemLoc x3 (same configs as the other models in scripts/rerun_failloc_errors.sh). Waits for the FailLoc script.
 # Answers not served by a deepseek model are refused. Rerun to resume; retries every 5 min, gives up after 96 h.
 #   setsid nohup bash scripts/deepseek_rest.sh > runs/deepseek_rest.log 2>&1 < /dev/null &
 cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
 export PYTHONPATH=src FLX_REQUIRE_SERVED=deepseek FLX_LLM_MAX_RETRIES=2 \
-       FLX_LLM_BASE_URL="$SANDBASE_BASE_URL" FLX_LLM_API_KEY="$SANDBASE_API_KEY" WORKERS=3
-M=$SANDBASE_DEEPSEEK_MODEL
+       FLX_LLM_BASE_URL="$DEEPSEEK_B_BASE_URL" FLX_LLM_API_KEY="$DEEPSEEK_B_API_KEY" WORKERS=3
+M=$DEEPSEEK_B_MODEL
 deadline=$(( $(date +%s) + 96 * 3600 ))
 while pgrep -f "[d]eepseek_any_source.sh" >/dev/null; do sleep 60; done
 again() { until "$@"; do

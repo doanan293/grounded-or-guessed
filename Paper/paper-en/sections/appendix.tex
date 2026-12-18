@@ -1,4 +1,3 @@
-\appendix
 \section{Tolerant scoring}
 \label{app:tolerant}
 We measure two tolerant variants: \emph{strict} accepts the header and the first line of its body; the \emph{upper
@@ -8,3 +7,217 @@ bound), and the single prompt's (with coverage) from \TolLlmCoverageAccOneExact\
 \TolLlmCoverageAccOneGuardStrict\%--\TolLlmCoverageAccOneGuardOrBody\%; it stays ahead of SemLoc under every
 variant.
 These variants were chosen after reading the failure cases and serve only as a robustness check; the main results use exact lines.
+
+\section{Results by label status and program group}
+\label{app:strata}
+\begin{table}[h]
+\centering
+\caption{FailLoc against SemLoc by label-validation status and by program group (test split, Gemini~3.8 Flash, mean of
+three repeats; $\Delta$ in points with template-cluster bootstrap CIs). Heterogeneity: permutation test of the
+between-group sum of squares, Holm-adjusted over all tests in \texttt{Code/data/strata\_heterogeneity.csv}.}
+\label{tab:strata}
+\resizebox{\textwidth}{!}{\input{../generated/rq_strata}}
+\end{table}
+
+\section{SemLoc versions}
+\label{app:versions}
+Our numbers concern the first version of SemLoc's paper (arXiv v1, 31 March 2026) and its artifact at commit
+\texttt{c1db564} (2 April 2026; still the head of the public repository on 17 December 2026). The second version (arXiv
+v2, 27 October 2026) evaluates on new data (809 real bugs from 750 projects, and QuixBugs) and drops SemFault-250 and
+BugsInPy. Table~\ref{tab:versions} lists which of our findings carry over. The comparison follows v2's paper; rerunning v2
+needs new LLM calls, which are left to future work.
+
+\begin{table}[h]
+\centering
+\caption{Our findings on SemLoc v1 and what SemLoc v2 reports}
+\label{tab:versions}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+Finding on v1 (paper, artifact, logs) & v2 & Status \\
+\midrule
+A +\ConstPriorWeight{} bonus ranks the LLM's line first in every program; the method section does not describe it &
+No ``prior''; a three-tier ranking, stated in the method: verified lines, then the LLM's candidate lines, then constraint
+evidence. Candidate lines alone: \VerVTwoSemlocCandidateLinesAccOne/\VerVTwoSemlocCandidateLinesAccThree/\VerVTwoSemlocCandidateLinesAccFive{} vs.\ \VerVTwoSemlocAccOne/\VerVTwoSemlocAccThree/\VerVTwoSemlocAccFive{} for SemLoc (Acc@1/3/5) &
+Mechanism kept and now described; most accuracy still comes from the LLM's lines \\
+Counterfactual step changes no ranking, \CostCfSharePct\% of calls & Acc@1 \VerVTwoSemlocNoCfAccOne{} $\to$ \VerVTwoSemlocAccOne{} with it; v1 reported +\VerVOneSemlocCfGainAccOne{} points &
+Agrees: small effect \\
+Paper states worst-case ties; code breaks ties by line order & States worst rank within a tie group &
+Not rerun on v2 \\
+Delta debugging \RqOneDdAuthorAllAccOne\% only under first-rank scoring, \RqOneDdFairAllAccOne\% fair & \VerVTwoDeltaDebuggingAccOne/\VerVTwoDeltaDebuggingAccThree/\VerVTwoDeltaDebuggingAccFive & Scoring appears fixed \\
+One prompt with the failing tests beats SemLoc at Acc@1 & A single call with all SemLoc inputs: \VerVTwoSemlocNoSemanticIndexingAccOne{} vs.\ \VerVTwoSemlocAccOne{} Acc@1,
+not significant for any model & Agrees, on other data and models \\
+112/250 SemFault-250 labels move under review & SemFault-250 not used & Not applicable \\
+Two defects in the BugsInPy runner & BugsInPy not used & Not applicable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Methodological stance}
+\label{app:stance}
+
+The study follows critical rationalism: every hypothesis and contribution was
+written with a refutation condition before the test split was run (the tolerant metric of Appendix~\ref{app:tolerant} was chosen afterwards)~\cite{popper1959logic}, and refuted ones (coverage
+helps; verification, voting and static analysis close the gap) are reported as results. A headline accuracy is a weak
+test of grounding, since it stays high when grounding is absent~\cite{mayo2018statistical}; ablation, per-program
+Shapley decomposition, renaming and execution-checked labels are tests that could have failed. A multi-step pipeline must
+beat the simplest practice that does the same job~\cite{fu2017easy}. Accuracy measures localization only if labels, the
+denominator and tie handling are valid~\cite{shadish2002experimental}, so we treat the benchmark itself as a hypothesis.
+In ACM's terms~\cite{acm2020badging}, RQ1 is a reproduction (a different team, the authors' own artifact and logs),
+RQ2--RQ4 keep the artifact but change the model and the labels, and RQ5 moves toward replication (real bugs, renamed
+code, six models); intervals
+resample programs by template cluster~\cite{arcuri2011practical}.
+
+\section{Proofs of Proposition~\ref{prop:dominance} and Corollary~\ref{cor:split}}\label{app:proofs}
+\emph{Proposition~\ref{prop:dominance}.} SemLoc gives each line the largest weighted score of the constraints anchored at
+it: $\sigma(s)=\max_c \mathrm{Ochiai}(c)\,w(c)\,\pi(c,s)$, with granularity weight $w(c)\le1$ and proximity factor
+$\pi\le1$ (one at the anchor, less on its neighbours) (code: \texttt{spectrum.attribute\_to\_statements}). Ochiai $=e_f/\sqrt{(e_f+n_f)(e_f+e_p)}\le1$
+since $e_f\le e_f+n_f$ and $e_f\le e_f+e_p$. So $0\le\sigma(s)\le1$. The released score is $c(s)=\sigma(s)+\beta\,\mathbb
+1[s=g]$, hence $c(g)\ge\beta>1\ge c(s)$ for every $s\ne g$, which is (i); no tie rule is involved. Removing $g$ leaves the
+other lines in their order by $\sigma$, so the rank of $f\ne g$ is one plus its rank by $\sigma$ among lines other than
+$g$, which is (ii). \qed
+
+\emph{Corollary~\ref{cor:split}.} Fix a program and write $v$ for its 0/1 hit at Acc@1. By (i), $v(\{g,s\})=\mathbb
+1[f=g]=v(\{g\})$, and $v(\emptyset)=0$ because no line is scored. The two-player Shapley formula gives
+$\phi_s=\tfrac12\bigl(v(\{s\})-v(\emptyset)\bigr)+\tfrac12\bigl(v(\{g,s\})-v(\{g\})\bigr)=\tfrac12 v(\{s\})$, and efficiency
+gives $\phi_g$. Acc@1 is the mean over programs and the Shapley value is linear in $v$, so the identity carries to the
+aggregate. On our runs $2\phi_s$ equals the no-bonus Acc@1 to rounding: $2\times\DecSemlocOriginalAllAccOnePhiSpectrum$ vs
+\RqTwoOriginalAllSemlocNoPriorAccOneMean\% (original) and $2\times\DecSemlocRepairedAllAccOnePhiSpectrum$ vs
+\RqTwoRepairedAllSemlocNoPriorAccOneMean\% (repaired). \qed
+
+\emph{Cost.} Exact Shapley over $n$ signals ranks each program $2^n$ times ($n\le4$, so at most 16 rankings of $L$ lines,
+$O(2^nL\log L)$); the cluster bootstrap then resamples per-program values, $O(B\,|\mathcal P|)$ for $B$ draws.
+
+\section{Comparison with the closest LLM-based localization work}\label{app:relcmp}
+\begin{table}[h]
+\centering
+\caption{LLM-based fault localization work: unit, input signals, whether signal contributions are separated, repeats,
+and whether labels are checked.}
+\label{tab:relcmp}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+Work & Unit & Input signals & Contributions separated & Repeats & Labels \\
+\midrule
+AutoFL~\cite{kang2024autofl} & method & failing tests, code via tool calls & no & five, merged inside the method & as given \\
+FlexFL~\cite{xu2025flexfl} & method & other localizers' output, tests, bug report & yes (drop one input) & one, no variance & as given \\
+FuseFL~\cite{widyasari2024fusefl} & line & SBFL output, test results, code description & yes (input combinations) & one; Wilcoxon across bugs & rewrites fixes to locate the line \\
+Wu et al.~\cite{wu2023llmfl} & function, class & code, error log & yes (with/without log) & five, with variance & as given, filtered \\
+LLMAO~\cite{yang2024llmao} & line & code only, no tests & not applicable & 10-fold cross-validation & from diffs, noise acknowledged \\
+FaR-Loc~\cite{shi2025farloc} & method & failing test, stack trace, covered methods & yes (drop one component) & one, no variance & filters non-method faults \\
+SemLoc~\cite{yang2026semloc} & line & LLM-written constraints, test runs, own guessed line & guess not separated & one per configuration & self-made, unchecked \\
+This work & line & failing test names and errors; coverage & yes (ablations, Shapley) & three, cluster-bootstrap CIs & checked by execution and blind review \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Additional tables and figures}
+\label{app:extra}
+
+\begin{table}[!t]
+\caption{FailLoc with and without each failing test's name and first error line (repaired labels on SemFault-250 test
+split, three runs).}
+\label{tab:inputs}
+\centering
+\resizebox{\columnwidth}{!}{\input{../generated/rq_inputs}}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../generated/pareto.pdf}
+\caption{Cost vs.\ Acc@3 on the same subset (\ParetoSemlocGeminiThreeEightFlashN{} programs, repaired labels); lines join
+the two methods of one model.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Static analysis on the 250 programs (reviewed labels)}
+\label{tab:static}
+\resizebox{\columnwidth}{!}{\input{../generated/rq_static}}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Additions compared with the method they extend: $\Delta$ in points (test rows: three repeats with
+\ConstCiLevel\% cluster-bootstrap CIs on the test split; FailLoc+MinFix is FailLoc+Verify with knobs selected on the dev split)}
+\label{tab:addons}
+\resizebox{0.85\textwidth}{!}{\input{../generated/rq_addons}}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{RQ5b: original vs.\ identifier-renamed programs (repaired labels, three paired repeats)}
+\label{tab:ren}
+\resizebox{0.8\textwidth}{!}{\input{../generated/rq3_renamed}}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{RQ5c: six models on the same subset (repaired labels, three repeats; CIs of the paired differences in the text)}
+\label{tab:fam}
+\resizebox{\columnwidth}{!}{\input{../generated/rq3_families}}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Per-program outcome categories (repaired labels, majority over three repeats); first match wins}
+\label{tab:fail}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Category & Definition & Programs \\
+\midrule
+gt\_suspect & unverified label, every method misses top-3 & \FailGtSuspectN \\
+guess\_right & the LLM's guess is a ground-truth line & \FailGuessRightN \\
+prior\_hurts & spectrum ranks the fault first, the bonus lifts a wrong guess above it & \FailPriorHurtsN \\
+rescued\_by\_spectrum & wrong guess, fault still in SemLoc's top-3 & \FailRescuedBySpectrumN \\
+coverage\_only\_wins & SemLoc misses top-3, the single prompt (with coverage) hits it & \FailCoverageOnlyWinsN \\
+all\_miss & everything else & \FailAllMissN \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{RQ5a: 31 youtube-dl bugs (BugsInPy), three repeats}
+\label{tab:bip}
+\resizebox{0.8\textwidth}{!}{\input{../generated/rq3_bugsinpy}}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Published configurations under the authors' and fair scoring (released logs, 250 programs)}
+\label{tab:rq1}
+\resizebox{\columnwidth}{!}{\input{../generated/rq1_audit}}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../generated/fig_improvement.pdf}
+\caption{FailLoc against SemLoc on the same programs and model: three label sets (test split) and real BugsInPy bugs.}
+\label{fig:improvement}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../generated/fig_ablation.pdf}
+\caption{Prompt ablation (test split, three runs): change when failing tests are added (LLM-Direct to FailLoc) and when per-line coverage is added (FailLoc to FailLoc+Cov), with \ConstCiLevel\% bootstrap intervals, on the three label sets.}
+\label{fig:ablation}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Original vs.\ reviewed labels (all 250 programs)}
+\label{tab:labaud}
+\scriptsize
+\input{../generated/rq_label_audit}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Shapley split of SemLoc's accuracy (our runs, three repeats; template-cluster CIs). Upper block: the game whose
+total is SemLoc as released; lower block: all four signals (a different system).}
+\label{tab:dec}
+\resizebox{\columnwidth}{!}{\input{../generated/rq_decomposition_ours}}
+\end{table}

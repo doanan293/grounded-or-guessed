@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Put the finished error-message reruns in place and rebuild tables/figures, with no LLM calls (2/12/2026).
-# Propose-and-verify is NOT rerun (Antigravity access was disabled): its dev (r1-3) and test (r4-6) runs and
+# Propose-and-verify is NOT rerun (no Gemini quota left): its dev (r1-3) and test (r4-6) runs and
 # rankings stay the names-only ones; the partial new PAV runs are moved to runs/pav_partial_errors/.
 set -eu
 cd "$(dirname "$0")/.."

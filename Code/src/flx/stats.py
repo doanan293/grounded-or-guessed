@@ -79,3 +79,47 @@ def paired_diff_ci(a: list[dict], b: list[dict], programs: list[str], clusters: 
     lo, hi = cluster_bootstrap_ci(diff, clusters if clusters is not None else {p: i for i, p in enumerate(programs)},
                                   n=k_boot, seed=seed)
     return round(delta, 4), round(lo, 4), round(hi, 4)
+
+
+def heterogeneity_perm(per_program: dict[str, float], groups: dict[str, str], clusters: dict | None,
+                       n_perm: int = 9999, seed: int = 20261217) -> tuple[float, float, str, float]:
+    """Does the mean of a per-program quantity (e.g. a paired difference) differ between groups?
+
+    Statistic Q = Σ_g n_g (mean_g − mean)² (the between-group sum of squares). Null distribution: group labels
+    permuted. When every template cluster lies in one group, whole clusters are permuted (structurally similar
+    programs move together); otherwise labels are permuted over programs. Returns (Q, p, mode, resolution) where
+    p = (1 + #{Q* ≥ Q}) / (1 + n_perm) and resolution = 1 / (1 + n_perm) is the smallest attainable p-value."""
+    import numpy as np
+    progs = sorted(per_program)
+    vals = np.array([per_program[p] for p in progs])
+    names = sorted({groups[p] for p in progs})
+    g = np.array([names.index(groups[p]) for p in progs])
+
+    def q_of(lab):
+        tot = vals.mean()
+        return float(sum((lab == k).sum() * (vals[lab == k].mean() - tot) ** 2 for k in range(len(names)) if (lab == k).any()))
+
+    q = q_of(g)
+    rng = np.random.default_rng(seed)
+    mode = "program"
+    if clusters is not None:
+        cl = [clusters.get(p, ("solo", p)) for p in progs]
+        by: dict = {}
+        for i, c in enumerate(cl):
+            by.setdefault(c, []).append(i)
+        if all(len({g[i] for i in idx}) == 1 for idx in by.values()):
+            mode = "cluster"
+            blocks = list(by.values())
+            block_lab = np.array([g[idx[0]] for idx in blocks])
+    count = 0
+    for _ in range(n_perm):
+        if mode == "cluster":
+            perm = rng.permutation(block_lab)
+            lab = np.empty_like(g)
+            for idx, k in zip(blocks, perm):
+                lab[idx] = k
+        else:
+            lab = rng.permutation(g)
+        count += q_of(lab) >= q - 1e-12
+    res = 1 / (1 + n_perm)
+    return round(q, 6), (1 + count) / (1 + n_perm), mode, res

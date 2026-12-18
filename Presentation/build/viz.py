@@ -452,17 +452,31 @@ def small_multiples(gid, x, y, labels: list[tuple], panels: list[tuple], label_w
 
 
 def grouped_bars(gid, x, y, w, groups: list[tuple], label_w=190, sub_w=110, bar_h=14, gap=4, group_gap=12,
-                 vmax=100.0, size=12) -> str:
+                 vmax=100.0, size=12, legend: list[tuple] | None = None, legend_note: str = "",
+                 chip_head: str = "") -> str:
     """Groups of thin bars: (group label, [(sub label, v1, v3 | None, colour)], chip text | None).
-    The chip (e.g. a difference) sits at the right edge, level with the group."""
+    The chip (e.g. a difference) sits at the right edge, level with the group. With `legend` ([(text, colour)]) one
+    key is drawn above the bars instead of repeating the sub labels in every group (pass sub_w=0); `legend_note` follows
+    the key in grey, `chip_head` labels the chip column."""
     body, cy = [], y
     span = w - label_w - sub_w - 150
+    if legend or chip_head:
+        lx = x + label_w + sub_w
+        for text, c in legend or []:
+            body += [_r(lx, cy + 2, 12, 12, c, rx=2), _t(lx + 17, cy + 12, text, size=12)]
+            lx += 17 + text_w(text, 12) + 18
+        if legend_note:
+            body.append(_t(lx, cy + 12, legend_note, size=12, fill=MUTED))
+        if chip_head:
+            body.append(_t(x + w - 45, cy + 12, chip_head, size=12, fill=MUTED, anchor="middle"))
+        cy += 28
     for glab, bars_, chip in groups:
         gh = len(bars_) * (bar_h + gap) - gap
         body.append(_t(x + label_w - 14, cy + gh / 2 + 5, glab, size=14, weight="bold", anchor="end"))
         for k, (sl, v1, v3, c) in enumerate(bars_):
             by = cy + k * (bar_h + gap)
-            body.append(_t(x + label_w + sub_w - 8, by + bar_h * 0.5 + 4, sl, size=11, fill=MUTED, anchor="end"))
+            if sl and sub_w:
+                body.append(_t(x + label_w + sub_w - 8, by + bar_h * 0.5 + 4, sl, size=11, fill=MUTED, anchor="end"))
             body += _bullet(x + label_w + sub_w, by, span, bar_h, v1, v3, c, vmax, size, bold=(c == ORANGE))
         if chip:
             body += [_r(x + w - 84, cy + gh / 2 - 12, 78, 24, CREAM, stroke=ORANGE, rx=12, sw=1.2),

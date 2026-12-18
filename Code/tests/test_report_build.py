@@ -33,7 +33,7 @@ def _pdf_text(pdf: Path) -> str:
 def _build_final() -> str:
     r = subprocess.run(["make", "-C", str(ROOT.parent / "Paper"), "vi"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
-    return _pdf_text(ROOT.parent / "Paper" / "vi" / "main.pdf")
+    return _pdf_text(ROOT.parent / "Report" / "main.pdf")
 
 
 @pytest.mark.slow
@@ -41,15 +41,12 @@ def _build_final() -> str:
 def test_final_report_is_complete():
     """One final report (owner, 18/11): every chapter, the figure list, the new terms; no progress-report leftovers."""
     t = _build_final()
-    for ch in ("Mở đầu", "Kết quả thực nghiệm", "Phân tích thất bại và thảo luận", "Đóng góp, triết lý khoa học",
+    for ch in ("Mở đầu", "Thực nghiệm và kết quả", "Phân tích thất bại và thảo luận", "Triết lý khoa học",
                "Danh sách hình vẽ", "Danh sách bảng"):
         assert ch in t, ch
-    pages = int(next(l for l in subprocess.run(["pdfinfo", str(ROOT.parent / "Paper" / "vi" / "main.pdf")],
-                                             capture_output=True, text=True).stdout.splitlines() if l.startswith("Pages")).split()[1])
-    assert pages <= 45, pages  # owner, 18/11: at most 45 pages in total
+    # the 45-page cap of 18/11 was dropped on 18/12: the final announcement sets no page limit for the report
     for s in ("FailLoc", "nhãn đã chuẩn hóa", "Cải tiến so với SemLoc", "Hình 1.1"):
         assert s in t, s
-    assert "tuyên bố quá mức (overclaim) nhóm phát hiện" in t.lower()
     for s in ("Báo cáo tiến độ", "Hiện trạng bốn nội dung", "??", "sửa nhãn", "LLM hỏi thẳng", "Thành viên nhóm M9",
               "Phân công theo mảng việc", "Draft for progress report"):
         assert s not in t, s

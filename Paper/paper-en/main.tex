@@ -1,30 +1,45 @@
-% English paper (arXiv) — build: make -C Paper paper
-\documentclass[conference]{IEEEtran}
+% The English paper, TMLR template. One source, two builds:
+%   make -C Paper paper        named preprint (course submission, arXiv)  -> paper-en/main.pdf, Paper/paper.pdf
+%   make -C Paper paper-anon   anonymous submission (OpenReview)          -> paper-en/main-anon.pdf
+% The anonymous build defines \anonbuild before this file is read; text that identifies the authors is wrapped
+% in \ifanon ... \else ... \fi.
+\documentclass[10pt]{article}
+\newif\ifanon
+\ifdefined\anonbuild\anontrue\usepackage{tmlr}\else\usepackage[preprint]{tmlr}\fi
 \usepackage[T1,T5]{fontenc}   % T5: Vietnamese diacritics in author names (vntex)
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx,booktabs,amsmath,amssymb,xcolor,tabularx,multirow,listings}
+\usepackage{amsthm}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[htt]{hyphenat}
 \usepackage[section]{placeins}  % floats stay in the section that cites them
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,frame=single,breaklines=true}
 \usepackage[hidelinks]{hyperref}
+\usepackage{url}
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
-% Phiên bản: lan1 (báo cáo lần 1, 18–19/11) < lan2 (lần 2, 25–26/11) < full (bài nộp).
 \input{../generated/numbers}
-
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
-\begin{document}
+
 \title{Grounded or Guessed: A Reproducibility Study\\ of LLM-Based Semantic Fault Localization}
-\author{\IEEEauthorblockN{Doan Van An, Ta Cong Nam, Nguyen Hoang Hai, Do Xuan Trang,\\
-Hoang Trung Kien, Mai Van Tung, Nguyen Duc Tung, Huynh Quyet Thang}
-\IEEEauthorblockA{School of Information and Communication Technology\\ Hanoi University of Science and Technology,
-Hanoi, Vietnam}}
+\ifanon
+\author{\name Anonymous authors \email anonymous@example.org \\
+      \addr Anonymous institution}
+\else
+\author{\name Doan Van An, Ta Cong Nam, Nguyen Hoang Hai, Do Xuan Trang, Hoang Trung Kien, \\
+      \name Mai Van Tung, Nguyen Duc Tung, Huynh Quyet Thang \\
+      \addr School of Information and Communication Technology,\\
+      Hanoi University of Science and Technology, Hanoi, Vietnam}
+\fi
+\def\month{12}
+\def\year{2026}
+
+\begin{document}
 \maketitle
 
-
 \input{sections/abstract}
-
 \input{sections/introduction}
 \input{sections/related}
 \input{sections/background}
@@ -32,8 +47,13 @@ Hanoi, Vietnam}}
 \input{sections/evaluation}
 \input{sections/discussion}
 \input{sections/conclusion}
+\input{broader}
 
-\input{sections/appendix}
-\bibliographystyle{IEEEtran}
 \bibliography{../references}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{sections/appendix}
+
+\input{sections/availability}
 \end{document}

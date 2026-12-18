@@ -1,0 +1,252 @@
+\chapter{Cơ sở lý thuyết và nghiên cứu liên quan}
+\label{chap:co-so}
+
+\section{Định vị lỗi dựa trên phổ độ phủ và lỗi ngữ nghĩa}
+\label{sec:sbfl}
+
+SBFL gán cho mỗi dòng $s$ một điểm nghi ngờ tính từ ma trận độ phủ (kiểm thử $\times$ dòng). Với $e_f(s)$, $e_p(s)$
+là số kiểm thử thất bại, thành công chạy qua $s$ và $n_f(s)$ là số kiểm thử thất bại không chạy qua $s$, công thức
+Ochiai~\cite{abreu2009} dùng trong tiểu luận là
+\begin{equation} \mathrm{Ochiai}(s) = \frac{e_f}{\sqrt{(e_f+n_f)\,(e_f+e_p)}}. \label{eq:ochiai} \end{equation}
+Các dòng được xếp giảm dần theo điểm; dòng không kiểm thử thất bại nào chạy qua ($e_f = 0$) không được xếp hạng.
+
+\textbf{Chỉ số đánh giá.} Hạng của lỗi là hạng tốt nhất của một dòng lỗi chuẩn, và
+\begin{equation} \mathrm{Acc@}k = \frac{1}{|\mathcal{P}|} \sum_{p \in \mathcal{P}} \mathbb{1}\!\left[\,\mathrm{rank}_p \le k\,\right], \label{eq:acck} \end{equation}
+trong đó $\mathcal{P}$ là tập chương trình \emph{cố định}: chương trình mà công cụ không chạy được vẫn nằm trong mẫu số
+và tính là trượt. Khi nhiều dòng cùng điểm, tiểu luận dùng \emph{hạng trung bình} của nhóm hòa theo khuyến
+nghị~\cite{pearson2017,desouza2016}; cách chấm của tác giả SemLoc lấy vị trí đầu. Chỉ số chính chấm khớp đúng dòng;
+\emph{Acc@1 nới lỏng} chấp nhận thêm dòng kề khi hai dòng là đầu một câu lệnh ghép và câu lệnh nó bảo vệ
+(Chương~\ref{chap:ket-qua}).
+
+\label{sec:loi-ngu-nghia}%
+Lỗi ngữ nghĩa làm chương trình tính sai giá trị trong khi vẫn chạy qua cùng các câu lệnh như khi đúng. Khi cả
+kiểm thử thành công và thất bại đều chạy qua dòng lỗi, $e_p(s) > 0$ kéo điểm Ochiai của dòng lỗi xuống ngang các dòng
+xung quanh và SBFL gần như đoán mò trong phạm vi hàm (Hình~\ref{fig:sbfl-mu}). Tiểu luận gán nhãn loại lỗi tự động theo độ phủ của dòng lỗi chuẩn:
+\emph{lỗi ngữ nghĩa} khi dòng lỗi được ít nhất một kiểm thử thất bại và một kiểm thử thành công chạy qua;
+\emph{lộ qua độ phủ} khi chỉ kiểm thử thất bại chạy tới; \emph{không thực thi} khi không kiểm thử thất bại nào chạy tới
+(thường do nhãn đặt sai hoặc ở dòng trống). Nhãn được tính lại theo bộ dòng lỗi chuẩn đang dùng.
+
+\begin{figure}[H]
+\centering
+\input{figures/sbfl-mu}
+\caption{SBFL không phân biệt được dòng lỗi của một lỗi ngữ nghĩa (\texttt{votes\_apportion}, SemFault-250, tập test). Mỗi cột là một kiểm thử, chấm là kiểm thử chạy qua dòng. Kiểm thử thất bại và thành công chạy qua cùng các dòng nên mọi dòng có cùng điểm Ochiai; dòng tô màu là dòng lỗi (nhãn đã chuẩn hóa)}
+\label{fig:sbfl-mu}
+\end{figure}
+
+\label{sec:tinh-dong}%
+Phân tích tĩnh (ruff, pyrefly) chỉ biết mã \emph{được viết} thế nào, không biết mã \emph{được mong đợi} làm gì: viết
+\texttt{>} thay cho \texttt{>=} vẫn hợp lệ về cú pháp và kiểu. Với lỗi ngữ nghĩa, chỉ kiểm thử chứa ý định của lập
+trình viên, nên định vị lỗi thuộc về phân tích động và phân tích tĩnh chỉ làm mốc so sánh.
+
+\section{SemLoc: phổ vi phạm ràng buộc ngữ nghĩa}
+\label{sec:semloc}
+
+SemLoc~\cite{yang2026semloc} (Hình~\ref{fig:semloc}) cho LLM viết các ràng buộc ngữ nghĩa, chèn mỗi ràng buộc vào
+chương trình thành một lệnh kiểm tra và chạy bộ kiểm thử để có ma trận ``ràng buộc $\times$ kiểm thử''; áp
+công thức~\eqref{eq:ochiai} lên ma trận này cho điểm của từng ràng buộc. Điểm này được nhân với hệ số theo loại vị trí (gắn vào đúng một dòng: \ConstRegionWeightLine; cuối nhánh
+\texttt{if}: \ConstRegionWeightAfterBranch; cuối vòng lặp: \ConstRegionWeightLoopTail; mọi lệnh \texttt{return}:
+\ConstRegionWeightAnyReturn), và điểm của một dòng là giá trị lớn nhất trong các ràng buộc gắn với nó. Bước kiểm chứng
+phản thực tế loại ràng buộc bị vi phạm cả trong kiểm thử thành công, rồi cho LLM vá thử tại dòng của từng ràng buộc còn
+lại và chạy lại kiểm thử.
+
+\begin{figure}[H]
+\centering
+{\setstretch{1}%
+\begin{tikzpicture}[node distance=4mm and 6mm, font=\small, arr/.style={-{Stealth[length=2mm]}},
+  box/.style={draw, rounded corners, align=center, minimum height=11mm, text width=24mm, fill=blue!4},
+  ours/.style={draw=orange!80!black, dashed, rounded corners, align=center, minimum height=11mm, text width=30mm, font=\footnotesize, fill=orange!6}]
+\node[box] (a) {Chương trình\\+ kiểm thử}; \node[box, right=of a] (b) {LLM sinh\\ràng buộc};
+\node[box, right=of b] (c) {Chèn mã,\\chạy kiểm thử}; \node[box, right=of c] (d) {Phổ vi phạm\\(Ochiai)};
+\node[box, below=10mm of d] (e) {Kiểm chứng\\phản thực tế}; \node[box, left=of e] (f) {Xếp hạng\\dòng};
+\node[ours, left=of f] (g) {+\ConstPriorWeight{} điểm cho dòng LLM\\tự đoán (không có\\trong bài báo)};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+\draw[arr, dashed, orange!80!black] (b) -- (b |- g.north); \draw[arr, dashed, orange!80!black] (g) -- (f);
+\end{tikzpicture}}
+\caption{Quy trình của SemLoc (theo~\cite{yang2026semloc}); khung nét đứt là thành phần nhóm phát hiện trong mã nguồn}
+\label{fig:semloc}
+\end{figure}
+
+\textbf{Điểm thưởng cho dòng LLM tự đoán.} Mã nguồn công khai có một thành phần mà bài báo chỉ nêu trong bảng ablation (dòng ``Fault-line prior only'', Acc@1 \RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%) và không mô tả trong phần phương pháp: ngoài
+các ràng buộc, LLM còn trả về một dòng lỗi nó tự đoán (trường \texttt{fault\_line}), dòng này được cộng thêm
+\ConstPriorWeight{} điểm, lớn hơn điểm tối đa 1 của một ràng buộc. Vì vậy dòng LLM tự đoán \emph{luôn} đứng hạng 1, bất
+kể phổ vi phạm ra sao (Hình~\ref{fig:diem-thuong}). Chú thích trong chính mã nguồn kỳ vọng khác (``một ràng buộc
+vi phạm rõ ở dòng khác vẫn thắng''), nhưng không ràng buộc nào có điểm quá 1 nên không dòng nào khác đạt được
+\ConstPriorWeight{} điểm của dòng đoán. Câu hỏi ``grounded hay guessed'' xuất phát từ thành phần này.
+Hình~\ref{fig:semloc-blend} đi qua từng bước trên \texttt{blend\_orders}. Ở
+\texttt{votes\_apportion} (Hình~\ref{fig:sbfl-mu}), không ràng buộc nào LLM viết bị vi phạm, nên mọi điểm phổ bằng 0 và
+hạng 1 của SemLoc (dòng 26, không phải dòng lỗi) hoàn toàn do điểm thưởng.
+
+\begin{figure}[H]
+\centering
+\includegraphics{../Paper/generated/vi/fig_semloc_bonus.pdf}
+\caption{Điểm xếp hạng của SemLoc trên từng dòng của một chương trình (lượt chạy 1, Gemini 3.8 Flash). Xanh: điểm phổ vi phạm (tối đa 1); cam: điểm thưởng \ConstPriorWeight{} cho dòng LLM tự đoán. Dòng nhãn có điểm phổ cao nhất nhưng dòng đoán vẫn đứng hạng 1}
+\label{fig:diem-thuong}
+\end{figure}
+\begin{figure}[H]
+\centering
+\input{../Paper/generated/vi/fig_semloc_blend_orders}
+\caption{SemLoc trên \texttt{blend\_orders} (lượt chạy 1, Gemini 3.8 Flash; dòng tô màu là dòng lỗi theo nhãn đã chuẩn hóa). Trên: mã nguồn với các lệnh kiểm tra được chèn. Giữa: số kiểm thử thất bại và thành công vi phạm từng ràng buộc, kèm điểm Ochiai. Dưới: điểm xếp hạng của ba dòng đầu}
+\label{fig:semloc-blend}
+\end{figure}
+
+% nội dung 1 của thầy: tài liệu, từ khóa, nghiên cứu liên quan
+\section{Tổng quan tài liệu và khoảng trống nghiên cứu}
+\label{sec:tim-tai-lieu}\label{chap:tong-quan}
+
+Điểm xuất phát là ba bài giảng viên giao cho chương~10 ``Phát hiện lỗi và định vị lỗi''. Nhóm lần ngược tài liệu được trích dẫn và tìm xuôi
+nghiên cứu mới trên arXiv, OpenAlex (thay cho ACM DL và IEEE Xplore) và Google Scholar. Bảng~\ref{tab:tu-khoa} là bộ từ khóa song ngữ dùng để tìm và thống nhất thuật ngữ.
+
+\begin{table}[H]
+\centering
+\caption{Bộ từ khóa của đề tài}
+\label{tab:tu-khoa}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Tiếng Anh & Tiếng Việt \\
+\midrule
+fault localization & định vị lỗi \\
+spectrum-based fault localization (SBFL) & định vị lỗi dựa trên phổ độ phủ \\
+semantic fault & lỗi ngữ nghĩa \\
+semantic constraint / invariant & ràng buộc ngữ nghĩa / bất biến \\
+semantic violation spectrum & phổ vi phạm ràng buộc ngữ nghĩa \\
+counterfactual verification & kiểm chứng phản thực tế \\
+large language model (LLM) & mô hình ngôn ngữ lớn \\
+structured grounding & neo lập luận vào biểu diễn có cấu trúc \\
+program instrumentation & chèn mã kiểm tra vào chương trình \\
+reproducibility & tính tái hiện được \\
+data contamination / memorization & nhiễm dữ liệu huấn luyện / ghi nhớ \\
+omission fault & lỗi thiếu mã \\
+test-driven development (TDD) & phát triển hướng kiểm thử \\
+plausible patch / test overfitting & bản sửa hợp lệ bề ngoài / quá khớp kiểm thử \\
+label error (benchmark) & nhãn sai trong bộ dữ liệu \\
+static / dynamic analysis & phân tích tĩnh / phân tích động \\
+fault-line prior / LLM guess & điểm thưởng cho dòng LLM tự đoán \\
+tie-breaking & phá hòa \\
+Shapley attribution / ablation & phân rã Shapley / loại bỏ thành phần \\
+construct validity & tính hợp lệ cấu trúc \\
+test adequacy / weak oracle & độ đầy đủ của kiểm thử / bộ phán định yếu \\
+project-level fault localization & định vị lỗi cấp dự án \\
+semantic-preserving transformation & biến đổi giữ nguyên ngữ nghĩa \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\label{sec:nhat-ky-tim}%
+\textbf{Nhật ký tìm kiếm.} Bảng~\ref{tab:truy-van} ghi chuỗi truy vấn và số kết quả trên arXiv và OpenAlex, chạy lại
+bằng script ngày 08/12/2026 (\texttt{Code/scripts/lit\_search.py}); DBLP và Semantic Scholar chặn truy vấn tự động nên không
+được đếm. Với hai truy vấn về LLM (Q2, Q3), hai nguồn cho 583 bản ghi (156 trên arXiv, 427 trên OpenAlex), còn 402 bài
+sau khi bỏ trùng; sau khi sàng lọc theo tiêu đề và tóm tắt rồi đọc toàn văn, 12 trong 402 bài nằm trong danh mục tham khảo.
+Các tài liệu còn lại đến từ ba bài gốc (tìm ngược), các truy vấn Q1, Q4--Q6 và các bài giảng viên nêu tên. Tiêu chí chọn, loại
+và chi tiết ở \texttt{Reference/notes/search-log.md} trong kho mã.
+
+\begin{table}[H]
+\centering
+\caption{Chuỗi truy vấn và số kết quả trên arXiv và OpenAlex (08/12/2026)}
+\label{tab:truy-van}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+ & Truy vấn (tóm tắt; với OpenAlex: tiêu đề và tóm tắt) & arXiv & OpenAlex \\
+\midrule
+Q1 & \texttt{"fault localization"} & 359 & 6032 \\
+Q2 & \texttt{"fault localization" AND ("large language model" OR LLM OR LLMs)} & 122 & 327 \\
+Q3 & \texttt{"bug localization" AND ("large language model" OR LLM OR LLMs)} & 34 & 100 \\
+Q4 & \texttt{"fault localization" AND (benchmark OR label OR reproducibility OR reproduction)} & 112 & 798 \\
+Q5 & \texttt{"fault localization" AND semantic} & 46 & 213 \\
+Q6 & \texttt{"plausible patch" OR "patch overfitting" OR "test overfitting"} & 54 & 144 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\label{sec:ba-bai-bao}%
+\textbf{SemLoc}~\cite{yang2026semloc} nhắm vào lỗi ngữ nghĩa, nơi phổ độ phủ ``sụp''. Phương pháp (Mục~\ref{sec:semloc}) gồm bốn bước: tìm điểm
+neo (đầu hàm, định nghĩa -- sử dụng, biên vòng lặp, lệnh trả về); gọi LLM một lượt để sinh ràng buộc gắn với điểm neo; chèn
+ràng buộc, chạy kiểm thử và chấm ma trận ``ràng buộc $\times$ kiểm thử'' bằng Ochiai; vá thử một dòng để kiểm chứng phản
+thực tế. Trên SemFault-250 (250 chương trình Python một hàm, một lỗi) bài báo báo cáo Acc@1
+\RqOneSemlocClaudeTZeroEightAuthorAllAccOne\%, nhưng chỉ có kết quả cấp dòng cho bảy lỗi thật. Mã chấm điểm phá hòa theo
+thứ tự dòng, loại chương trình chạy lỗi khỏi mẫu số và chạy mỗi cấu hình một lần; đây là đầu vào của RQ1.
+
+\textbf{EffiHolmes}~\cite{yang2026effiholmes} định vị lỗi hiệu năng, loại lỗi không làm kiểm thử thất bại: chạy chương
+trình ở hai mức tải, coi hàm có chi phí tăng theo tải là điểm nóng và cho LLM lập luận trên đường gọi tới đó (140 vấn
+đề thật). Nhóm lấy từ bài này ý tưởng \emph{đối chiếu hai lần thực thi để lọc nhiễu} (nền của CovGate) và khuôn câu hỏi nghiên cứu.
+
+\textbf{Báo cáo sự cố kết hợp LLM}~\cite{medeiros2026crash} gom cụm vết ngăn xếp của hai hệ thống Java công nghiệp, xếp
+hạng phương thức đáng nghi rồi đưa vào prompt; trên 38 lỗi thật, cấu hình tốt nhất định vị được 27/38 lỗi. Nhóm lấy từ bài này hai ý: đưa
+bằng chứng đã khai thác vào prompt giúp LLM (nền của biến thể có độ phủ từng dòng), và đầu ra LLM cần được kiểm tra.
+
+\label{sec:khoang-trong}%
+Về định vị lỗi, Ochiai~\cite{abreu2009} là mốc SBFL chuẩn, với hai điểm yếu đánh giá đã biết là hòa điểm và lỗi thiếu
+mã~\cite{wong2016survey}; DStar~\cite{wong2014dstar} là công thức phổ mạnh hơn, còn Metallaxis~\cite{papadakis2015} và
+MUSE~\cite{moon2014} thay độ phủ bằng hành vi của đột biến. Gỡ lỗi chia đôi~\cite{zeller2002tse} và chuỗi nhân
+quả~\cite{zeller2002chains} là nền cho bước kiểm chứng phản thực tế của SemLoc; Daikon~\cite{ernst2007daikon} suy bất biến từ
+vết thực thi, còn SemLoc nhờ LLM viết chúng. AgentFL~\cite{qin2025agentfl} mở rộng định vị bằng LLM lên cấp dự án bằng
+nhiều tác tử. Defects4J~\cite{just2014}, BugsInPy~\cite{widyasari2020} và QuixBugs~\cite{lin2017quixbugs} là các bộ lỗi
+có kiểm thử kích hoạt; Sallou và cộng sự~\cite{sallou2024} nêu rủi ro tái hiện khi dùng LLM đóng trong kỹ nghệ phần mềm.
+Về thực tiễn, Parnin và Orso~\cite{parnin2011} chỉ ra giả định của gỡ lỗi tự động không khớp cách lập trình viên làm,
+Kochhar và cộng sự~\cite{kochhar2016} khảo sát kỳ vọng của người làm nghề, và khảo sát của
+JetBrains~\cite{jetbrains2025} cho thấy trợ lý AI đã phổ biến.
+
+Trong định vị lỗi bằng LLM, AutoFL~\cite{kang2024autofl} và FlexFL~\cite{xu2025flexfl} đưa bằng chứng thực thi vào prompt, Wu và cộng
+sự~\cite{wu2023llmfl} thấy nhật ký lỗi giúp LLM rõ rệt, còn Agentless~\cite{xia2024agentless} cho thấy quy trình đơn
+giản có thể thắng tác tử phức tạp. Gần nhất với biến thể có độ phủ của nhóm là FuseFL~\cite{widyasari2024fusefl}, đưa
+kết quả SBFL, kết quả kiểm thử và mô tả ý định của mã vào prompt và so các tổ hợp đầu vào trên chương trình của sinh viên.
+LLMAO~\cite{yang2024llmao} định vị không cần kiểm thử bằng cách huấn luyện thêm lớp trên LLM mã nguồn;
+FaR-Loc~\cite{shi2025farloc} biến kiểm thử thất bại và vết ngăn xếp thành mô tả chức năng rồi truy hồi phương thức; một
+nghiên cứu thực nghiệm trên bốn LLM~\cite{xiao2026empirical} thấy ngữ cảnh báo cáo lỗi giúp, còn prompt vài ví dụ và chuỗi
+suy luận không giúp ổn định. Haroon và cộng sự~\cite{haroon2026localizability} biến đổi chương trình giữ nguyên ngữ nghĩa
+và thấy LLM bỏ lỡ phần lớn lỗi đã định vị được trước đó, đúng rủi ro mà thí nghiệm đổi tên (RQ5) kiểm tra. Ở cấp dự án,
+AutoCodeRover~\cite{zhang2024autocoderover} tìm theo cấu trúc chương trình và dùng SBFL khi có kiểm thử,
+LocAgent~\cite{chen2025locagent} cho tác tử tìm trên đồ thị mã. Fu
+và Menzies~\cite{fu2017easy} nêu nguyên tắc thử cách đơn giản trước cách tốn kém trong kỹ nghệ phần mềm thực nghiệm.
+
+Về tính hợp lệ, cách chấm~\cite{pearson2017} và nhãn sai~\cite{northcutt2021labels}
+đều có thể đảo thứ hạng, bản sửa vượt kiểm thử thường không đúng~\cite{qi2015kali}, và LLM có thể đã ghi nhớ bộ dữ
+liệu~\cite{ramos2024memorize}. Trên SWE-bench, nhiều bản vá ``giải được'' chỉ qua vì báo cáo lỗi lộ lời giải hoặc kiểm thử
+yếu~\cite{aleithan2024swebenchplus}, và thêm kiểm thử sinh tự động làm đổi thứ hạng bảng xếp hạng~\cite{yu2025utboost};
+BetterBench~\cite{reuel2024betterbench} chấm các bộ đánh giá AI theo 46 tiêu chí và thấy phần lớn không báo ý nghĩa thống kê,
+còn Arcuri và Briand~\cite{arcuri2011practical} là hướng dẫn chuẩn về lặp và kiểm định cho thuật toán ngẫu nhiên.
+
+Bảng~\ref{tab:so-sanh-llm-fl} so các công trình định vị lỗi bằng LLM, và Bảng~\ref{tab:so-sanh-tai-lieu} đặt ba bài cạnh hướng của nhóm. FlexFL và FaR-Loc có tách đóng góp bằng cách bỏ từng đầu vào hoặc thành phần, nhưng mỗi cấu hình chỉ chạy một lần và không kèm khoảng tin cậy; trong các công trình được so, chỉ Wu và cộng sự lặp lại cả thí nghiệm để đo phương sai, và chỉ FuseFL tự xác định lại dòng lỗi thay vì dùng nhãn có sẵn. Phân rã Shapley kèm bootstrap và việc kiểm nhãn bằng thực thi của nhóm bổ sung đúng hai phần này. Trong các công trình đã khảo sát còn ba khoảng trống: chưa công trình nào đo phần độ chính xác thật
+sự đến từ bằng chứng thực thi; kết quả SemLoc đến từ một lần chạy với cách chấm lạc quan trên nhãn chưa kiểm tra; và
+chưa có so sánh với cách làm đơn giản mà lập trình viên vẫn dùng, tức một prompt có kiểm thử thất bại. Năm câu hỏi nghiên
+cứu ở Chương~\ref{chap:mo-dau} lấp ba khoảng trống này.
+
+\begin{table}[H]
+\centering
+\caption{Các công trình định vị lỗi bằng LLM: đơn vị, tín hiệu đầu vào, tách đóng góp tín hiệu, số lần lặp và kiểm tra nhãn}
+\label{tab:so-sanh-llm-fl}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+Công trình & Đơn vị & Tín hiệu đầu vào & Tách đóng góp tín hiệu & Lặp thí nghiệm & Kiểm tra nhãn \\
+\midrule
+AutoFL~\cite{kang2024autofl} & phương thức & kiểm thử thất bại, mã qua lời gọi công cụ & không & 5 lần nhưng gộp trong phương pháp & dùng nhãn có sẵn \\
+FlexFL~\cite{xu2025flexfl} & phương thức & kết quả các kỹ thuật định vị lỗi khác, kiểm thử, báo cáo lỗi & có (bỏ từng đầu vào) & 1 lần, không phương sai & dùng nhãn có sẵn \\
+FuseFL~\cite{widyasari2024fusefl} & dòng & kết quả SBFL, kết quả kiểm thử, mô tả mã & có (tổ hợp đầu vào) & 1 lần; Wilcoxon giữa các lỗi & tự viết lại bản sửa để xác định dòng lỗi \\
+Wu và cộng sự~\cite{wu2023llmfl} & hàm, lớp & mã, nhật ký lỗi & có (có/không nhật ký lỗi) & 5 lần độc lập, có phương sai & dùng nhãn có sẵn, chỉ lọc \\
+LLMAO~\cite{yang2024llmao} & dòng & chỉ mã, không kiểm thử & không áp dụng & kiểm chứng chéo 10 phần & nhãn từ diff, thừa nhận có nhiễu \\
+FaR-Loc~\cite{shi2025farloc} & phương thức & kiểm thử thất bại, vết ngăn xếp, phương thức được phủ & có (bỏ từng thành phần) & 1 lần, không phương sai & lọc lỗi ngoài phương thức \\
+SemLoc~\cite{yang2026semloc} & dòng & ràng buộc do LLM sinh, chạy kiểm thử, dòng tự đoán & không tách dòng đoán & 1 lần mỗi cấu hình & nhãn tự tạo, không kiểm \\
+Nhóm M9 & dòng & tên và thông báo lỗi của kiểm thử thất bại; độ phủ & có (ablation, Shapley) & 3 lần, khoảng tin cậy bootstrap & kiểm bằng thực thi và duyệt mù \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{So sánh ba bài báo được giao với hướng của nhóm}
+\label{tab:so-sanh-tai-lieu}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}*{4}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Tiêu chí & SemLoc~\cite{yang2026semloc} & EffiHolmes~\cite{yang2026effiholmes} & Báo cáo sự cố + LLM~\cite{medeiros2026crash} & Nhóm M9 \\
+\midrule
+Loại lỗi & ngữ nghĩa & hiệu năng & sự cố (Java) & ngữ nghĩa \\
+Tín hiệu & ràng buộc do LLM sinh + chạy kiểm thử & phân tích hiệu năng ở hai mức tải & vết ngăn xếp + xếp hạng & kiểm thử thất bại đưa thẳng cho LLM; tách đóng góp của từng tín hiệu \\
+Lỗi thật & 7 lỗi có kết quả cấp dòng & 140 vấn đề & 38 lỗi công nghiệp & 31 lỗi BugsInPy, 3 lần chạy \\
+Kiểm tra bộ dữ liệu & không & --- & --- & kiểm chứng bằng thực thi và rà soát toàn bộ nhãn \\
+Lặp và kiểm định & 1 lần, không kiểm định & --- & --- & 3 lần, McNemar, bootstrap theo cụm \\
+\bottomrule
+\end{tabularx}
+\end{table}

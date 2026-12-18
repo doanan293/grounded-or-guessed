@@ -1,7 +1,7 @@
 """Flag hand-typed numbers in the report / paper sources: every decimal or percentage must be a macro from
 ../Paper/generated/numbers{,-vi}.tex (spec §9: no claim without data behind it).
 
-    python scripts/lint_numbers.py ../Paper/vi ../Paper/paper-en
+    python scripts/lint_numbers.py ../Report ../Paper/paper-en
 Flags decimals (52,3 / 92.0) and percentages (15\\%) in text. Ignored: comments, \\cite/\\ref/\\label/\\input/
 \\include*/\\href/\\url arguments, optional arguments [..], TeX lengths (2.5pt, 1.5cm), version strings in the form
 "phiên bản 3.12"/"version 3.12"/"Python 3.12", and the generated/ directory. Integers (counts, RQ numbers, years)

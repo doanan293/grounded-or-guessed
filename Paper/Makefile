@@ -1,18 +1,27 @@
-# make vi | paper | tmlr | all | check | arxiv | clean   (one final report: vi/main.pdf; the paper: paper-en/main.pdf)
-.PHONY: all vi paper tmlr check arxiv clean
+# make vi | paper | paper-anon | all | check | arxiv | clean
+#   ../Report/main.pdf the Vietnamese essay report (copied to ../Report/bao-cao.pdf)
+#   paper-en/main.pdf  the English paper, TMLR template, named preprint (copied to paper.pdf; course and arXiv)
+#   paper-en/main-anon.pdf  the same paper, anonymous (for a TMLR submission on OpenReview)
+.PHONY: all vi paper paper-anon check arxiv clean
 all: vi paper
 vi:
-	cd vi && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+	cd ../Report && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+	cp ../Report/main.pdf ../Report/bao-cao.pdf
 paper:
 	cd paper-en && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-tmlr:
-	python3 tmlr/make_sections.py
-	cd tmlr && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-# build both, fail on undefined citations/references or hand-typed numbers in the text (not the preamble)
+	cp paper-en/main.pdf paper.pdf
+paper-anon:
+	cd paper-en && latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname=main-anon \
+	  -pdflatex='pdflatex %O "\def\anonbuild{}\input{%S}"' main.tex
+	if pdftotext paper-en/main-anon.pdf - | grep -i -E "doanan293|zenodo|Hanoi|Doan Van|Huynh|Hoang Trung|Do Xuan|Mai Van|Ta Cong|Nguyen Hoang|Nguyen Duc|Doãn|Hoàng|Đỗ|Tạ Công|Nguyễn"; then \
+	  echo "identifying text left in the anonymous build"; exit 1; fi
+# build both, fail on undefined citations/references, hand-typed numbers in the text (not the preamble)
+# or an Evidence claim whose macro, label, data file or script is missing
 check: vi paper
-	! grep -E "(Citation|Reference) .* undefined" vi/main.log paper-en/main.log
-	cd ../Code && .venv/bin/python scripts/lint_numbers.py ../Paper/vi/chapters ../Paper/vi/frontmatter ../Paper/paper-en/sections
+	! grep -E "(Citation|Reference) .* undefined" ../Report/main.log paper-en/main.log
+	cd ../Code && .venv/bin/python scripts/lint_numbers.py ../Report/chapters ../Report/frontmatter ../Paper/paper-en/sections
+	cd ../Code && .venv/bin/python scripts/check_evidence.py
 arxiv: paper
 	./make_arxiv.sh
 clean:
-	cd vi && latexmk -C main.tex; cd paper-en && latexmk -C main.tex
+	(cd ../Report && latexmk -C main.tex); (cd paper-en && latexmk -C main.tex && latexmk -C -jobname=main-anon main.tex)

@@ -14,7 +14,7 @@ def _plain(tex: str) -> str:
 
 
 def test_cover_matches_report_and_paper():
-    bia = (ROOT.parent / "Paper/vi/frontmatter/bia.tex").read_text()
+    bia = (ROOT.parent / "Report/frontmatter/bia.tex").read_text()
     title_vi = re.search(r"\\fontsize\{16\}\{24\}\\selectfont\\bfseries (.*?)\\par\}", bia, re.S).group(1)
     assert _plain(title_vi) == build_deck.TITLE_VI.lower()
     paper = (ROOT.parent / "Paper/paper-en/main.tex").read_text()

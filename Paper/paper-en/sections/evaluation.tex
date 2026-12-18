@@ -44,12 +44,7 @@ SemLoc without the bonus, which suggests a configuration difference rather than 
 determine which. The released BugsInPy runner reports the rank of the LLM's own guess rather than of the fixed lines, and
 its patch-and-restore step leaves stale bytecode that can hide the bug in the next run; we fixed the latter in our driver.
 
-\begin{table}[!t]
-\centering
-\caption{Published configurations under the authors' and fair scoring (released logs, 250 programs)}
-\label{tab:rq1}
-\resizebox{\columnwidth}{!}{\input{../generated/rq1_audit}}
-\end{table}
+
 
 \subsection{RQ2: Label validity}
 \label{sec:rq2}
@@ -77,13 +72,7 @@ LLM-suggested labels and must be read with the circularity caveat in the threats
 LLM-Direct names one or two lines, whereas SemLoc ranks many adjacent lines and so still ``hits'' a label one
 line off.
 
-\begin{table}[!t]
-\centering
-\caption{Original vs.\ reviewed labels (all 250 programs)}
-\label{tab:labaud}
-\scriptsize
-\input{../generated/rq_label_audit}
-\end{table}
+
 
 \subsection{RQ3: Grounded or guessed}
 \label{sec:rq3}
@@ -97,13 +86,7 @@ the guess; it does not add to SemLoc's top line. At Acc@3 the spectrum matters: 
 higher without it. On the authors' logs (Claude) the split is \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOneFull{} =
 \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiGuess{} + \PubSemlocClaudeTZeroEightSemlocOriginalAllAccOnePhiSpectrum.
 
-\begin{table}[!t]
-\centering
-\caption{Shapley split of SemLoc's accuracy (our runs, three repeats; template-cluster CIs). Upper block: the game whose
-total is SemLoc as released; lower block: all four signals (a different system).}
-\label{tab:dec}
-\resizebox{\columnwidth}{!}{\input{../generated/rq_decomposition_ours}}
-\end{table}
+
 
 \subsection{RQ4: The simple baseline and its signals}
 \label{sec:rq4}
@@ -129,6 +112,8 @@ Acc@1 on all three label sets: \RqTwoOriginalAllLlmTestsDAccOne{} [\RqTwoOrigina
 \RqTwoRepairedAllSemlocAccFiveMean\%) but not on the original ones, where SemLoc is higher
 (\RqTwoOriginalAllSemlocAccFiveMean\% against \RqTwoOriginalAllLlmTestsAccFiveMean\%); FailLoc returns only five lines. On the reviewed (LLM-suggested) labels it reaches \RqTwoReviewedAllLlmTestsAccThreeMean\% Acc@3, so on the reviewed labels one prompt saturates the benchmark. On the \RqTwoVerifiedStrictAllLlmTestsN{} test programs whose label a passing minimal fix confirmed or moved, FailLoc reaches \RqTwoVerifiedStrictAllLlmTestsAccOneMean\% Acc@1 against SemLoc's \RqTwoVerifiedStrictAllSemlocAccOneMean\% (\RqTwoVerifiedStrictAllLlmTestsDAccOne{} [\RqTwoVerifiedStrictAllLlmTestsDAccOneLo, \RqTwoVerifiedStrictAllLlmTestsDAccOneHi] points). Over the eight FailLoc--SemLoc comparisons at Acc@1 and Acc@3 on the three label sets and the verified subset, Holm-adjusted $p$ values stay below 0.05 except for Acc@3 on the original labels (\HolmOriginalAccThreePHolm); Acc@1 on the original labels has \HolmOriginalAccOnePHolm.
 
+\textbf{By label status and program group.} Table~\ref{tab:strata} (Appendix~\ref{app:strata}) splits the test programs by how their label was validated and by program group; the unit is the program, CIs resample template clusters, and a permutation test (\HetRepairStatusRepairedFaillocVsSemlocAccOneNPerm{} permutations) asks whether a difference varies between groups, Holm-adjusted over all \HetRepairStatusRepairedFaillocVsSemlocAccOneFamilySize{} such tests. On the repaired labels FailLoc's Acc@1 lead is not uniform ($p_\mathrm{Holm}=\HetRepairStatusRepairedFaillocVsSemlocAccOnePHolm$): \StrataRepairStatusRepairedConfirmedFaillocVsSemlocDOne{} points where execution confirmed the label, \StrataRepairStatusRepairedCorrectedFaillocVsSemlocDOne{} where it moved the label, and \StrataRepairStatusRepairedUnverifiedFaillocVsSemlocDOne{} [\StrataRepairStatusRepairedUnverifiedFaillocVsSemlocDOneLo, \StrataRepairStatusRepairedUnverifiedFaillocVsSemlocDOneHi] on the \StrataRepairStatusRepairedUnverifiedN{} programs whose original label no minimal fix could confirm. On those programs both methods are near \StrataRepairStatusRepairedUnverifiedSemlocAccOne\% Acc@1; read on the reviewed labels, the same programs give \StrataRepairStatusReviewedUnverifiedSemlocAccOne\% and \StrataRepairStatusReviewedUnverifiedLlmTestsAccOne\% and a lead of \StrataRepairStatusReviewedUnverifiedFaillocVsSemlocDOne{} [\StrataRepairStatusReviewedUnverifiedFaillocVsSemlocDOneLo, \StrataRepairStatusReviewedUnverifiedFaillocVsSemlocDOneHi], and the heterogeneity disappears ($p_\mathrm{Holm}=\HetRepairStatusReviewedFaillocVsSemlocAccOnePHolm$). The missing lead on unverified labels therefore tracks labels that are likely wrong rather than a group of programs where SemLoc is better, with the caveat that the reviewed labels were suggested by an LLM. The Acc@3 lead holds in every repair-status group (lower bound \StrataRepairStatusRepairedUnverifiedFaillocVsSemlocDThreeLo{} points on unverified labels). Across program length, template family, number of failing tests and the source of the reviewed label, no FailLoc--SemLoc difference varies after the Holm adjustment. The one group where FailLoc is behind at Acc@1 is the \StrataCoverageCategoryRepairedCoverageRevealedN{} programs whose fault line is covered only through coverage (\StrataCoverageCategoryRepairedCoverageRevealedFaillocVsSemlocDOne{} points, CI includes zero). The LLM-guess bonus weighs more in short programs (\StrataLengthTercileReviewedShortBonusDOne{} against \StrataLengthTercileReviewedLongBonusDOne{} Acc@1 points in the long third on the reviewed labels, $p_\mathrm{Holm}=\HetLengthTercileReviewedBonusAccOnePHolm$).
+
 \begin{table*}[!t]
 \centering
 \caption{Main results on the test split under three label sets (Gemini 3.8 Flash, mean of three repeats) and LLM tokens
@@ -148,12 +133,7 @@ labeled line (header and first body line). This lifts Acc@1 on the repaired labe
 original labels), a narrower margin than under exact matching; LLM-Direct ties SemLoc
 (\RqtolRepairedLlmDirectDAccOneTol{} [\RqtolRepairedLlmDirectDAccOneTolLo, \RqtolRepairedLlmDirectDAccOneTolHi]).
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{../generated/fig_ablation.pdf}
-\caption{Prompt ablation (test split, three runs): change when failing tests are added (LLM-Direct to FailLoc) and when per-line coverage is added (FailLoc to FailLoc+Cov), with \ConstCiLevel\% bootstrap intervals, on the three label sets.}
-\label{fig:ablation}
-\end{figure*}
+
 
 \textbf{What carries the signal.} The failing tests do (Fig.~\ref{fig:ablation}): against LLM-Direct they change Acc@3 by
 \AblRepairedAllTestsEffectDAccThree{} [\AblRepairedAllTestsEffectDAccThreeLo, \AblRepairedAllTestsEffectDAccThreeHi]
@@ -171,24 +151,12 @@ name words occur in the line's identifiers (first five letters, generic words su
 Acc@1 \LeakRepairedAccOne\% and Acc@3 \LeakRepairedAccThree\% (repaired; \LeakReviewedAccThree\% reviewed), against
 \RqTwoRepairedAllLlmTestsAccOneMean\% and \RqTwoRepairedAllLlmTestsAccThreeMean\% for FailLoc.
 
-\begin{table}[!t]
-\caption{FailLoc with and without each failing test's name and first error line (repaired labels on SemFault-250 test
-split, three runs).}
-\label{tab:inputs}
-\centering
-\resizebox{\columnwidth}{!}{\input{../generated/rq_inputs}}
-\end{table}
+
 
 Fig.~\ref{fig:pareto} places six models on one subset using FailLoc+Cov (Table~\ref{tab:fam} gives FailLoc itself): it costs less than SemLoc for all six and has higher Acc@3 on five; on DeepSeek V4.1 Flash its
 Acc@3 is slightly lower at under half the tokens, and at Acc@1 GPT-6 luna does not improve. The cost points have no CIs; the paired Acc@1 CIs are in RQ5c.
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{../generated/pareto.pdf}
-\caption{Cost vs.\ Acc@3 on the same subset (\ParetoSemlocGeminiThreeEightFlashN{} programs, repaired labels); lines join
-the two methods of one model.}
-\label{fig:pareto}
-\end{figure}
+
 
 \subsection{RQ5: Tests as arbiter, and robustness}
 \label{sec:rq5}
@@ -211,13 +179,7 @@ FailLoc+AnyFix changes the top line \PavtestWorstReviewedTopOneChanged{} times a
 \VoteOriginalSingleAccThree\%), and on the test split, voting over the three FailLoc runs changes repaired Acc@1 by
 \VotetestRepairedDAccOne{} points [\VotetestRepairedDAccOneLo, \VotetestRepairedDAccOneHi], an interval that contains 0.
 
-\begin{table*}[!t]
-\centering
-\caption{Additions compared with the method they extend: $\Delta$ in points (test rows: three repeats with
-\ConstCiLevel\% cluster-bootstrap CIs on the test split; FailLoc+MinFix is FailLoc+Verify with knobs selected on the dev split)}
-\label{tab:addons}
-\resizebox{0.85\textwidth}{!}{\input{../generated/rq_addons}}
-\end{table*}
+
 
 Static analyzers do not localize these faults either (Table~\ref{tab:static}). Ruff's default rules flag a labeled line in
 \StatReviewedRuffDefaultOnFaultLine{} of \StatReviewedRuffDefaultPrograms{} programs. With all rules it emits
@@ -226,19 +188,9 @@ Static analyzers do not localize these faults either (Table~\ref{tab:static}). R
 whereas faults sit in short comparisons and arithmetic. Pyrefly reports \StatReviewedPyreflyDiagnostics{} type errors,
 none on a labeled line; some are symptoms a few lines below (a float returned where an int is declared).
 
-\begin{table}[!t]
-\centering
-\caption{Static analysis on the 250 programs (reviewed labels)}
-\label{tab:static}
-\resizebox{\columnwidth}{!}{\input{../generated/rq_static}}
-\end{table}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{../generated/fig_improvement.pdf}
-\caption{FailLoc against SemLoc on the same programs and model: three label sets (test split) and real BugsInPy bugs.}
-\label{fig:improvement}
-\end{figure*}
+
+
 
 \textbf{Robustness.} Fig.~\ref{fig:improvement} summarizes FailLoc against SemLoc across label sets and on real bugs.
 On the 31 youtube-dl bugs (RQ5a, Table~\ref{tab:bip}), SemLoc's top-1 is the guess by construction, and the
@@ -252,12 +204,7 @@ Acc@3 \BipAllLlmCoverageAccThreeMean\%). ``Fault reached'' keeps the
 bugs where a failing test executes a labeled line; ``artifact's own metric'' is the rank the released runner reports,
 i.e., that of the LLM's guess.
 
-\begin{table*}[!t]
-\centering
-\caption{RQ5a: 31 youtube-dl bugs (BugsInPy), three repeats}
-\label{tab:bip}
-\resizebox{0.8\textwidth}{!}{\input{../generated/rq3_bugsinpy}}
-\end{table*}
+
 
 Pairing each program with its renamed copy (RQ5b, Table~\ref{tab:ren}; Gemini 3.8 Flash only), the
 guess shows no detectable change (Acc@1 $\Delta$ \RenRepairedLlmGuessDAccOne{} [\RenRepairedLlmGuessDAccOneLo,
@@ -268,12 +215,7 @@ shows no detectable change, with or without coverage (Acc@3 $\Delta$ \RenRepaire
 [\RenRepairedLlmCoverageDAccThreeLo, \RenRepairedLlmCoverageDAccThreeHi] for FailLoc+Cov). Renaming
 leaves test names intact, so they still state the intent.
 
-\begin{table*}[!t]
-\centering
-\caption{RQ5b: original vs.\ identifier-renamed programs (repaired labels, three paired repeats)}
-\label{tab:ren}
-\resizebox{0.8\textwidth}{!}{\input{../generated/rq3_renamed}}
-\end{table*}
+
 
 Across model families on the subset (RQ5c, Table~\ref{tab:fam}; paired differences with template-cluster bootstrap CIs over the subset's programs), every model leans on the guess: without the bonus,
 SemLoc's Acc@1 falls on all six (Gemini 3.8 Flash from
@@ -294,12 +236,7 @@ Acc@1 lead over SemLoc excludes zero on \FamciFaillocAccOneSigN{} of \FamciFaill
 returns fewer than five lines, so its Acc@3 (\FamRepairedGptSixLunaLlmTestsAccThreeMean\%) falls below SemLoc's
 (\FamRepairedGptSixLunaSemlocAccThreeMean\%).
 
-\begin{table}[!t]
-\centering
-\caption{RQ5c: six models on the same subset (repaired labels, three repeats; CIs of the paired differences in the text)}
-\label{tab:fam}
-\resizebox{\columnwidth}{!}{\input{../generated/rq3_families}}
-\end{table}
+
 
 On all three label sets (RQ2) the single prompt beats SemLoc at Acc@1 (Table~\ref{tab:main}), adding
 coverage does not help at Acc@3 and lowers Acc@1 (Fig.~\ref{fig:ablation}), and removing the bonus lowers SemLoc's Acc@1.
@@ -310,24 +247,7 @@ LLM-suggested reviewed labels; at Acc@5, SemLoc leads FailLoc on the original la
 We categorize every test program automatically (Table~\ref{tab:fail}) and read a cluster-spread sample of up to four
 failures per category, nineteen in total.
 
-\begin{table}[!t]
-\centering
-\caption{Per-program outcome categories (repaired labels, majority over three repeats); first match wins}
-\label{tab:fail}
-\scriptsize
-\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
-\toprule
-Category & Definition & Programs \\
-\midrule
-gt\_suspect & unverified label, every method misses top-3 & \FailGtSuspectN \\
-guess\_right & the LLM's guess is a ground-truth line & \FailGuessRightN \\
-prior\_hurts & spectrum ranks the fault first, the bonus lifts a wrong guess above it & \FailPriorHurtsN \\
-rescued\_by\_spectrum & wrong guess, fault still in SemLoc's top-3 & \FailRescuedBySpectrumN \\
-coverage\_only\_wins & SemLoc misses top-3, the single prompt (with coverage) hits it & \FailCoverageOnlyWinsN \\
-all\_miss & everything else & \FailAllMissN \\
-\bottomrule
-\end{tabularx}
-\end{table}
+
 
 The guess is right for \FailGuessRightN{} of \FailProgramsN{} programs; the spectrum rescues \FailRescuedBySpectrumN{} wrong
 guesses into the top three. Wrong guesses are rarely far off: over the \OffLlmGuessTotal{} program-repeat pairs with a

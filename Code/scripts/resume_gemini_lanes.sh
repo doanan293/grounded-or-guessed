@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Finish the Gemini lanes of rerun_failloc_errors.sh under the Antigravity quota: wait until Gemini answers,
+# Finish the Gemini lanes of rerun_failloc_errors.sh under the Gemini rate limit: wait until Gemini answers,
 # run two lanes at a time, and repeat any lane that gave up (quota hit mid-run) until every lane finishes clean.
 #   bash scripts/resume_gemini_lanes.sh            (logs: runs/lane_<lane>.log, runs/resume_gemini.log)
 set -u

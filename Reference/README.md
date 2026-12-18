@@ -4,6 +4,12 @@ Toàn bộ tài liệu nhóm M9 đã thu thập, đọc và trích dẫn (nội 
 Danh mục đầy đủ dạng BibTeX nằm trong `../Paper/references.bib`; cột "Khóa" dưới đây là khóa BibTeX trong tệp đó.
 
 - `papers/`: bản PDF của mọi tài liệu có bản mở trên arXiv, đặt tên theo dạng `<khóa>_<mã arXiv>.pdf`.
+- [`novelty-matrix.md`](novelty-matrix.md): **bảng đối chiếu tính mới** (Matrix of Novelty): kế thừa gì, giải quyết hạn chế nào, đóng góp mới ở đâu.
+- [`notes/search-log.md`](notes/search-log.md): **chiến lược tìm kiếm** có thể lặp lại: chuỗi truy vấn từng nguồn (arXiv, OpenAlex), ngày tìm,
+  số kết quả, tiêu chí chọn/loại, sơ đồ lọc (`notes/search-flow.csv`, `notes/search-counts.csv`; chạy lại bằng `Code/scripts/lit_search.py`).
+- [`notes/keywords.md`](notes/keywords.md): bộ từ khóa song ngữ.
+- [`notes/related-work.md`](notes/related-work.md): **bảng tổng hợp, phân tích và so sánh** các công trình liên quan.
+- [`notes/semloc-versions.md`](notes/semloc-versions.md): đối chiếu SemLoc v1 (bài báo nhóm kiểm toán), artifact `c1db564`, log công bố và SemLoc v2.
 - `notes/`: ghi chú của nhóm. Gồm bộ từ khóa (`keywords.md`), tổng quan nghiên cứu liên quan (`related-work.md`), ghi chú
   từng bài được giao (`notes-semloc.md`, `notes-effiholmes.md`, `notes-crash-report-llm.md`), bằng chứng thực tiễn
   (`practice-evidence.md`), ghi chú benchmark và BugsInPy, bảng kiểm đánh giá (`evaluation-checklist.md`).
@@ -58,3 +64,27 @@ Kho không phát hành lại bản PDF của các tài liệu này vì lý do b�
 | beck2003tdd | Test-Driven Development: By Example (sách, Addison-Wesley) | 2003 | — |
 | stackoverflow2025 | Stack Overflow 2025 Developer Survey | 2025 | [survey.stackoverflow.co/2025](https://survey.stackoverflow.co/2025/) |
 | jetbrains2025 | JetBrains, The State of Developer Ecosystem 2025 | 2025 | [blog.jetbrains.com](https://blog.jetbrains.com/research/2025/10/state-of-developer-ecosystem-2025/) |
+
+## Các công trình bổ sung sau đánh giá lần 1 (07/12/2026)
+
+Thông tin thư mục đã kiểm trên arXiv, Crossref, ACL Anthology và kỷ yếu NeurIPS ngày 08/12/2026. Bản PDF không lưu trong kho (tôn trọng quyền
+sử dụng); mỗi mục có DOI hoặc đường dẫn kiểm chứng được.
+
+| Khóa | Tài liệu | Năm | DOI / đường dẫn |
+|---|---|---|---|
+| widyasari2024fusefl | Demystifying Faulty Code: Step-by-Step Reasoning for Explainable Fault Localization (FuseFL, SANER) | 2024 | [10.1109/SANER60148.2024.00064](https://doi.org/10.1109/SANER60148.2024.00064) |
+| yang2024llmao | Large Language Models for Test-Free Fault Localization (LLMAO, ICSE) | 2024 | [10.1145/3597503.3623342](https://doi.org/10.1145/3597503.3623342) |
+| haroon2026localizability | Assessing the Impact of Code Changes on the Fault Localizability of LLMs (ICST) | 2026 | [10.1109/ICST69053.2026.00045](https://doi.org/10.1109/ICST69053.2026.00045) |
+| xiao2026empirical | Large Language Models for Fault Localization: An Empirical Study (IJSEKE) | 2026 | [10.1142/S021819402650052X](https://doi.org/10.1142/S021819402650052X) |
+| shi2025farloc | FaR-Loc: functionality-aware retrieval-augmented generation for LLM-based fault localization | 2025 | [arXiv:2509.20552](https://arxiv.org/abs/2509.20552) |
+| zhang2024autocoderover | AutoCodeRover: Autonomous Program Improvement (ISSTA) | 2024 | [10.1145/3650212.3680384](https://doi.org/10.1145/3650212.3680384) |
+| chen2025locagent | LocAgent: Graph-Guided LLM Agents for Code Localization (ACL) | 2025 | [10.18653/v1/2025.acl-long.426](https://doi.org/10.18653/v1/2025.acl-long.426) |
+| aleithan2024swebenchplus | SWE-Bench+: Enhanced Coding Benchmark for LLMs | 2024 | [arXiv:2410.06992](https://arxiv.org/abs/2410.06992) |
+| yu2025utboost | UTBoost: Rigorous Evaluation of Coding Agents on SWE-Bench (ACL) | 2025 | [10.18653/v1/2025.acl-long.189](https://doi.org/10.18653/v1/2025.acl-long.189) |
+| fu2017easy | Easy over Hard: A Case Study on Deep Learning (ESEC/FSE) | 2017 | [10.1145/3106237.3106256](https://doi.org/10.1145/3106237.3106256) |
+| reuel2024betterbench | BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices (NeurIPS D&B) | 2024 | [arXiv:2411.12990](https://arxiv.org/abs/2411.12990) |
+| arcuri2011practical | A Practical Guide for Using Statistical Tests to Assess Randomized Algorithms in SE (ICSE) | 2011 | [10.1145/1985793.1985795](https://doi.org/10.1145/1985793.1985795) |
+| popper1959logic | The Logic of Scientific Discovery (sách, Hutchinson) | 1959 | — |
+| mayo2018statistical | Statistical Inference as Severe Testing (sách, Cambridge University Press) | 2018 | [10.1017/9781107286184](https://doi.org/10.1017/9781107286184) |
+| shadish2002experimental | Experimental and Quasi-Experimental Designs for Generalized Causal Inference (sách, Houghton Mifflin) | 2002 | — |
+| acm2020badging | ACM Artifact Review and Badging, phiên bản hiện hành | 2020 | [acm.org](https://www.acm.org/publications/policies/artifact-review-and-badging-current) |

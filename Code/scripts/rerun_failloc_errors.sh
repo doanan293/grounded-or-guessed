@@ -51,14 +51,13 @@ case $1 in
   flashlite) semfault gemini-3.5-flash-lite subset50 sub50_flashlite ;;
   gptoss)    semfault gpt-oss-120b-medium subset50 sub50_gptoss ;;
   luna)      semfault gpt-6-luna subset50 sub50_luna ;;
-  deepseek)  # DeepSeek V4.1 Flash (oneaiapikey free tier via the proxy alias, added 2/12/2026): SemLoc too.
-    # The free lane takes one request at a time (429 otherwise) and the router may answer with another model:
-    # one worker, and FLX_REQUIRE_SERVED makes the gateway refuse any answer not served by a deepseek model.
+  deepseek)  # DeepSeek V4.1 Flash (added 2/12/2026): SemLoc too.
+    # The provider takes one request at a time (429 otherwise):
+    # one worker; FLX_REQUIRE_SERVED checks the served model id.
     export FLX_REQUIRE_SERVED=deepseek WORKERS=1; W=1
     semfault deepseek-v4.1-flash subset50 sub50_deepseek
     bash scripts/run_matrix.sh semloc_sub50_deepseek deepseek-v4.1-flash subset50 3 ;;
-  luna_api)  # the same model on the OpenAI API (OPENAI_KEY in .env), when the Codex quota is spent; the API
-             # accepts only the default temperature, which is what the Codex proxy used anyway
+  luna_api)  # GPT-6 luna on the OpenAI API (OPENAI_KEY in .env); the API accepts only the default temperature
     FLX_LLM_BASE_URL=https://api.openai.com/v1 FLX_LLM_API_KEY=$OPENAI_KEY FLX_OMIT_TEMPERATURE=1 \
       semfault gpt-6-luna subset50 sub50_luna ;;
   *) echo "unknown lane $1" >&2; exit 2 ;;

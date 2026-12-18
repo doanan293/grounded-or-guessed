@@ -24,7 +24,7 @@ contrasts two executions (normal vs.\ scaled workload) before LLM reasoning for 
 is, to our knowledge, the first to rank lines by violations of LLM-inferred executable constraints. Wu et al.~\cite{wu2023llmfl} find that
 error logs markedly improve ChatGPT's localization, which works at function level but degrades at class level. None of
 these works measures how much of the accuracy comes from execution evidence rather than from the model's own guess, or
-compares with the plain practice of handing the failing tests to the model.
+compares with the plain practice of handing the failing tests to the model. Table~\ref{tab:relcmp} (Appendix~\ref{app:relcmp}) sets these works side by side.
 
 Repository-level tools localize before they repair: AutoCodeRover~\cite{zhang2024autocoderover} searches the
 program's structure and uses SBFL when tests exist, LocAgent~\cite{chen2025locagent} lets an agent search a code graph,

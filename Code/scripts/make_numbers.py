@@ -104,6 +104,17 @@ def all_specs() -> list[Spec]:
                          {"full": "pct", "phi_guess": "pct", "phi_spectrum": "pct"},
                          {"source": ["semloc_claude_T0.8", "semloc_gemini_T0.8"], "game": ["semloc"],
                           "gt": ["original"], "subset": ["all"]})
+    if (DATA / "strata.csv").exists():
+        specs += table_specs("strata", DATA / "strata.csv", ["grouping", "gt", "group"],
+                             {"n": "int", **{f"{m}_acc{k}": "pct" for m in ("semloc", "semloc_no_prior", "llm_direct",
+                                                                           "llm_tests", "llm_coverage") for k in (1, 3)},
+                              **{f"{c}_d{k}{s}": "pp" for c in ("failloc_vs_semloc", "bonus") for k in (1, 3)
+                                 for s in ("", "_lo", "_hi")}})
+        specs += table_specs("het", DATA / "strata_heterogeneity.csv", ["grouping", "gt", "contrast", "metric"],
+                             {"p_perm": "p", "p_holm": "p", "n_perm": "int", "family_size": "int"})
+    if (DATA / "semloc_v2_reported.csv").exists():  # numbers quoted from SemLoc's arXiv v1/v2 text (not ours)
+        specs += table_specs("ver", DATA / "semloc_v2_reported.csv", ["source", "method"],
+                             {"acc1": "pct", "acc3": "pct", "acc5": "pct"})
     if (DATA / "holm_main.csv").exists():
         specs += table_specs("holm", DATA / "holm_main.csv", ["gt", "metric"], {"p_raw": "p", "p_holm": "p"})
     specs += table_specs("tol", DATA / "failure_tolerance.csv", ["method"],

@@ -1,6 +1,6 @@
 """Single entry point for every LLM call in the experiments.
 
-All calls go to the OpenAI-compatible proxy (FLX_LLM_BASE_URL). Each call is
+All calls go to the provider's OpenAI-compatible API (FLX_LLM_BASE_URL). Each call is
 logged as one JSONL record and, unless FLX_LLM_CACHE=0, cached on disk under a
 key that includes FLX_RUN_ID, so repeated runs of one configuration (different
 run ids) always reach the model while re-running the same run id is free.
@@ -27,7 +27,7 @@ class LLMEmptyResponse(RuntimeError):
 
 
 def _client() -> openai.OpenAI:
-    return openai.OpenAI(base_url=os.environ.get("FLX_LLM_BASE_URL", "http://localhost:8317/v1"),
+    return openai.OpenAI(base_url=os.environ.get("FLX_LLM_BASE_URL"),
                          api_key=os.environ.get("FLX_LLM_API_KEY", ""),
                          timeout=float(os.environ.get("FLX_LLM_TIMEOUT", "600")), max_retries=0)
 
@@ -38,7 +38,7 @@ def _key(model, system, user, temperature, run_id, max_tokens=None, config_tag="
     if max_tokens is not None:
         fields["max_tokens"] = max_tokens
     if config_tag:
-        fields["config_tag"] = config_tag  # FLX_CONFIG_TAG: bump when proxy-side settings change
+        fields["config_tag"] = config_tag  # FLX_CONFIG_TAG: bump when provider-side settings change
     blob = json.dumps(fields, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()
 
@@ -87,13 +87,13 @@ def chat(model: str, system: str, user: str, temperature: float = 0.0,
               "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if max_tokens is not None:
         kwargs["max_tokens"] = max_tokens
-    if os.environ.get("FLX_OMIT_TEMPERATURE") == "1":  # reasoning models on the OpenAI API accept only the default;
-        kwargs.pop("temperature")                      # the Codex proxy dropped it silently, so luna runs match
+    if os.environ.get("FLX_OMIT_TEMPERATURE") == "1":  # reasoning models on the OpenAI API accept only the default
+        kwargs.pop("temperature")
     t0 = time.time()
     for attempt in range(max_retries + 1):
         try:
             resp = _client().chat.completions.create(**kwargs)
-            need = os.environ.get("FLX_REQUIRE_SERVED")  # reseller routers may answer with another model: refuse that
+            need = os.environ.get("FLX_REQUIRE_SERVED")  # optional check that the served model id matches
             served = getattr(resp, "model", None) or ""
             if need and need not in served:
                 _log({**rec, "latency_s": time.time() - t0, "served_model": served,
@@ -117,7 +117,7 @@ def chat(model: str, system: str, user: str, temperature: float = 0.0,
     rec.update(latency_s=time.time() - t0,
                prompt_tokens=getattr(usage, "prompt_tokens", None),
                completion_tokens=getattr(usage, "completion_tokens", None),
-               served_model=getattr(resp, "model", None))  # upstream may substitute the requested model
+               served_model=getattr(resp, "model", None))  # the model id the API reports
     if not content or not content.strip():
         _log({**rec, "error": "empty response"})
         raise LLMEmptyResponse(model)

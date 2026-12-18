@@ -28,7 +28,7 @@ Mọi con số dưới đây là một macro trong `docs/report/generated/number
 
 ### C4 (RQ4). FailLoc làm mốc: một prompt có kiểm thử thất bại thắng quy trình nhiều bước
 - **Khẳng định.** LLM + kiểm thử thất bại hơn SemLoc ở Acc@1 trên cả ba bộ nhãn: +7,3 [`\RqTwoOriginalAllLlmTestsDAccOne`] (gốc), +10,3 [`\RqTwoRepairedAllLlmTestsDAccOne`] CI [+5,6 [`\RqTwoRepairedAllLlmTestsDAccOneLo`]; +15,9 [`\RqTwoRepairedAllLlmTestsDAccOneHi`]] (đã sửa), +12,8 [`\RqTwoReviewedAllLlmTestsDAccOne`] (đã rà soát); Acc@3 +14,9 [`\RqTwoRepairedAllLlmTestsDAccThree`] (đã sửa). Chi phí 2,0 [`\CostLlmTestsTokensK`] nghìn token mỗi chương trình so với 14,0 [`\CostSemlocTokensK`] nghìn.
-- **Trên lỗi thật:** Acc@3 88,2 [`\BipAllLlmTestsAccThreeMean`] so với 53,8 [`\BipAllSemlocPriorAccThreeMean`], CI [+18,3 [`\BipAllLlmTestsDAccThreeLo`]; +50,5 [`\BipAllLlmTestsDAccThreeHi`]] còn chứa 0.
+- **Trên lỗi thật:** Acc@3 88,2 [`\BipAllLlmTestsAccThreeMean`] so với 53,8 [`\BipAllSemlocPriorAccThreeMean`], CI [+18,3 [`\BipAllLlmTestsDAccThreeLo`]; +50,5 [`\BipAllLlmTestsDAccThreeHi`]] không chứa 0, dù 31 lỗi chỉ từ một dự án.
 - **Bằng chứng.** `data/rq2_ours.csv`, `data/rq3_bugsinpy.csv`, `data/llm_cost.csv`.
 - **Giới hạn.** Một mô hình chính; một hàm mỗi lần; tên kiểm thử của bộ dữ liệu mô tả rất rõ ý định.
 
@@ -57,5 +57,5 @@ Mọi con số dưới đây là một macro trong `docs/report/generated/number
 
 - **Vòng tròn của bộ nhãn rà soát:** nhãn do LLM gợi ý, người duyệt xem gợi ý; kết quả chính báo trên bộ gốc và bộ đã sửa.
 - **Tên kiểm thử "nói hộ" lỗi** và **một hàm mỗi lần**: lợi thế của prompt đơn giản có thể nhỏ hơn trên dự án thật; định vị cấp dự án chưa được đánh giá.
-- **Lỗi thật ít:** 31 lỗi một dự án, khoảng tin cậy còn chứa 0.
+- **Lỗi thật ít:** 31 lỗi của một dự án (youtube-dl); khoảng tin cậy của Acc@3 không chứa 0 nhưng rộng, và chưa biết kết quả có giữ trên dự án khác không.
 - **Một mô hình chính**; so sánh nhiều họ mô hình chỉ trên tập con 48–50 chương trình nên khoảng tin cậy rộng (`data/rq3_families_ci.csv`).

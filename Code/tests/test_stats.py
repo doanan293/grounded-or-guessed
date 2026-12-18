@@ -73,3 +73,28 @@ def test_paired_diff_ci_cluster_widens():
     d0, lo0, hi0 = paired_diff_ci([a], [b], progs, None, k_boot=2000)
     d1, lo1, hi1 = paired_diff_ci([a], [b], progs, clusters, k_boot=2000)
     assert d0 == d1 == 0.5 and (hi1 - lo1) > (hi0 - lo0)
+
+
+def test_heterogeneity_perm_detects_and_ignores():
+    from flx.stats import heterogeneity_perm
+    progs = [f"p{i}" for i in range(40)]
+    groups = {p: "a" if i < 20 else "b" for i, p in enumerate(progs)}
+    same = {p: (1.0 if i % 2 else 0.0) for i, p in enumerate(progs)}      # equal mean in both groups
+    split = {p: (1.0 if i < 20 else 0.0) for i, p in enumerate(progs)}    # all of the effect in group a
+    q0, p0, mode0, res0 = heterogeneity_perm(same, groups, None, n_perm=999)
+    q1, p1, mode1, res1 = heterogeneity_perm(split, groups, None, n_perm=999)
+    assert q0 == 0.0 and p0 == 1.0 and mode0 == "program"
+    assert p1 == res1 == 1 / 1000  # the smallest p-value 999 permutations can give
+    assert q1 > 0
+
+
+def test_heterogeneity_perm_permutes_clusters_when_groups_follow_clusters():
+    from flx.stats import heterogeneity_perm
+    progs = [f"p{i}" for i in range(12)]
+    clusters = {p: i // 3 for i, p in enumerate(progs)}                     # four clusters of three
+    groups = {p: "a" if clusters[p] < 2 else "b" for p in progs}            # every cluster in one group
+    d = {p: float(clusters[p] == 0) for p in progs}
+    *_, mode, res = heterogeneity_perm(d, groups, clusters, n_perm=200)
+    assert mode == "cluster"
+    mixed = {p: "a" if i % 2 else "b" for i, p in enumerate(progs)}         # groups cut across clusters
+    assert heterogeneity_perm(d, mixed, clusters, n_perm=200)[2] == "program"

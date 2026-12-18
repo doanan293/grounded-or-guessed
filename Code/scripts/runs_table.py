@@ -5,6 +5,7 @@ SemLoc runs: finished = results_cf_base/summary.json exists; healthy = flx.run_h
 (data/rankings/<run_id>.json or runs/<run_id>.json) and BugsInPy runs: finished = every program has output.
 """
 import csv
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -32,15 +33,26 @@ def split_size(split: str) -> int | None:
             "renamed-test": len(json.loads((d / "semfault_renamed" / "test_programs.json").read_text()))}.get(split)
 
 
-def main() -> None:
-    costs = run_costs(LOG)
-    models = {}
-    for line in open(LOG):
+def run_models(log: Path) -> dict[str, str]:
+    """Model of each run: the one that served most of its successful calls (a refused or later replaced answer from
+    another model does not name the run); the requested model if no call succeeded."""
+    served, requested = {}, {}
+    for line in open(log):
         try:
             r = json.loads(line)
         except json.JSONDecodeError:
             continue
-        models.setdefault(r.get("run_id"), r.get("served_model") or r.get("model"))
+        run = r.get("run_id")
+        requested.setdefault(run, r.get("model"))
+        if r.get("error") is None:
+            c = served.setdefault(run, Counter())
+            c[r.get("served_model") or r.get("model")] += 1
+    return {run: (served[run].most_common(1)[0][0] if run in served else m) for run, m in requested.items()}
+
+
+def main() -> None:
+    costs = run_costs(LOG)
+    models = run_models(LOG)
     rows = []
     for wd in sorted((ROOT / "runs").glob("semloc_*_r[0-9]")):
         n = split_size(split_of(wd.name))

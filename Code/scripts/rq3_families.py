@@ -42,8 +42,7 @@ def usable_runs(runs_root: Path, prefix: str) -> list[Path]:
 
 METHODS = ("semloc", "semloc_no_prior", "covgate")
 # One-call LLM baselines: data/rankings/<prefix>_<family>_r<i>.json; Gemini's come from the full test-split runs
-# (subset50 is part of the test split). A family without three complete repeats is skipped (GPT-6 luna has no
-# FailLoc run: its quota ran out before the defence).
+# (subset50 is part of the test split). A family without three complete repeats is skipped.
 DIRECT = {"llm_tests": "direct_tests", "llm_coverage": "direct_cov"}
 DIRECT_FAMILY = {"semloc_test_gemini": "test_gemini", "semloc_sub50_luna": "sub50_luna",
                  "semloc_sub50_claude55": "sub50_claude55", "semloc_sub50_gptoss": "sub50_gptoss",

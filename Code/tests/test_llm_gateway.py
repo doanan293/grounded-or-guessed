@@ -108,33 +108,33 @@ def test_log_records_served_model(env, monkeypatch):
 
 
 def test_require_served_refuses_substituted_model(env, monkeypatch):
-    """A router that answers with another model: the answer is neither returned nor cached, and the log says why."""
+    """An answer whose served model id does not match: it is neither returned nor cached, and the log says why."""
     c = _use(monkeypatch, FakeClient())  # FakeClient serves "served-<model>"
     monkeypatch.setenv("FLX_REQUIRE_SERVED", "deepseek")
     monkeypatch.setenv("FLX_LLM_MAX_RETRIES", "2")
     with pytest.raises(llm_gateway.LLMUnavailable):
-        llm_gateway.chat("step-5", "s", "u")
+        llm_gateway.chat("model-a", "s", "u")
     assert c.calls == 3 and not list((env / "cache").glob("*.json"))
     assert all("required 'deepseek'" in r["error"] for r in _log(env))
 
 
 def test_require_served_ignores_cached_substituted_answer(env, monkeypatch):
     """An answer cached from a substituted model must not be replayed once a served model is required."""
-    c = _use(monkeypatch, FakeClient(content="from-step"))
-    llm_gateway.chat("step-5", "s", "u")  # cached with served_model "served-step-5"
-    monkeypatch.setenv("FLX_REQUIRE_SERVED", "served-step")
-    assert llm_gateway.chat("step-5", "s", "u") == "from-step" and c.calls == 1  # matches: cache reused
+    c = _use(monkeypatch, FakeClient(content="from-model-a"))
+    llm_gateway.chat("model-a", "s", "u")  # cached with served_model "served-model-a"
+    monkeypatch.setenv("FLX_REQUIRE_SERVED", "served-model")
+    assert llm_gateway.chat("model-a", "s", "u") == "from-model-a" and c.calls == 1  # matches: cache reused
     monkeypatch.setenv("FLX_REQUIRE_SERVED", "deepseek")
     with pytest.raises(llm_gateway.LLMUnavailable):
         monkeypatch.setenv("FLX_LLM_MAX_RETRIES", "0")
-        llm_gateway.chat("step-5", "s", "u")  # does not match: cache skipped, network answers wrongly, refused
+        llm_gateway.chat("model-a", "s", "u")  # does not match: cache skipped, network answers wrongly, refused
     assert c.calls == 2
 
 
 def test_require_served_accepts_matching_model(env, monkeypatch):
     c = _use(monkeypatch, FakeClient(content="ok"))
     monkeypatch.setenv("FLX_REQUIRE_SERVED", "deepseek")
-    assert llm_gateway.chat("nvidia-deepseek-x", "s", "u") == "ok"
+    assert llm_gateway.chat("host-b-deepseek-x", "s", "u") == "ok"
     assert c.calls == 1 and _log(env)[0]["error"] is None
 
 
@@ -164,7 +164,7 @@ def test_non_retryable_api_error_is_logged_and_raised(env, monkeypatch):
 def test_config_tag_and_max_tokens_separate_cache(env, monkeypatch):
     c = _use(monkeypatch, FakeClient())
     llm_gateway.chat("m", "s", "u")
-    monkeypatch.setenv("FLX_CONFIG_TAG", "proxy-v2")
+    monkeypatch.setenv("FLX_CONFIG_TAG", "settings-v2")
     llm_gateway.chat("m", "s", "u")
     llm_gateway.chat("m", "s", "u", max_tokens=50)
     assert c.calls == 3

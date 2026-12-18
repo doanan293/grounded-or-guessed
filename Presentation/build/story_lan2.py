@@ -274,14 +274,13 @@ def pages(bd) -> None:
     groups = []
     for mm, lab in (("semloc", cite("semloc")), ("semloc_no_prior", "SemLoc−Bonus"), ("llm_guess", "Chỉ dòng LLM đoán"),
                     ("llm_coverage", "FailLoc+Cov"), ("llm_tests", "FailLoc")):
-        c = ORANGE if mm == "llm_tests" else NAVY if mm == "semloc" else GREY
-        groups.append((lab, [("mã gốc", rv(mm, "orig_acc1_mean"), rv(mm, "orig_acc3_mean"), GREY),
-                             ("đổi tên", rv(mm, "renamed_acc1_mean"), rv(mm, "renamed_acc3_mean"), c)],
-                       f"{sg(rv(mm, 'd_acc3'))} @3"))
-    bd.A("doi_ten.svg", viz.grouped_bars("doi-ten", 30, 96, 900, groups, label_w=180, sub_w=70, bar_h=22, gap=3, group_gap=7))
-    bd.A("doi_ten.svg", _note(30, 380, [f"{ren['semloc']['n']} chương trình của tập test, nhãn đã chuẩn hóa. Trên: Acc@1, dưới (sáng hơn): Acc@3 (%)."],
-                               size=12, gid="chu-giai-doi-ten", w=900))
-    bd.A("doi_ten.svg", P("doi-ten-giai-thich", 30, 400, 900, [
+        groups.append((lab, [("", rv(mm, "orig_acc3_mean"), None, GREY), ("", rv(mm, "renamed_acc3_mean"), None, NAVY)],
+                       f"{sg(rv(mm, 'd_acc3'))}"))
+    bd.A("doi_ten.svg", viz.grouped_bars("doi-ten", 30, 100, 900, groups, label_w=180, sub_w=0, bar_h=18, gap=4, group_gap=12,
+                                         size=13, legend=[("Mã gốc", GREY), ("Mã đã đổi tên", NAVY)],
+                                         legend_note=f"Acc@3 (%), {ren['semloc']['n']} chương trình của tập test, nhãn đã chuẩn hóa",
+                                         chip_head="Thay đổi"))
+    bd.A("doi_ten.svg", P("doi-ten-giai-thich", 30, 394, 900, [
         ("", "SemLoc−Bonus giảm nhiều nhất vì ràng buộc LLM viết dựa vào tên gợi ý. FailLoc gần như không đổi: LLM không "
              "thắng nhờ nhớ bộ dữ liệu."),
     ], size=15))
@@ -297,13 +296,15 @@ def pages(bd) -> None:
     band(bd, "ho_mo_hinh.svg", 5, rq=rqs(bd, "RQ4", "RQ5"))
     groups = []
     for fam, v in fams.items():
-        bars_ = [("SemLoc−Bonus", v["semloc_no_prior"], None, "#C9C8F4"), (cite("semloc"), v["semloc"], None, NAVY)]
+        bars_ = [("", v["semloc_no_prior"], None, "#C9C8F4"), ("", v["semloc"], None, NAVY)]
         if "llm_tests" in v:
-            bars_.append(("FailLoc", v["llm_tests"], None, ORANGE))
+            bars_.append(("", v["llm_tests"], None, ORANGE))
         groups.append((fam, bars_, f"{sg(v['llm_tests'] - v['semloc'])}" if "llm_tests" in v else None))
-    bd.A("ho_mo_hinh.svg", viz.grouped_bars("ho", 30, 92, 900, groups, label_w=180, sub_w=130, bar_h=11, gap=1, group_gap=8))
-    bd.A("ho_mo_hinh.svg", P("ho-giai-thich", 30, 308 if len(fams) <= 5 else 372, 900, [
-        ("", f"Acc@1 trên {r3['n_families']} chương trình của tập test. Ô cam: FailLoc trừ SemLoc (điểm)."),
+    bd.A("ho_mo_hinh.svg", viz.grouped_bars("ho", 30, 100, 900, groups, label_w=180, sub_w=0, bar_h=11, gap=2, group_gap=10,
+                                            size=11, legend=[("SemLoc−Bonus", "#C9C8F4"), (cite("semloc"), NAVY), ("FailLoc", ORANGE)],
+                                            legend_note=f"Acc@1 (%), {r3['n_families']} chương trình của tập test",
+                                            chip_head="FailLoc − SemLoc"))
+    bd.A("ho_mo_hinh.svg", P("ho-giai-thich", 30, 318 if len(fams) <= 5 else 412, 900, [
         ("", f"SemLoc−Bonus thấp hơn SemLoc ở {n_drop}/{len(fams)} họ: hạng 1 của SemLoc dựa vào dòng LLM đoán ở mọi mô hình. "
              f"FailLoc hơn SemLoc rõ ở {len(clear)} họ, ngang nhau ở " + ", ".join(close) + "."),
     ], size=15))

@@ -276,6 +276,45 @@ def rq2_by_label_table() -> str:
     return "\n".join(lines) + "\n"
 
 
+def strata_table() -> str:
+    """FailLoc vs. SemLoc and SemLoc's bonus, by label-validation status and by program group (data/strata.csv)."""
+    rows = {(r["grouping"], r["gt"], r["group"]): r for r in _rows("strata.csv")}
+    het = {(r["grouping"], r["gt"], r["contrast"], r["metric"]): r for r in _rows("strata_heterogeneity.csv")}
+
+    def d(r, c, k):
+        return (f"{100 * float(r[f'{c}_d{k}']):+.1f}{{\\scriptsize\\,[{100 * float(r[f'{c}_d{k}_lo']):.1f}, "
+                f"{100 * float(r[f'{c}_d{k}_hi']):.1f}]}}")
+
+    blocks = [("repair_status", "repaired", "Repaired labels, by repair status",
+               [("confirmed", "Confirmed by execution"), ("corrected", "Moved by execution"), ("unverified", "Unverified")]),
+              ("repair_status", "reviewed", "Same programs, reviewed labels",
+               [("confirmed", "Confirmed by execution"), ("corrected", "Moved by execution"), ("unverified", "Unverified")]),
+              ("review_source", "reviewed", "Reviewed labels, by source of the label",
+               [("llm_label", "Original kept (LLM pre-review)"), ("llm_either", "Either line (LLM pre-review)"),
+                ("human", "Team review"), ("override", "Execution override")]),
+              ("length_tercile", "repaired", "Repaired labels, by program length",
+               [("short", "Short third"), ("medium", "Middle third"), ("long", "Long third")]),
+              ("template_family", "repaired", "Repaired labels, by template family",
+               [("singleton", "Own template"), ("family>=2", "Shared template")])]
+    lines = [r"\begin{tabular}{lrrrrrll}", r"\toprule",
+             r" & & \multicolumn{2}{c}{SemLoc} & \multicolumn{2}{c}{FailLoc} & \multicolumn{2}{c}{$\Delta$ FailLoc $-$ SemLoc} \\",
+             r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+             r"Stratum & $n$ & Acc@1 & Acc@3 & Acc@1 & Acc@3 & Acc@1 & Acc@3 \\", r"\midrule"]
+    for grouping, gt, title, groups in blocks:
+        h1, h3 = het[(grouping, gt, "failloc_vs_semloc", "acc1")], het[(grouping, gt, "failloc_vs_semloc", "acc3")]
+        lines.append(rf"\multicolumn{{8}}{{l}}{{\textit{{{title}}} (heterogeneity $p_\mathrm{{Holm}}$: "
+                     rf"Acc@1 {float(h1['p_holm']):.3f}, Acc@3 {float(h3['p_holm']):.3f})}} \\")
+        for g, name in groups:
+            r = rows.get((grouping, gt, g))
+            if r is None:
+                continue
+            lines.append(f"\\quad {name} & {r['n']} & {pct(r['semloc_acc1'])} & {pct(r['semloc_acc3'])} & "
+                         f"{pct(r['llm_tests_acc1'])} & {pct(r['llm_tests_acc3'])} & "
+                         f"{d(r, 'failloc_vs_semloc', 1)} & {d(r, 'failloc_vs_semloc', 3)} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
 def rq3_families_table() -> str:
     rows = [r for r in _rows("rq3_families.csv") if r["gt"] == "repaired"]
     fams = list(dict.fromkeys(r["family"] for r in rows))
@@ -411,6 +450,16 @@ def pareto_figure(path: Path, lang: str = "en") -> None:
 
 # Vietnamese report: same tables, labels translated (guide: Việt hóa thuật ngữ) and decimal commas.
 VI = [
+    ("Repaired labels, by repair status", "Nhãn đã chuẩn hóa, theo trạng thái sửa"),
+    ("Confirmed by execution", "Thực thi xác nhận"), ("Moved by execution", "Thực thi dời nhãn"),
+    ("Unverified", "Chưa kiểm chứng"), ("Same programs, reviewed labels", "Cùng các chương trình, nhãn đã rà soát"), ("Reviewed labels, by source of the label", "Nhãn đã rà soát, theo nguồn của nhãn"),
+    ("Original kept (LLM pre-review)", "Giữ nhãn gốc (LLM rà trước)"), ("Either line (LLM pre-review)", "Một trong hai dòng (LLM rà trước)"),
+    ("Team review", "Nhóm duyệt"), ("Execution override", "Thực thi ghi đè"),
+    ("Repaired labels, by program length", "Nhãn đã chuẩn hóa, theo độ dài chương trình"),
+    ("Short third", "Một phần ba ngắn nhất"), ("Middle third", "Một phần ba giữa"), ("Long third", "Một phần ba dài nhất"),
+    ("Repaired labels, by template family", "Nhãn đã chuẩn hóa, theo họ khuôn mẫu"),
+    ("Own template", "Khuôn mẫu riêng"), ("Shared template", "Chung khuôn mẫu"),
+    ("heterogeneity", "kiểm định đồng nhất"), ("Stratum &", "Tầng &"),
     ("Test name & Error message", "Tên test & Thông báo lỗi"),
     ("yes & yes &", "có & có &"), ("yes & no &", "có & không &"), ("no & yes &", "không & có &"), ("no & no &", "không & không &"),
     ("Per-line coverage: FailLoc+Cov (FailLoc)", "Độ phủ từng dòng: FailLoc+Cov (so với FailLoc)"),
@@ -532,6 +581,8 @@ def main() -> None:
     (OUT / "rq_addons_nopav.tex").write_text(addons_table(include_pav=False))
     (OUT / "rq_static.tex").write_text(static_table())
     (OUT / "rq_label_audit.tex").write_text(label_audit_table())
+    if (DATA / "strata.csv").exists():
+        (OUT / "rq_strata.tex").write_text(strata_table())
     pareto_figure(OUT / "pareto.pdf")
     (OUT / "vi").mkdir(exist_ok=True)
     for f in sorted(OUT.glob("*.tex")):

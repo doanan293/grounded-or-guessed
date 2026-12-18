@@ -26,6 +26,7 @@ $PY scripts/label_audit.py > /dev/null
 $PY scripts/blind_review.py score > /dev/null
 $PY scripts/gt_sensitivity.py > /dev/null
 $PY scripts/rq2_ours.py > /dev/null
+$PY scripts/holm_main.py > /dev/null
 $PY scripts/rq2_tolerant.py > /dev/null
 $PY scripts/ablation_coverage.py > /dev/null
 $PY scripts/static_tools.py > /dev/null
@@ -39,6 +40,7 @@ $PY -W ignore scripts/rq3_bugsinpy.py > /dev/null
 $PY scripts/decompose.py --published --out data/rq_decomposition_published.csv > /dev/null
 $PY scripts/decompose.py --runs semloc_test_gemini_r1 semloc_test_gemini_r2 semloc_test_gemini_r3 --out data/rq_decomposition.csv > /dev/null
 $PY scripts/failure_cases.py > /dev/null
+$PY scripts/strata.py > /dev/null
 $PY scripts/pareto_data.py > /dev/null
 $PY scripts/figure_data.py > /dev/null
 $PY scripts/checklist.py > /dev/null

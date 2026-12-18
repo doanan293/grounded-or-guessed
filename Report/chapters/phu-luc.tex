@@ -1,0 +1,83 @@
+\chapter{Phiên bản SemLoc, prompt và quy trình duyệt nhãn}
+\label{chap:phu-luc}
+
+Hướng dẫn cài đặt và tái hiện kết quả nằm trong \texttt{Code/INSTALL.md} và \texttt{Code/REPRODUCE.md} của kho mã; bảng đầy đủ mọi biến thể nằm ở phụ lục bài báo.
+
+\section{Các phiên bản SemLoc}
+\label{sec:phien-ban}
+Mọi số của nhóm nói về bài báo SemLoc phiên bản một (arXiv v1, 31/03/2026) và artifact ở commit \texttt{c1db564}
+(02/04/2026; đến 17/12/2026 vẫn là commit mới nhất của kho mã công khai). Phiên bản hai (arXiv v2, 27/10/2026) đánh giá
+trên dữ liệu mới (809 lỗi thật từ 750 dự án, và QuixBugs), bỏ SemFault-250 và BugsInPy. Bảng~\ref{tab:phien-ban} cho biết phát
+hiện nào của nhóm còn đúng. Nhóm đối chiếu theo bài báo v2; chạy lại v2 cần gọi mô hình nên để ở hướng tiếp theo; chi tiết và
+nguồn ở \texttt{Reference/notes/semloc-versions.md}.
+
+\begin{table}[H]
+\centering
+\caption{Phát hiện của nhóm trên SemLoc v1 và điều SemLoc v2 báo cáo}
+\label{tab:phien-ban}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+Phát hiện trên v1 (bài báo, artifact, log) & v2 & Kết luận \\
+\midrule
+Điểm thưởng +\ConstPriorWeight{} đưa dòng LLM đoán lên hạng 1 ở mọi chương trình; phần phương pháp không mô tả &
+Không còn ``prior''; xếp hạng ba tầng được nêu trong phương pháp: dòng đã xác minh, rồi dòng ứng viên của LLM, rồi bằng chứng
+ràng buộc. Chỉ dùng ứng viên: \VerVTwoSemlocCandidateLinesAccOne/\VerVTwoSemlocCandidateLinesAccThree/\VerVTwoSemlocCandidateLinesAccFive{}
+so với SemLoc \VerVTwoSemlocAccOne/\VerVTwoSemlocAccThree/\VerVTwoSemlocAccFive{} (Acc@1/3/5) &
+Cơ chế vẫn còn và nay được mô tả; phần lớn độ chính xác vẫn đến từ dòng của LLM \\
+Bước phản thực tế không đổi thứ hạng nào, tốn \CostCfSharePct\% lượt gọi & Acc@1 \VerVTwoSemlocNoCfAccOne{} $\to$
+\VerVTwoSemlocAccOne{} khi có bước này; v1 từng báo +\VerVOneSemlocCfGainAccOne{} điểm & Khớp: tác dụng nhỏ \\
+Bài báo nói phá hòa kiểu xấu nhất; mã phá hòa theo thứ tự dòng & Nói xếp dòng hòa vào hạng xấu nhất của nhóm &
+Chưa chạy lại trên v2 \\
+Delta debugging \RqOneDdAuthorAllAccOne\% chỉ khi chấm theo hạng 1; chấm công bằng \RqOneDdFairAllAccOne\% &
+\VerVTwoDeltaDebuggingAccOne/\VerVTwoDeltaDebuggingAccThree/\VerVTwoDeltaDebuggingAccFive & Cách chấm có vẻ đã sửa \\
+Một prompt có kiểm thử thất bại thắng SemLoc ở Acc@1 & Một lượt gọi nhận mọi đầu vào của SemLoc:
+\VerVTwoSemlocNoSemanticIndexingAccOne{} so với \VerVTwoSemlocAccOne{} Acc@1, không có ý nghĩa ở mọi mô hình &
+Khớp, trên dữ liệu và mô hình khác \\
+\LabaudAllMoved{}/\LabaudAllN{} nhãn SemFault-250 bị dời khi rà soát & Không dùng SemFault-250 & Không áp dụng \\
+Hai lỗi của bộ chạy BugsInPy & Không dùng BugsInPy & Không áp dụng \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Các prompt}
+\label{sec:prompt}
+
+\subsection{FailLoc (phương pháp đề xuất) và biến thể có độ phủ}
+
+Thông điệp hệ thống yêu cầu trả lời đúng định dạng JSON. Biến thể có độ phủ thêm dòng giải thích chú thích (đánh dấu
+\texttt{[cov]} dưới đây) và chú thích \texttt{[f=…/p=…]} ở cuối mỗi dòng mã; mọi phần khác giống hệt.
+\begin{lstlisting}[numbers=none]
+You are a fault-localization assistant. Reply with JSON only:
+{"lines": [<line numbers, most suspicious first, at most 5>]}
+
+The program below has exactly one faulty line. <n_fail> tests fail and <n_pass> pass.
+[cov] Each line is annotated with [f=<number of failing tests that execute it>/p=<number of passing tests>].
+<numbered source>
+Failing tests:
+- <test name>: <first error line>
+Return the five most suspicious line numbers, most suspicious first.
+\end{lstlisting}
+
+\subsection{Đề xuất bản sửa (bộ phán định nhãn và đề xuất rồi kiểm chứng)}
+
+\begin{lstlisting}[numbers=none]
+You fix one-line bugs in Python. Reply with JSON only:
+{"kind": "replace" | "insert_after", "code": "<one line of Python, no indentation>"}
+
+Program (line-numbered): <numbered source>
+Failing tests: <pytest failure summary>
+Assume the bug is at line <n>. Give the single line that should replace line <n> (or, if code is missing,
+the line to insert after line <n>) so that all tests pass. Make the smallest possible change (ideally one
+or two tokens) and keep everything else identical. Attempt <k>.
+\end{lstlisting}
+
+\section{Quy trình duyệt nhãn}
+\label{sec:quy-trinh-duyet}
+
+Mỗi thành viên nhận một tệp gồm các ca được giao (\texttt{Paper/analysis/gt-review/duyet-lan-1-co-goi-y/}). Mỗi ca có liên kết tới
+chương trình và kiểm thử, đoạn mã quanh các dòng ứng viên, và nhận định của LLM để tham khảo; các dòng ứng viên được ký
+hiệu G (nhãn gốc), S (dòng bộ phán định dời tới) và F (dòng LLM đề xuất). Người duyệt ghi vào cột \texttt{answer} một hay
+nhiều chữ (ví dụ \texttt{G+F} cho lỗi hai dòng) hoặc một số dòng khác, và có thể ghi \texttt{?} nếu không chắc. Bộ nhãn
+đã rà soát được dựng tự động từ các tệp này (\texttt{Code/scripts/build\_reviewed\_gt.py}); các ca trưởng nhóm sửa được liệt
+kê trong mã kèm lý do.

@@ -68,6 +68,18 @@ aggregate Shapley value is the mean of per-program values, which lets us bootstr
 template cluster. An extended game adds raw Ochiai (added with weight one) and counterfactual re-ranking as two more
 players; its grand coalition is a different system from SemLoc.
 
+\begin{proposition}\label{prop:dominance}
+Every SemLoc spectrum score lies in $[0,1]$. Hence, with the bonus $\beta=\ConstPriorWeight>1$, (i) the guessed line $g$
+ranks strictly first whatever the test outcomes, and (ii) SemLoc hits a labelled line $f$ at Acc@$k$ if and only if $f=g$
+or $f$ is among the top $k-1$ lines other than $g$ by spectrum score.
+\end{proposition}
+\begin{corollary}\label{cor:split}
+If every program has a guess, the Acc@1 game has the closed form $\phi_{\text{spectrum}}=\tfrac12\,v(\{\text{spectrum}\})$
+and $\phi_{\text{guess}}=v(\{\text{guess},\text{spectrum}\})-\tfrac12\,v(\{\text{spectrum}\})$: the spectrum's marginal
+contribution next to the guess is zero, and its Shapley credit is half of what it reaches alone.
+\end{corollary}
+Proofs are in Appendix~\ref{app:proofs}; unit tests check both on random score vectors and on the reported split.
+
 \subsection{Methods compared}
 \textbf{FailLoc (ours).} FailLoc (failure-guided localization) is one call at $T=\ConstTemperature$ whose prompt gives the line-numbered program, the
 numbers of failing and passing tests, the statement that the program has exactly one faulty line, and each failing

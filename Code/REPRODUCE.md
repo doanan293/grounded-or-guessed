@@ -7,7 +7,7 @@ Four levels, from cheapest to most expensive. Levels 0–2 need no LLM and no ne
 | 0 | LaTeX tables, figure and number macros from the committed CSVs | this repository | `python scripts/make_tables.py && python scripts/make_numbers.py` |
 | 1 | every CSV in `data/` from the archived run outputs | + the run archive (`grounded-or-guessed-runs-<date>.tar.gz`) | `tar xzf grounded-or-guessed-runs-*.tar.gz && scripts/regenerate_all.sh` |
 | 2 | the SemLoc / baseline runs themselves, replaying every LLM answer from the cache | + the run archive | `FLX_LLM_OFFLINE=1 scripts/run_semloc.sh <new empty workdir> gemini-3.8-flash-high 0.8 semloc_test_gemini_r1` (workdir from `flx.workdir.make_workdir`) |
-| 3 | fresh runs | an OpenAI-compatible LLM endpoint (`.env.example`, `infra/proxy/`) | same as level 2 without `FLX_LLM_OFFLINE`, with **new run ids** |
+| 3 | fresh runs | the provider's OpenAI-compatible API and a key (`.env.example`) | same as level 2 without `FLX_LLM_OFFLINE`, with **new run ids** |
 
 Level 1 is checked end to end from a fresh clone and a fresh virtualenv: the regenerated `data/` CSVs, the LaTeX tables
 and the number macros in `../Paper/generated/` are byte-identical to the committed ones, and `check_claims.py` reports 0
@@ -26,7 +26,7 @@ The same check runs offline in Docker, with the package versions of the developm
 ```bash
 docker build -f Code/Dockerfile -t grounded-or-guessed .
 docker run --rm grounded-or-guessed                                    # unit tests
-RUNS=/path/to/grounded-or-guessed-runs-20261208.tar.gz             # the run archive downloaded from Zenodo
+RUNS=/path/to/grounded-or-guessed-runs-20261212.tar.gz             # the run archive downloaded from Zenodo
 docker run --rm -v "$(realpath "$RUNS"):/runs.tar.gz:ro" grounded-or-guessed bash -c \
   "tar xzf /runs.tar.gz && scripts/verify_regen.sh"
 ```
@@ -34,8 +34,8 @@ docker run --rm -v "$(realpath "$RUNS"):/runs.tar.gz:ro" grounded-or-guessed bas
 The image holds `Code/` (without `runs/`) and the three things outside it that the scripts read or write:
 `Paper/generated/` (the tables, number macros and figures they write), `Paper/analysis/` (each reviewer's label answers
 and the claim files `check_claims.py` checks) and `Reference/notes/evaluation-checklist.md`. It has no report, paper or
-slide sources, so the slide tests are not collected there. Last checked on 2026-12-09: 225 tests pass and
-`verify_regen OK: 508 files`.
+slide sources, so the slide tests are not collected there. Last checked on 2026-12-17: 227 tests pass and
+`verify_regen OK: 514 files`.
 
 Level 2 works from any directory: prompts carry no absolute paths, and the cache key is
 sha256(model, system, user, temperature, run id). Use the original run id (e.g. `semloc_test_gemini_r1`) to replay
@@ -47,11 +47,11 @@ that repeat; a cache miss in offline mode stops with `offline cache miss` instea
 |---|---|---|---|
 | RQ1 audit: author vs fair scoring, hidden guess bonus, DD | `data/rq1_audit.csv`, `data/rq1a_table.csv` | `scripts/rq1_audit.py` | `rq1_audit.tex` |
 | Ground-truth repair (SemFault-250-verified) and its effect | `data/semfault_verified_gt.json`, `data/rq_gt_sensitivity.csv` | `scripts/verify_gt.py` (LLM proposer), `scripts/gt_sensitivity.py` | — |
-| RQ2–RQ3 on our runs, by fault label, Δ with cluster-bootstrap CI | `data/rq2_ours.csv` | `scripts/rq2_ours.py` | `rq2_ours.tex`, `rq2_by_label.tex` |
-| Grounded vs guessed (Shapley) | `data/rq_decomposition.csv`, `data/rq_decomposition_published.csv` | `scripts/decompose.py` | `rq_decomposition_*.tex` |
-| RQ4a BugsInPy | `data/rq3_bugsinpy.csv` | `scripts/rq3_bugsinpy.py` | `rq3_bugsinpy.tex` |
-| RQ4b renamed programs | `data/rq3_renamed.csv` | `scripts/rq3_renamed.py` | `rq3_renamed.tex` |
-| RQ4c model families | `data/rq3_families.csv` | `scripts/rq3_families.py` | `rq3_families.tex` |
+| RQ2, RQ4: our runs on the three label sets, Δ with cluster-bootstrap CI | `data/rq2_ours.csv` | `scripts/rq2_ours.py` | `rq2_ours.tex`, `rq2_by_label.tex` |
+| RQ3 grounded vs guessed (Shapley) | `data/rq_decomposition.csv`, `data/rq_decomposition_published.csv` | `scripts/decompose.py` | `rq_decomposition_*.tex` |
+| RQ5 BugsInPy | `data/rq3_bugsinpy.csv` | `scripts/rq3_bugsinpy.py` | `rq3_bugsinpy.tex` |
+| RQ5 renamed programs | `data/rq3_renamed.csv` | `scripts/rq3_renamed.py` | `rq3_renamed.tex` |
+| RQ5 model families | `data/rq3_families.csv` | `scripts/rq3_families.py` | `rq3_families.tex` |
 | Cost and Pareto figure | `data/llm_cost.csv`, `data/pareto.csv` | `scripts/llm_cost.py`, `scripts/pareto_data.py` | `pareto.pdf` |
 | Failure analysis | `data/failure_signals.csv`, `data/failure_cases.csv`, `data/failure_tolerance.csv` | `scripts/failure_cases.py` | `../Paper/analysis/failure-analysis.md` |
 | Evaluation checklist | `data/checklist_matrix.csv` | `scripts/checklist.py` | `../Reference/notes/evaluation-checklist.md` |

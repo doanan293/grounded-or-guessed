@@ -26,17 +26,7 @@ about a quarter of fix attempts at plausible but non-faulty lines yield a test-p
 spectrum carries signal beyond the first position (Table~\ref{tab:dec}): at Acc@3 most of SemLoc's accuracy is
 grounded.
 
-\textbf{Methodological stance.} The study follows critical rationalism: every hypothesis and contribution was
-written with a refutation condition before the test split was run (the tolerant metric of Appendix~\ref{app:tolerant} was chosen afterwards)~\cite{popper1959logic}, and refuted ones (coverage
-helps; verification, voting and static analysis close the gap) are reported as results. A headline accuracy is a weak
-test of grounding, since it stays high when grounding is absent~\cite{mayo2018statistical}; ablation, per-program
-Shapley decomposition, renaming and execution-checked labels are tests that could have failed. A multi-step pipeline must
-beat the simplest practice that does the same job~\cite{fu2017easy}. Accuracy measures localization only if labels, the
-denominator and tie handling are valid~\cite{shadish2002experimental}, so we treat the benchmark itself as a hypothesis.
-In ACM's terms~\cite{acm2020badging}, RQ1 is a reproduction (a different team, the authors' own artifact and logs),
-RQ2--RQ4 keep the artifact but change the model and the labels, and RQ5 moves toward replication (real bugs, renamed
-code, six models); intervals
-resample programs by template cluster~\cite{arcuri2011practical}.
+\textbf{Methodological stance.} Every hypothesis and contribution had a refutation condition fixed before the test split was run, and refuted ones are reported as results (Appendix~\ref{app:stance}).
 
 Table~\ref{tab:checklist} lists seven checks for evaluating LLM-based fault localization; each changed at least one number in
 this study.
@@ -67,19 +57,16 @@ labels are LLM-suggested; in the first round reviewers saw the suggestion and ag
 cases, so that round may be anchored on it. The blind re-review supports the labels, but it covers a sample of \BlindBlindAllPrograms{} programs, excludes
 \BlindAnswersExcluded{} non-blind answers and limits choices to the listed candidates. All reviewers are authors of this paper. The reviewed labels are
 therefore not fully independent of LLM judgment and may favor LLM-based methods, so we state main results on the original and
-repaired labels, where no LLM decides the final line. Two-line labels (\LabaudAllTwoLine{} programs) make the reviewed
-Acc@$k$ slightly easier. Line-level Acc@1 depends on whether a guard or the guarded statement is labeled; we report tolerant
-variants. The single prompt is ours, fixed before seeing test results. The knobs of propose-and-verify were selected on the
-dev split and then applied unchanged to the test split. An earlier version of our scorer removed SemLoc's prior by
-floating-point subtraction and compared scores exactly, so rounding noise broke ties and inflated SemLoc$-$Bonus at Acc@1;
-ranks now treat scores within $10^{-9}$ as tied, a unit test pins this, and every table was regenerated.
+repaired labels, where no LLM decides the final line. The single prompt is ours, fixed before seeing test results. The knobs of propose-and-verify were selected on the
+dev split and then applied unchanged to the test split. The split is by program, so \StrataDevOverlapRepairedSharedWithDevN{} test programs share a template cluster with dev;
+on the other \StrataDevOverlapRepairedTestOnlyN{} FailLoc still leads SemLoc at Acc@1 by \StrataDevOverlapRepairedTestOnlyFaillocVsSemlocDOne{} [\StrataDevOverlapRepairedTestOnlyFaillocVsSemlocDOneLo, \StrataDevOverlapRepairedTestOnlyFaillocVsSemlocDOneHi] points (repaired; original \StrataDevOverlapOriginalTestOnlyFaillocVsSemlocDOne{} [\StrataDevOverlapOriginalTestOnlyFaillocVsSemlocDOneLo, \StrataDevOverlapOriginalTestOnlyFaillocVsSemlocDOneHi]). Ties are scores within $10^{-9}$, which fixed an earlier floating-point tie bug (unit-tested; all tables regenerated).
 
-We evaluate the first version of SemLoc (31 March 2026) and its SemFault-250 benchmark; a second version (27 October 2026) reports on a different benchmark of 809 real bugs, so our numbers do not carry over to it. That version reports that an LLM given all of SemLoc's inputs in one question matches it at Acc@1, with a difference that is not significant for any model; this agrees with our single-prompt result, though on other data and models. Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
+We evaluate the first version of SemLoc (31 March 2026) and SemFault-250; the second version (27 October 2026) reports on 809 other real bugs, so our numbers do not carry over, though its finding that one prompt with all of SemLoc's inputs matches SemLoc at Acc@1 agrees with ours (Appendix~\ref{app:versions}). Externally, test names in SemFault-250 state intent unusually clearly; on suites with generic names the
 single prompt's advantage may shrink. Hiding the names from FailLoc (Table~\ref{tab:inputs}) costs little on SemFault-250
 when the error line is kept, but on BugsInPy the error line carries the signal, and matching name words to code reaches only
-Acc@3 \LeakRepairedAccThree\%, so the names do not leak the faulty line literally. We did not hide names from SemLoc. Every program is one function, and
+Acc@3 \LeakRepairedAccThree\%, so the names do not leak the faulty line literally. Hiding them from SemLoc needs new LLM runs and is left to future work. Every program is one function, and
 for real bugs the target function is taken from the developer fix, so localizing the function within a project, the
 hard part on large code bases, is not evaluated. Real bugs come from one project (31 youtube-dl bugs). The main comparison, the signal ablations, the
-decomposition and the renaming study use one model; the model-family subset is small (48--50 programs), so its CIs are wide; models run at provider-default
+decomposition and the renaming study use one model, since each extra model means rerunning every method three times; the model-family subset is small (48--50 programs), so its CIs are wide; models run at provider-default
 reasoning. Renaming changes identifiers and comments but not structure or test names, so memorization of templates is
 not fully excluded.

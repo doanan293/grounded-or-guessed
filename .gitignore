@@ -22,8 +22,9 @@ __pycache__/
 # LaTeX build outputs
 Paper/**/main.pdf
 Paper/**/main-*.pdf
-# proxy config holds API keys
-Code/infra/proxy/config.yaml
+Report/main.pdf
+# local endpoint settings (hold keys)
+Code/infra/
 
 # Course material: the PDFs stay out of the repo; their markdown conversions (with images) are committed.
 # The three assigned papers are kept as PDFs in Reference/papers/.
