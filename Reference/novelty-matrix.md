@@ -41,7 +41,7 @@ Hàng in đậm ở cột cuối là chỗ chưa công trình nào trong danh s�
 
 ## 3. Giới hạn của tính mới (tự đánh giá)
 
-- **Đối tượng hẹp:** kiểm toán một công cụ (SemLoc v1) trên một benchmark chính. Phân rã C3 mới minh họa trên SemLoc; áp dụng cho hệ khác (ví dụ SemLoc v2, AutoFL) là việc tiếp theo.
+- **Đối tượng hẹp:** kiểm toán một công cụ (SemLoc v1) trên một benchmark chính. Phân rã C3 đã làm trên SemLoc v1 và trên kết quả công bố của SemLoc v2; áp dụng cho hệ khác (ví dụ AutoFL) là việc tiếp theo.
 - **Chồng lấn với SemLoc v2:** v2 ra sau khi nhóm bắt đầu. Nó công bố một baseline một prompt ngang SemLoc ở Acc@1. Điểm mới của C4 vì vậy không nằm ở việc "có baseline một prompt" mà ở: kiểm thử thất bại là tín hiệu (ablation), so chi phí, và mốc thắng trên lỗi thật. Xem `notes/semloc-versions.md`.
 - **Đổi tên định danh** đã được haroon2026localizability làm ở quy mô lớn hơn; thí nghiệm của nhóm chỉ là kiểm tra độ bền, không phải đóng góp.
 - **FuseFL** đã so tổ hợp đầu vào (kết quả SBFL, kết quả kiểm thử, mô tả mã) trên mã sinh viên. Điểm khác của nhóm là đặt mốc đó cạnh một pipeline nhiều bước và đo chi phí, không phải bản thân ý tưởng đưa kiểm thử vào prompt.

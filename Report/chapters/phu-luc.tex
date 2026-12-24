@@ -8,8 +8,13 @@ Hướng dẫn cài đặt và tái hiện kết quả nằm trong \texttt{Code/
 Mọi số của nhóm nói về bài báo SemLoc phiên bản một (arXiv v1, 31/03/2026) và artifact ở commit \texttt{c1db564}
 (02/04/2026; đến 17/12/2026 vẫn là commit mới nhất của kho mã công khai). Phiên bản hai (arXiv v2, 27/10/2026) đánh giá
 trên dữ liệu mới (809 lỗi thật từ 750 dự án, và QuixBugs), bỏ SemFault-250 và BugsInPy. Bảng~\ref{tab:phien-ban} cho biết phát
-hiện nào của nhóm còn đúng. Nhóm đối chiếu theo bài báo v2; chạy lại v2 cần gọi mô hình nên để ở hướng tiếp theo; chi tiết và
-nguồn ở \texttt{Reference/notes/semloc-versions.md}.
+hiện nào của nhóm còn đúng. Nhóm đọc bài báo v2 và phần mã xếp hạng, chấm điểm trong artifact v2
+(\url{https://doi.org/10.5281/zenodo.23119381}), nhưng chưa chạy v2 với lượt gọi mô hình mới. Từ kết quả tác giả công bố
+(\VerdecAccOneRuns{} lượt chạy, \VerdecAccOnePrograms{} lỗi), nhóm dựng lại thứ hạng của riêng dòng LLM đề xuất, của riêng bằng chứng
+ràng buộc, và của cả hai (SemLoc không có bước phản thực tế); cả \VerdecAccOneCells{} thứ hạng trùng với tác giả. Ở Acc@1, riêng
+dòng LLM đạt \VerdecAccOneCandidates\%, riêng ràng buộc \VerdecAccOneConstraints\%, cả hai \VerdecAccOneBoth\%: giống Hệ quả~\ref{hq:shapley},
+ràng buộc không thêm gì ở hạng 1 khi đã có dòng LLM. Ở Acc@5 ràng buộc thêm rất ít (\VerdecAccFiveCandidates\% lên \VerdecAccFiveBoth\%).
+Chi tiết và nguồn ở \texttt{Reference/notes/semloc-versions.md}.
 
 \begin{table}[H]
 \centering
@@ -28,9 +33,9 @@ Cơ chế vẫn còn và nay được mô tả; phần lớn độ chính xác v
 Bước phản thực tế không đổi thứ hạng nào, tốn \CostCfSharePct\% lượt gọi & Acc@1 \VerVTwoSemlocNoCfAccOne{} $\to$
 \VerVTwoSemlocAccOne{} khi có bước này; v1 từng báo +\VerVOneSemlocCfGainAccOne{} điểm & Khớp: tác dụng nhỏ \\
 Bài báo nói phá hòa kiểu xấu nhất; mã phá hòa theo thứ tự dòng & Nói xếp dòng hòa vào hạng xấu nhất của nhóm &
-Chưa chạy lại trên v2 \\
+Đã sửa: bộ chấm v2 xếp dòng hòa vào vị trí cuối nhóm \\
 Delta debugging \RqOneDdAuthorAllAccOne\% chỉ khi chấm theo hạng 1; chấm công bằng \RqOneDdFairAllAccOne\% &
-\VerVTwoDeltaDebuggingAccOne/\VerVTwoDeltaDebuggingAccThree/\VerVTwoDeltaDebuggingAccFive & Cách chấm có vẻ đã sửa \\
+\VerVTwoDeltaDebuggingAccOne/\VerVTwoDeltaDebuggingAccThree/\VerVTwoDeltaDebuggingAccFive & Đã sửa trong mã: hạng bằng cỡ tập tối thiểu \\
 Một prompt có kiểm thử thất bại thắng SemLoc ở Acc@1 & Một lượt gọi nhận mọi đầu vào của SemLoc:
 \VerVTwoSemlocNoSemanticIndexingAccOne{} so với \VerVTwoSemlocAccOne{} Acc@1, không có ý nghĩa ở mọi mô hình &
 Khớp, trên dữ liệu và mô hình khác \\

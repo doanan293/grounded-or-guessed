@@ -10,7 +10,7 @@ Nhóm tự đánh giá theo thang 8 tiêu chí trong thông báo cuối kỳ (`I
 | 2 | Phát biểu bài toán và câu hỏi nghiên cứu | 1,0 | 0,95 | Mục "Phát biểu bài toán" có định nghĩa hình thức (bộ định vị, hạng, Acc@k, chênh lệch cặp); 5 RQ; giả thuyết H1–H3 có điều kiện bác bỏ viết trước khi chạy trên tập test |
 | 3 | Phương pháp, mô hình toán học, thuật toán và tính đúng | 2,5 | 2,35 | Mệnh đề 3.1 (dòng đoán luôn đứng hạng 1, đặc trưng hóa Acc@k) và Hệ quả 3.1 (dạng đóng của phân rã Shapley), có chứng minh và test; phân rã Shapley theo chương trình kèm độ phức tạp; FailLoc, CovGate, FailLoc+Verify định nghĩa bằng công thức; lỗi phá hòa số thực đã sửa và có test |
 | 4 | Thiết kế thực nghiệm, phân tích và kiểm định khoa học | 1,5 | 1,4 | Chia dev/test; lặp 3 lần; McNemar, Wilcoxon, bootstrap theo cụm khuôn mẫu, Holm; phân tích theo trạng thái nhãn và nhóm chương trình (kiểm định hoán vị); phân tích độ nhạy bỏ 21 chương trình test chung cụm với dev; ablation tín hiệu, đổi tên, lỗi thật, sáu họ mô hình |
-| 5 | Chất lượng công cụ và khả năng tái lập | 1,5 | 1,5 | `Code/INSTALL.md`, `Code/REPRODUCE.md`; chế độ Replay/Live; Docker; 296 test; `verify_regen.sh` sinh lại 514 tệp giống từng byte; gói dữ liệu trên Zenodo (DOI 10.5281/zenodo.24969419) có SHA-256 |
+| 5 | Chất lượng công cụ và khả năng tái lập | 1,5 | 1,5 | `Code/INSTALL.md`, `Code/REPRODUCE.md`; chế độ Replay/Live; Docker; 299 test; `verify_regen.sh` sinh lại 515 tệp giống từng byte; gói dữ liệu trên Zenodo (DOI 10.5281/zenodo.24969419) có SHA-256 |
 | 6 | Chất lượng bài báo khoa học | 1,0 | 0,95 | Một bản chính theo khuôn TMLR: 12 trang phần chính, 24 trang tổng; bản ẩn danh dựng từ cùng nguồn; Broader Impact, Data availability, khai báo dùng AI, CRediT |
 | 7 | Tính toàn vẹn và khả năng truy xuất bằng chứng | 0,5 | 0,5 | Mọi số trong bài và báo cáo là macro sinh từ `Code/data`; `lint_numbers.py` (0 số gõ tay); `Evidence/claims.csv` và `CLAIMS.md` (19 khẳng định, kiểm tự động); `check_claims.py` |
 | 8 | Năng lực bảo vệ và giải trình khoa học của cá nhân | 1,0 | 0,95 | Slide bảo vệ 33 trang có trang phân tích theo tầng, đối chiếu SemLoc v2 và trang trình diễn (`scripts/demo.sh`); tài liệu ôn chung `Presentation/chuan-bi-bao-ve.md` theo 5 việc mục 6; phân công chi tiết theo người trong `CONTRIBUTIONS.md`; điểm từng người do thầy đánh giá khi bảo vệ |
@@ -74,8 +74,8 @@ Nhóm tự đánh giá theo thang 8 tiêu chí trong thông báo cuối kỳ (`I
   - `Code/REPRODUCE.md`: cách sinh lại từng RQ.
 - **Chế độ chạy:** Replay (`FLX_LLM_OFFLINE=1`, không gọi mạng) và Live; Docker chạy được trên máy sạch.
 - **Kiểm chứng (chạy lại ngày 18/12/2026):**
-  - 296 test qua;
-  - `verify_regen.sh` sinh lại 514 tệp CSV, JSON, bảng và macro giống từng byte.
+  - 299 test qua;
+  - `verify_regen.sh` sinh lại 515 tệp CSV, JSON, bảng và macro giống từng byte.
 
 ### Tiêu chí 6. Bài báo (0,95/1,0)
 - **Một bản chính:** `Paper/paper.pdf`, khuôn TMLR `[preprint]`, 12 trang phần chính, 24 trang tổng. Bản ẩn danh (`make -C Paper paper-anon`) dựng từ cùng nguồn và có kiểm tra không lộ tên.

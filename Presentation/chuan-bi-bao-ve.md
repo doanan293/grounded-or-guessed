@@ -38,7 +38,7 @@ Một lệnh chạy cả ba bước, không gọi LLM, chưa đến 1 phút: **`
 | Chấm lại xếp hạng của FailLoc | `.venv/bin/flx-score data/rankings/direct_tests_test_gemini_r1.json` | Acc@1 44.0 / 63.7 / 95.0 |
 | Phát lại FailLoc không cần mạng | `FLX_LLM_OFFLINE=1 .venv/bin/python scripts/run_direct_cov.py --programs <5 chương trình> --model gemini-3.8-flash-high --run-id direct_err_test_gemini_r1 --no-coverage` | `5/5 programs, 0 failed` |
 | Kiểm mệnh đề | `uv run pytest -q tests/test_prior_dominance.py` | `3 passed` |
-| Sinh lại toàn bộ (nếu còn thời gian) | `scripts/verify_regen.sh` | `OK: 514 files` |
+| Sinh lại toàn bộ (nếu còn thời gian) | `scripts/verify_regen.sh` | `OK: 515 files` |
 
 Trước buổi bảo vệ: chạy thử `scripts/demo.sh` trên máy sẽ dùng, giải nén sẵn gói runs từ Zenodo (`Code/INSTALL.md` mục 4) và quay sẵn màn hình một lượt chạy để dự phòng.
 
@@ -65,6 +65,7 @@ Nhóm đã dùng hết kinh phí tự túc (khoảng 225 USD tiền gọi mô h�
 
 | Câu hỏi | Trả lời ngắn |
 |---|---|
+| SemLoc v2 còn dựa vào dòng LLM đoán không? | Còn. Nhóm đọc mã v2 và tính lại từ kết quả tác giả công bố (809 lỗi, 12 lượt chạy): riêng dòng LLM 80,8% Acc@1, thêm ràng buộc vẫn 80,8%. Nhóm chưa chạy v2 với lượt gọi LLM mới. |
 | Tên kiểm thử có "lộ" dòng lỗi không? | So khớp chữ giữa tên test và dòng mã chỉ đạt Acc@1 0%, Acc@3 5,8%; ẩn tên khỏi FailLoc thì giảm ít. |
 | FailLoc có nhớ benchmark không? | Đổi tên định danh (RQ5) không làm đổi kết luận. |
 | Vì sao chạy lại SemLoc không khớp nhật ký? | Khoảng 14/24 điểm Acc@3 chênh có ngay khi dùng chính ràng buộc của tác giả; nhật ký có 44 test thất bại mà mã phát hành cho qua. |

@@ -133,7 +133,7 @@ def pages(bd) -> None:
     ], size=15, h=300))
 
     # results by label status and program group (instructor's request for M9, final notice)
-    _title(bd, "theo_tang.svg", "FailLoc vẫn hơn SemLoc theo trạng thái nhãn và nhóm chương trình")
+    _title(bd, "theo_tang.svg", "FailLoc so với SemLoc theo trạng thái nhãn và nhóm chương trình")
     band(bd, "theo_tang.svg", 5, rq="RQ2")
     rows = [["Nhóm chương trình", "Số chương\ntrình", "SemLoc", "FailLoc", "FailLoc − SemLoc"]]
     for lab, grouping, gt, group in _STRATA_ROWS:
@@ -159,9 +159,11 @@ def pages(bd) -> None:
         ["Một prompt có test fail\nthắng SemLoc ở Acc@1", f"Một lượt gọi đủ đầu vào: {m('VerVTwoSemlocNoSemanticIndexingAccOne')}%\nso với {m('VerVTwoSemlocAccOne')}% Acc@1",
          "Khớp, trên dữ liệu\nvà mô hình khác"],
         ["Delta debugging chấm theo hạng 1", f"{m('VerVTwoDeltaDebuggingAccOne')} / {m('VerVTwoDeltaDebuggingAccThree')} / {m('VerVTwoDeltaDebuggingAccFive')} (Acc@1/3/5)",
-         "Cách chấm đã sửa"],
+         "Mã v2 đã sửa\ncách chấm"],
+        ["Ràng buộc không thêm gì ở hạng 1\nkhi đã có dòng LLM", f"Nhóm tính lại từ kết quả v2: riêng dòng LLM\n{m('VerdecAccOneCandidates')}%, thêm ràng buộc {m('VerdecAccOneBoth')}% Acc@1",
+         "Lặp lại trên v2"],
     ], head_h=36, row_h=58, fs=13,
-        note="v2 đánh giá trên bộ SemBugs (809 lỗi thật), không dùng SemFault-250; số v2 trích từ bài báo v2."))
+        note="v2 đánh giá trên bộ SemBugs (809 lỗi thật), không dùng SemFault-250; số v2 từ bài báo và artifact v2."))
 
     # live demo (final notice: reproduce one main result from source data)
     _title(bd, "demo_bv.svg", "Trình diễn: tái tạo kết quả chính từ dữ liệu, không gọi LLM")
@@ -175,7 +177,7 @@ def pages(bd) -> None:
         ["pytest test_prior_dominance", "3 passed: dòng đoán luôn hạng 1; phần Shapley của phổ = ½ độ chính xác"],
         ["run_direct_cov (offline)", "5/5 chương trình, xếp hạng trùng với bản đã công bố"],
     ], head_h=36, row_h=44, fs=14,
-        note="Toàn bộ kết quả: scripts/verify_regen.sh sinh lại 514 tệp, giống từng byte (khoảng 2 phút)."))
+        note="Toàn bộ kết quả: scripts/verify_regen.sh sinh lại 515 tệp, giống từng byte (khoảng 2 phút)."))
 
     # the closing page (conclusion per RQ, contributions, future work) is built in story_lan2
 
@@ -255,11 +257,12 @@ def notes(bd) -> dict:
                         f"chỉ dùng dòng ứng viên của LLM đã đạt {m('VerVTwoSemlocCandidateLinesAccOne')}% so với "
                         f"{m('VerVTwoSemlocAccOne')}% của cả hệ thống, nghĩa là phần lớn độ chính xác vẫn đến từ dòng LLM đưa ra, "
                         "nhưng nay cơ chế này được mô tả trong bài. Một lượt gọi nhận mọi đầu vào cũng ngang SemLoc, khớp với kết "
-                        "luận FailLoc của nhóm. Các số liệu khác không so trực tiếp được vì v2 dùng bộ dữ liệu khác.")
+                        "luận FailLoc của nhóm. Nhóm cũng đọc mã v2 và tính lại từ kết quả tác giả công bố: "
+                        "thêm ràng buộc vào dòng LLM không làm Acc@1 thay đổi. Nhóm chưa chạy v2 với lượt gọi LLM mới.")
     out["demo_bv"] = ("Nhóm tái tạo một kết quả chính ngay tại chỗ, không gọi LLM. Lệnh demo chấm lại xếp hạng của FailLoc và "
                       "cho đúng Acc@1 44,0, 63,7 và 95,0 trên ba bộ nhãn như trong bài. Sau đó nó kiểm Mệnh đề 3.1 trên dữ liệu, "
                       "rồi phát lại FailLoc từ bộ đệm cho năm chương trình và so với xếp hạng đã công bố. Nếu thầy muốn, nhóm "
-                      "chạy lệnh sinh lại toàn bộ 514 tệp kết quả, mất khoảng 2 phút.")
+                      "chạy lệnh sinh lại toàn bộ 515 tệp kết quả, mất khoảng 2 phút.")
     return out if bd.DECK == "baove" else {k: out[k] for k in ("verify_bv", "that_bai_bv")}
 
 

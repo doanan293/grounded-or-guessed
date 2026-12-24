@@ -18,9 +18,9 @@ Nhóm trưởng duyệt mọi thay đổi trước khi đưa vào kho. Claude Co
 
 | Rủi ro | Cách kiểm |
 |---|---|
-| Mã sai mà vẫn chạy | Bộ kiểm thử pytest viết trước mã (296 test, `Code/tests/`); test riêng cho các lỗi từng gặp, ví dụ phá hòa số thực (`test_ranking.py::test_float_noise_does_not_break_a_tie`) |
+| Mã sai mà vẫn chạy | Bộ kiểm thử pytest viết trước mã (299 test, `Code/tests/`); test riêng cho các lỗi từng gặp, ví dụ phá hòa số thực (`test_ranking.py::test_float_noise_does_not_break_a_tie`) |
 | Số trong văn bản lệch dữ liệu | Không có số gõ tay: mọi số là macro sinh từ `Code/data/` (`make_numbers.py`); `lint_numbers.py` báo lỗi nếu có; `check_claims.py` so số trong các tệp markdown với macro; `Code/scripts/check_evidence.py` kiểm bảng bằng chứng |
-| Kết quả không tái lập | `verify_regen.sh` sinh lại 514 tệp CSV, JSON, bảng, macro và so từng byte (lần chạy gần nhất: 17/12/2026, khớp hết) |
+| Kết quả không tái lập | `verify_regen.sh` sinh lại 515 tệp CSV, JSON, bảng, macro và so từng byte (lần chạy gần nhất: 24/12/2026, khớp hết) |
 | Trích dẫn sai hoặc không có thật | Mọi mục trong `Paper/references.bib` được kiểm trên arXiv, Crossref, ACL Anthology hoặc trang nhà xuất bản (ghi ngày kiểm trong `Reference/notes/related-work.md`, `Reference/README.md`). Không trích bài nhóm chưa đọc |
 | Khẳng định vượt dữ liệu | Rà soát theo bản đánh giá của thầy; điều kiện bác bỏ viết trước (H1–H3); phân biệt kết quả đã kiểm chứng và thăm dò (`Evidence/README.md`) |
 | Kiểm độc lập | Thầy tính lại Bảng III, các khoảng tin cậy chính, bảng RQ1 và số nhãn trên dòng trống bằng script riêng (07/12/2026); tất cả khớp, trừ một lỗi phá hòa số thực đã sửa |

@@ -11,7 +11,7 @@
 
 ## 3. Câu hỏi nghiên cứu tiếp theo
 - Khi ẩn tên kiểm thử khỏi cả hai phương pháp, FailLoc còn hơn SemLoc không?
-- Các phát hiện có lặp lại trên SemLoc v2 và bộ SemBugs không?
+- FailLoc có hơn SemLoc v2 trên bộ SemBugs không? (Phân rã dòng LLM và ràng buộc đã lặp lại trên kết quả công bố của v2.)
 
 ## 4. Phương pháp dự kiến
 - Chấm điểm theo tập dòng sửa được, thay cho một dòng nhãn duy nhất.
@@ -19,7 +19,7 @@
 ## 5. Thực nghiệm bổ sung (cần trường cấp kinh phí để gọi mô hình)
 - Chạy SemLoc với tên kiểm thử bị ẩn.
 - Thêm lỗi thật từ các dự án BugsInPy khác.
-- Chạy lại trên SemLoc v2 và bộ SemBugs.
+- Chạy FailLoc trên một mẫu SemBugs, so với SemLoc v2.
 
 ## 6. Nơi công bố dự kiến
 - TMLR, theo gợi ý của thầy. Chỉ gửi bài sau khi thống nhất với thầy.

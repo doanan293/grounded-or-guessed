@@ -115,6 +115,10 @@ def all_specs() -> list[Spec]:
     if (DATA / "semloc_v2_reported.csv").exists():  # numbers quoted from SemLoc's arXiv v1/v2 text (not ours)
         specs += table_specs("ver", DATA / "semloc_v2_reported.csv", ["source", "method"],
                              {"acc1": "pct", "acc3": "pct", "acc5": "pct"})
+    if (DATA / "semloc_v2_decomposition.csv").exists():  # ours, from the authors' released v2 outputs
+        specs += table_specs("verdec", DATA / "semloc_v2_decomposition.csv", ["metric"],
+                             {"programs": "int", "runs": "int", "cells": "int", "mismatches": "int",
+                              **{c: "pct" for c in ("candidates", "constraints", "both", "phi_candidates", "phi_constraints")}})
     if (DATA / "holm_main.csv").exists():
         specs += table_specs("holm", DATA / "holm_main.csv", ["gt", "metric"], {"p_raw": "p", "p_holm": "p"})
     specs += table_specs("tol", DATA / "failure_tolerance.csv", ["method"],

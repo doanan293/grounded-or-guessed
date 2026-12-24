@@ -30,7 +30,7 @@ Thông báo yêu cầu phân biệt kết quả đã thực hiện, đã tái ki
 | Trạng thái | Nghĩa | Ví dụ |
 |---|---|---|
 | **Đã kiểm chứng** | Chạy thật; số sinh lại từng byte từ dữ liệu đã lưu (`verify_regen.sh`); kiểm định và điều kiện bác bỏ viết trước khi xem kết quả test | E1–E4, E6–E8, E10–E18 |
-| **Kiểm chứng một phần** | Số tái lập được, nhưng một phần nguyên nhân hoặc một phần nguồn chưa kiểm | E5 (10/24 điểm chênh lệch còn lại cần chạy lại SemLoc bằng Claude Sonnet 4.6 mới tách được nguyên nhân, cần kinh phí API), E19 (số trích từ bài báo SemLoc v2; chưa chạy lại vì cần kinh phí API) |
+| **Kiểm chứng một phần** | Số tái lập được, nhưng một phần nguyên nhân hoặc một phần nguồn chưa kiểm | E5 (10/24 điểm chênh lệch còn lại cần chạy lại SemLoc bằng Claude Sonnet 4.6 mới tách được nguyên nhân, cần kinh phí API), E19 (đã đọc mã xếp hạng v2 và dựng lại thứ hạng từ kết quả công bố; chưa chạy v2 với lượt gọi LLM mới) |
 | **Thăm dò (đã tái lập)** | Chạy thật, tái lập được, nhưng phân tích đặt ra **sau** khi có kết quả nên không dùng để khẳng định | E9 (phân tầng theo trạng thái nhãn và nhóm chương trình, thêm ngày 17/12/2026); độ đo dung sai (phụ lục bài báo) |
 | **Giả thuyết** | Lời giải thích chưa được kiểm bằng thực nghiệm riêng | Nhật ký công bố của SemLoc được tạo trên một phiên bản benchmark cũ hơn (dựa trên 44 kiểm thử fail khác nhau, chưa có xác nhận của tác giả) |
 | **Dự kiến** | Cần gọi thêm mô hình; nhóm đã hết kinh phí, cần thầy hỗ trợ xin trường cấp; ghi ở `Research/BLUEPRINT.md` | Ẩn tên kiểm thử cho SemLoc; thêm lỗi thật từ các dự án BugsInPy khác |

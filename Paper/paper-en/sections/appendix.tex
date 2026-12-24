@@ -24,8 +24,13 @@ between-group sum of squares, Holm-adjusted over all tests in \texttt{Code/data/
 Our numbers concern the first version of SemLoc's paper (arXiv v1, 31 March 2026) and its artifact at commit
 \texttt{c1db564} (2 April 2026; still the head of the public repository on 17 December 2026). The second version (arXiv
 v2, 27 October 2026) evaluates on new data (809 real bugs from 750 projects, and QuixBugs) and drops SemFault-250 and
-BugsInPy. Table~\ref{tab:versions} lists which of our findings carry over. The comparison follows v2's paper; rerunning v2
-needs new LLM calls, which are left to future work.
+BugsInPy. Table~\ref{tab:versions} lists which of our findings carry over. We read v2's paper and the ranking and evaluation
+code of its artifact~(\url{https://doi.org/10.5281/zenodo.23119381}), but did not run v2 with new LLM calls.
+From the released outputs (\VerdecAccOneRuns{} runs, \VerdecAccOnePrograms{} bugs) we rebuilt the rankings of the LLM's
+candidate lines, of the constraint evidence, and of both (SemLoc without the counterfactual step); all \VerdecAccOneCells{} best
+ranks equal the authors'. At Acc@1 candidates alone reach \VerdecAccOneCandidates\%, evidence alone \VerdecAccOneConstraints\%, and both
+\VerdecAccOneBoth\%: as in Corollary~\ref{cor:split}, evidence adds nothing at rank one next to the LLM's line. At Acc@5 it adds
+little (\VerdecAccFiveCandidates\% to \VerdecAccFiveBoth\%).
 
 \begin{table}[h]
 \centering
@@ -43,8 +48,8 @@ Mechanism kept and now described; most accuracy still comes from the LLM's lines
 Counterfactual step changes no ranking, \CostCfSharePct\% of calls & Acc@1 \VerVTwoSemlocNoCfAccOne{} $\to$ \VerVTwoSemlocAccOne{} with it; v1 reported +\VerVOneSemlocCfGainAccOne{} points &
 Agrees: small effect \\
 Paper states worst-case ties; code breaks ties by line order & States worst rank within a tie group &
-Not rerun on v2 \\
-Delta debugging \RqOneDdAuthorAllAccOne\% only under first-rank scoring, \RqOneDdFairAllAccOne\% fair & \VerVTwoDeltaDebuggingAccOne/\VerVTwoDeltaDebuggingAccThree/\VerVTwoDeltaDebuggingAccFive & Scoring appears fixed \\
+Fixed: v2's evaluator gives a tied line the last position of its group \\
+Delta debugging \RqOneDdAuthorAllAccOne\% only under first-rank scoring, \RqOneDdFairAllAccOne\% fair & \VerVTwoDeltaDebuggingAccOne/\VerVTwoDeltaDebuggingAccThree/\VerVTwoDeltaDebuggingAccFive & Fixed in code: the rank is the size of the minimal set \\
 One prompt with the failing tests beats SemLoc at Acc@1 & A single call with all SemLoc inputs: \VerVTwoSemlocNoSemanticIndexingAccOne{} vs.\ \VerVTwoSemlocAccOne{} Acc@1,
 not significant for any model & Agrees, on other data and models \\
 112/250 SemFault-250 labels move under review & SemFault-250 not used & Not applicable \\

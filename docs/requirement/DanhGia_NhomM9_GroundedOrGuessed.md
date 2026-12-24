@@ -56,7 +56,7 @@ Nhóm đã dùng hết kinh phí tự túc cho thực nghiệm: các lượt g�
 - **Đối chiếu SemLoc v1 và v2** (`Reference/notes/semloc-versions.md`, phụ lục báo cáo và bài báo).
 - **Bài báo:** một bản chính khuôn TMLR (12 trang phần chính), bản ẩn danh dựng từ cùng nguồn, thêm bảng đối chiếu với 7 công trình gần nhất.
 - **Kho theo cấu trúc thầy yêu cầu:** `Report/`, `Paper/`, `Code/` (INSTALL, REPRODUCE, SHA-256), `Evidence/`, `Research/`, `REVIEW_RESPONSE.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md`.
-- **Kiểm chứng:** 296 test qua; `verify_regen.sh` sinh lại 514 tệp giống từng byte; 0 số gõ tay; 19 khẳng định trong `Evidence/` đều khớp.
+- **Kiểm chứng:** 299 test qua; `verify_regen.sh` sinh lại 515 tệp giống từng byte; 0 số gõ tay; 19 khẳng định trong `Evidence/` đều khớp.
 - **Chuẩn bị bảo vệ:** `Presentation/chuan-bi-bao-ve.md`.
 
 # Phần B. Đánh giá lần 1 của thầy (07/12/2026, nguyên văn)
